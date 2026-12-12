@@ -200,6 +200,43 @@ section{position:relative}
 .craft{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
 .craft .img{min-height:720px;background:url(img/dj-jubilee-baguette.jpg) center 40%/cover;position:relative}
 .craft .tx{padding:90px 70px;display:flex;flex-direction:column;justify-content:space-between}
+.craft .img{overflow:hidden;background:#0A0A0A}
+.craft .cl{position:absolute;inset:0;background-size:cover;opacity:0;transform:scale(1.04);transition:opacity .7s ease,transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.craft .cl.on{opacity:1;transform:scale(1)}
+.clab{position:absolute;left:24px;bottom:22px;z-index:2;font-family:Mono;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(10,10,10,.6);padding:7px 10px;border-radius:3px}
+button.set{width:100%;background:none;border:0;border-bottom:1px solid var(--ln);color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.set{grid-template-columns:60px 1fr auto 18px!important}
+.set .pl{position:relative;width:12px;height:12px;justify-self:end}
+.set .pl::before,.set .pl::after{content:"";position:absolute;left:0;top:5.5px;width:12px;height:1px;background:var(--st);transition:transform .3s}
+.set .pl::after{transform:rotate(90deg)}
+.set.on .pl::after{transform:rotate(0)}
+.set .k{color:var(--st)}.set.on .k,.set:hover .k{color:#fff}
+.set.on .n{color:var(--bl)}
+.set .sv{display:none}
+@media (max-width:900px){
+ .craft .img{display:none}
+ .set{grid-template-columns:40px 1fr 18px!important}
+ .set .sv{display:block;grid-column:1/-1;max-height:0;overflow:hidden;transition:max-height .5s ease}
+ .set.on .sv{max-height:520px}
+ .set .svi{display:block;aspect-ratio:4/5;border-radius:6px;background-size:cover;margin-top:16px}
+ .set .svd{display:block;font-size:13px;color:var(--st);font-weight:300;margin-top:10px;line-height:1.5}
+}
+.ectas{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.pill.ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
+.vmap.view{margin:-60px 0 60px;border-bottom:1px solid var(--ln)}
+.mapbox{position:relative;height:440px;background:#0A0A0A;overflow:hidden}
+#map{position:absolute;inset:0;background:#0A0A0A}
+#map .leaflet-tile-pane{filter:grayscale(1) invert(1) brightness(.62) contrast(1.45)}
+#map .leaflet-control-container{display:none}
+.mapattr{position:absolute;right:10px;bottom:8px;z-index:500;font-family:Mono;font-size:9px;color:#666;letter-spacing:.06em}
+.vpin{position:relative;width:18px;height:18px}
+.vpin i{position:absolute;inset:3px;border-radius:50%;background:var(--bl);box-shadow:0 0 0 2px #fff}
+.vpin b{position:absolute;inset:0;border-radius:50%;background:var(--bl);opacity:.5;animation:vpulse 2s ease-out infinite}
+.vpin span{position:absolute;left:26px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#0A0A0A;border:1px solid #2A2A2A;color:#fff;font-family:Mono;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:3px}
+@keyframes vpulse{from{transform:scale(1);opacity:.55}to{transform:scale(3.2);opacity:0}}
+.dirs{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 40px;flex-wrap:wrap}
+.dbtns{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:900px){.mapbox{height:360px}.dirs{padding:22px 20px;flex-direction:column;align-items:flex-start}.dbtns .pill{padding:0 14px;letter-spacing:.14em}.ectas .pill{padding:0 14px;letter-spacing:.14em}}
 .craft h2{font-size:clamp(32px,3.6vw,54px)}
 .craft p.lead{font-size:16px;line-height:1.65;color:var(--tx);max-width:470px;margin-top:28px;font-weight:300}
 .sets{margin-top:50px;border-top:1px solid var(--ln)}
@@ -470,6 +507,7 @@ footer.ft{border-top:1px solid var(--ln);padding:44px 40px 0;max-width:1440px;ma
 @media (max-width:900px){.nav .l .dd,.nav .l>a.lab{display:none}.shop.pad{padding:34px 0 70px}.phead{padding:34px 0 24px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="lib/leaflet.css">
 </head>
 <body>
 
@@ -557,7 +595,7 @@ footer.ft{border-top:1px solid var(--ln);padding:44px 40px 0;max-width:1440px;ma
 
 <!-- CRAFT -->
 <section data-view="craft" class="craft view" id="craft">
-  <div class="img"></div>
+  <div class="img"><div class="cl on" style="background-image:url(img/octagon-arabic.jpg);background-position:center 45%"></div><div class="cl" style="background-image:url(img/dj-teal-marquise.jpg);background-position:center 40%"></div><div class="cl" style="background-image:url(img/rings-close.jpg);background-position:center 50%"></div><div class="cl" style="background-image:url(img/custom-pendant.jpg);background-position:center 35%"></div><span class="clab" id="clab">01 · Mosaic</span></div>
   <div class="tx">
     <div class="rv">
       <div class="stamp" style="margin-bottom:18px">©VVS KID * THE CRAFT</div>
@@ -565,10 +603,10 @@ footer.ft{border-top:1px solid var(--ln);padding:44px 40px 0;max-width:1440px;ma
       <p class="lead">Every stone is set by hand in our Hatton Garden workshop. Mosaic setting is our signature: stones cut and fitted so tightly the metal disappears and the piece reads as solid ice.</p>
     </div>
     <div class="sets rv">
-      <div class="set"><span class="n">01</span><span class="k">Mosaic</span><span class="d">Our signature. Stones fitted edge to edge, no metal showing.</span></div>
-      <div class="set"><span class="n">02</span><span class="k">Pavé</span><span class="d">Small stones set close for an unbroken surface.</span></div>
-      <div class="set"><span class="n">03</span><span class="k">Bezel</span><span class="d">A metal rim wrapped around the stone. Clean and secure.</span></div>
-      <div class="set"><span class="n">04</span><span class="k">Custom</span><span class="d">Designed with you, set to order.</span></div>
+      <button type="button" class="set on" data-i="0" aria-expanded="true"><span class="n">01</span><span class="k">Mosaic</span><span class="d">Our signature. Stones fitted edge to edge, no metal showing.</span><span class="pl" aria-hidden="true"></span><span class="sv"><span class="svi" style="background-image:url(img/octagon-arabic.jpg);background-position:center 45%"></span><span class="svd">Our signature. Stones fitted edge to edge, no metal showing.</span></span></button>
+      <button type="button" class="set" data-i="1" aria-expanded="false"><span class="n">02</span><span class="k">Pavé</span><span class="d">Small stones set close for an unbroken surface.</span><span class="pl" aria-hidden="true"></span><span class="sv"><span class="svi" style="background-image:url(img/dj-teal-marquise.jpg);background-position:center 40%"></span><span class="svd">Small stones set close for an unbroken surface.</span></span></button>
+      <button type="button" class="set" data-i="2" aria-expanded="false"><span class="n">03</span><span class="k">Bezel</span><span class="d">A metal rim wrapped around the stone. Clean and secure.</span><span class="pl" aria-hidden="true"></span><span class="sv"><span class="svi" style="background-image:url(img/rings-close.jpg);background-position:center 50%"></span><span class="svd">A metal rim wrapped around the stone. Clean and secure.</span></span></button>
+      <button type="button" class="set" data-i="3" aria-expanded="false"><span class="n">04</span><span class="k">Custom</span><span class="d">Designed with you, set to order.</span><span class="pl" aria-hidden="true"></span><span class="sv"><span class="svi" style="background-image:url(img/custom-pendant.jpg);background-position:center 35%"></span><span class="svd">Designed with you, set to order.</span></span></button>
     </div>
   </div>
 </section>
@@ -585,7 +623,7 @@ footer.ft{border-top:1px solid var(--ln);padding:44px 40px 0;max-width:1440px;ma
   <div class="grid" id="g-jewellery"></div>
 </div></section>
 <section data-view="eyewear" class="pad shop view" id="eyewear"><div class="wrap">
-  <div class="sh rv"><div><div class="stamp eb">©VVS KID * PRICE ON REQUEST</div><h2>Eyewear</h2><p class="slead">Rimless frames with diamond set hardware.</p></div>
+  <div class="sh rv"><div><div class="stamp eb">©VVS KID * PRICE ON REQUEST</div><h2>Eyewear</h2><p class="slead">All your favourites from Cartier and Maybach, customised your way, from the lenses to a custom diamond setting. Get in touch to create your pair, or view our current stock below.</p><div class="ectas"><a class="pill wa sm" data-wa="eyewear"></a><a class="pill sm ghost" href="#g-eyewear" id="estock">View current stock</a></div></div>
     <div class="chips"><button class="chip on" data-g="eyewear" data-v="all">All</button></div></div>
   <div class="grid" id="g-eyewear"></div>
 </div></section>
@@ -615,16 +653,24 @@ footer.ft{border-top:1px solid var(--ln);padding:44px 40px 0;max-width:1440px;ma
 <!-- VISIT -->
 <div data-view="visit" class="wrap phead view"><div class="stamp eb">©VVS KID * VISIT</div><h1>Visit the shop</h1></div>
 <section data-view="visit" id="visit" class="visit view">
-  <div class="rv"><div class="stamp" style="margin-bottom:22px">©VVS KID * VISIT</div><div class="big">The Arcade,<br>Hatton Garden</div><p class="mut" style="margin-top:14px">London, United Kingdom</p></div>
+  <div class="rv"><div class="stamp" style="margin-bottom:22px">©VVS KID * VISIT</div><div class="big">32 The Arcade,<br>Hatton Garden</div><p class="mut" style="margin-top:14px">London EC1N 8JR, United Kingdom</p></div>
   <div class="rv"><h4 class="lab mut">Opening hours</h4><ul class="hrs"><li><span>Monday – Friday</span><span>10am – 6pm</span></li><li><span>Saturday</span><span>By appointment</span></li><li><span>Sunday</span><span>By appointment</span></li></ul></div>
   <div class="rv"><h4 class="lab mut">Contact</h4><p><a href="tel:+447392765858">07392 765858</a><br><a href="mailto:info@vvskid.com">info@vvskid.com</a><br><a class="at" href="https://instagram.com/vvskidjewellers" target="_blank" rel="noopener">@vvskidjewellers</a></p><div style="margin-top:26px"><a class="pill wa" data-wa="visit"></a></div></div>
+</section>
+<section data-view="visit" class="vmap view" aria-label="Map">
+  <div class="mapbox"><div id="map" role="img" aria-label="Map showing VVSKID at 32 The Arcade, Hatton Garden"></div><span class="mapattr">© OpenStreetMap</span></div>
+  <div class="dirs"><div class="lab mut">Get directions</div><div class="dbtns">
+    <a class="pill sm ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=32+Hatton+Garden,+London+EC1N+8JR" target="_blank" rel="noopener">Google Maps</a>
+    <a class="pill sm ghost" href="https://maps.apple.com/?daddr=32+Hatton+Garden,+London+EC1N+8JR&amp;ll=51.52001,-0.10819" target="_blank" rel="noopener">Apple Maps</a>
+    <a class="pill sm ghost" href="https://waze.com/ul?ll=51.52001,-0.10819&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
+  </div></div>
 </section>
 
 <footer class="ft">
   <div class="ftop">
     <div class="fbrand"><img class="fwm" src="img/vvs-kid-wordmark-white.svg" alt="VVSKID"><div class="fsc">Diamonds are Forever</div></div>
     <div class="fcols">
-    <div><div class="lab mut">Visit</div><p>The Arcade<br>Hatton Garden, London</p></div>
+    <div><div class="lab mut">Visit</div><p>32 The Arcade<br>Hatton Garden, London</p></div>
     <div><div class="lab mut">Opening hours</div><p>Mon – Fri &nbsp;10am – 6pm<br>Sat – Sun &nbsp;By appointment</p></div>
     <div><div class="lab mut">Contact</div><p><a href="tel:+447392765858">07392 765858</a><br><a href="mailto:info@vvskid.com">info@vvskid.com</a><br><a class="at" href="https://instagram.com/vvskidjewellers" target="_blank" rel="noopener">@vvskidjewellers</a></p></div>
   </div>
@@ -714,8 +760,8 @@ footer.ft{border-top:1px solid var(--ln);padding:44px 40px 0;max-width:1440px;ma
 const WA='447392765858';
 const WAICON='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>';
 const waLink=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
-const WAMSG={dropoff:"Hi VVSKID, I'd like to request a personal drop-off.",service:"Hi VVSKID, I'd like to book a polish or service.",general:"Hi VVSKID, I'd like to find out more about your pieces.",custom:"Hi VVSKID, I'd like to talk about a custom piece.",visit:"Hi VVSKID, I'd like to book an appointment to visit the shop."};
-const WALAB={dropoff:'Request a drop-off',service:'Book a service',general:'Message us',custom:'Start your custom piece',visit:'Book an appointment'};
+const WAMSG={dropoff:"Hi VVSKID, I'd like to request a personal drop-off.",service:"Hi VVSKID, I'd like to book a polish or service.",general:"Hi VVSKID, I'd like to find out more about your pieces.",custom:"Hi VVSKID, I'd like to talk about a custom piece.",eyewear:"Hi VVSKID, I'd like to create a custom pair of glasses.",visit:"Hi VVSKID, I'd like to book an appointment to visit the shop."};
+const WALAB={dropoff:'Request a drop-off',service:'Book a service',general:'Message us',custom:'Start your custom piece',eyewear:'Create your pair',visit:'Book an appointment'};
 
 const P=[
  {id:'w1',cat:'watches',sub:'iced',tag:'Signature',name:'Fully Diamond Set 41, Blue Arabic Dial',img:['dj-blue-arabic.jpg','dj-blue-arabic-2.jpg'],d:'Fully mosaic set case and bracelet with a pavé dial and blue Arabic numerals.',opt:{Bracelet:['Oyster','Jubilee'],Setting:['Mosaic','Pavé']},sp:[['Case','41mm'],['Dial','Pavé, blue Arabic numerals']]},
@@ -767,6 +813,24 @@ document.getElementById('burger').onclick=()=>mm.classList.add('open');
 document.getElementById('mclose').onclick=()=>mm.classList.remove('open');
 mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mm.classList.remove('open')));
 
+/* craft: tap a setting to see it */
+(()=>{const rows=[...document.querySelectorAll('.craft .set')],ls=[...document.querySelectorAll('.craft .cl')],lab=document.getElementById('clab');
+rows.forEach((r,i)=>r.addEventListener('click',()=>{const mob=matchMedia('(max-width:900px)').matches;const was=r.classList.contains('on');
+ rows.forEach(x=>{x.classList.remove('on');x.setAttribute('aria-expanded','false')});
+ if(!(mob&&was)){r.classList.add('on');r.setAttribute('aria-expanded','true')}
+ ls.forEach((l,k)=>l.classList.toggle('on',k===i));lab.textContent=r.querySelector('.n').textContent+' · '+r.querySelector('.k').textContent;
+}));})();
+document.getElementById('estock').addEventListener('click',e=>{e.preventDefault();document.getElementById('g-eyewear').scrollIntoView({behavior:'smooth',block:'start'})});
+/* visit map */
+let mapOn=false;
+function initMap(){if(mapOn||!window.L||!document.getElementById('map').offsetWidth)return;mapOn=true;
+ const ll=[51.52001,-0.10819],touch=matchMedia('(pointer:coarse)').matches;
+ const m=L.map('map',{center:ll,zoom:16,zoomControl:false,attributionControl:false,scrollWheelZoom:false,dragging:!touch,tap:false,touchZoom:!touch});
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(m);
+ L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="vpin"><b></b><i></i><span>VVSKID · 32 The Arcade</span></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(m);
+ setTimeout(()=>m.invalidateSize(),300);}
+(()=>{const sc=document.createElement('script');sc.src='lib/leaflet.js';sc.onload=initMap;document.head.appendChild(sc);
+ addEventListener('hashchange',()=>setTimeout(initMap,200));})();
 /* hero slideshow */
 const slides=[...document.querySelectorAll('.slide')],bars=document.getElementById('bars'),hh=document.getElementById('hh'),htx=document.getElementById('htx');
 bars.innerHTML=slides.map(()=>'<div class="bar"><i></i></div>').join('');
