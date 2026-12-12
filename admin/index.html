@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>VVSKID Dashboard</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Funnel;src:url(../fonts/funnel-display-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Funnel;src:url(../fonts/funnel-display-latin-500-normal.woff2) format('woff2');font-weight:500}
+@font-face{font-family:Funnel;src:url(../fonts/funnel-display-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:Funnel;src:url(../fonts/funnel-display-latin-800-normal.woff2) format('woff2');font-weight:800}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#050505;--p:#0f0f0f;--p2:#161616;--ln:#262626;--mut:#8a8a8a;--tx:#f4f4f4;--blue:#2f5bd3;--red:#e5484d}
+html,body{background:var(--bg);color:var(--tx);font-family:Funnel,system-ui,sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+.hide{display:none!important}
+.lab{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:500}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--ln);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;white-space:nowrap;text-decoration:none;color:var(--tx)}
+.pill.w{background:#fff;color:#000;border-color:#fff}
+.pill.w:disabled{background:#333;border-color:#333;color:#777;cursor:default}
+.pill.sm{height:32px;padding:0 13px;font-size:11px}
+.pill.del{color:var(--red);border-color:#3a1c1d}
+input,select,textarea{width:100%;background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 13px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#555}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23999' stroke-width='1.5'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+label.f{display:block;margin-bottom:18px}
+label.f>.lab{display:block;margin-bottom:8px}
+.hint{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.4}
+
+/* login */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+#login form{width:100%;max-width:360px}
+#login img{height:30px;display:block;margin:0 auto 10px}
+#login .sub{text-align:center;margin-bottom:34px}
+#login .err{color:var(--red);font-size:13px;min-height:20px;margin:-6px 0 10px}
+
+/* app */
+header{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.96);border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:14px;padding:12px 20px;padding-top:max(12px,env(safe-area-inset-top))}
+header img{height:18px}
+.tabs{display:flex;gap:4px;margin-left:12px}
+.tab{height:34px;padding:0 14px;border-radius:999px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.tab.on{background:var(--p2);color:var(--tx)}
+.sp{flex:1}
+#status{font-size:12px;color:var(--mut)}
+#status.dirty{color:#fff}
+.menu{position:relative}
+.menu .dd{position:absolute;right:0;top:44px;background:var(--p2);border:1px solid var(--ln);border-radius:14px;padding:6px;min-width:200px}
+.menu .dd a,.menu .dd button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:9px;font-size:14px;color:var(--tx);text-decoration:none}
+.menu .dd a:hover,.menu .dd button:hover{background:#222}
+.menu .who{padding:8px 12px 10px;font-size:12px;color:var(--mut);border-bottom:1px solid var(--ln);margin-bottom:4px;word-break:break-all}
+
+main{max-width:1200px;margin:0 auto;padding:24px 20px 120px}
+.pg{display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:start}
+.list{background:var(--p);border:1px solid var(--ln);border-radius:20px;overflow:hidden;position:sticky;top:84px;max-height:calc(100vh - 110px);display:flex;flex-direction:column}
+.list .top{padding:14px;border-bottom:1px solid var(--ln);display:flex;gap:8px}
+.list .items{overflow:auto}
+.it{display:flex;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid #1b1b1b;width:100%;text-align:left}
+.it:hover{background:#141414}
+.it.on{background:var(--p2)}
+.it .th{width:46px;height:46px;border-radius:10px;background:#222 center/cover;flex:none}
+.it .nm{font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.it .ct{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.1em;margin-top:3px}
+.grp{padding:12px 14px 6px;background:var(--p)}
+
+.ed{background:var(--p);border:1px solid var(--ln);border-radius:20px;padding:26px}
+.ed h2{font-size:24px;font-weight:700;letter-spacing:-.01em;margin-bottom:22px;line-height:1.15}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sec{border-top:1px solid var(--ln);padding-top:22px;margin-top:8px;margin-bottom:18px}
+.sec>.lab{display:block;margin-bottom:12px}
+.empty{color:var(--mut);padding:60px 20px;text-align:center}
+.back{display:none}
+
+/* photos */
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.pic{position:relative;aspect-ratio:1;border-radius:14px;background:#222 center/cover;overflow:hidden;border:1px solid var(--ln)}
+.pic .main{position:absolute;left:8px;top:8px;background:#fff;color:#000;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:4px 8px;border-radius:99px}
+.pic .ctl{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:6px;background:#000}
+.ib{width:30px;height:30px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;background:#1c1c1c;font-size:14px;line-height:1}
+.ib:disabled{opacity:.3;cursor:default}
+.ib.x{color:var(--red)}
+.add{aspect-ratio:1;border-radius:14px;border:1px dashed #444;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+.add b{font-size:26px;font-weight:300;color:var(--tx)}
+
+/* rows */
+.rw{display:grid;grid-template-columns:1fr 1.6fr auto;gap:8px;margin-bottom:8px;align-items:center}
+.rw.two{grid-template-columns:1fr 1fr auto}
+.addrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding:8px 0;font-weight:600}
+.addrow:hover{color:#fff}
+
+/* slides */
+.slide{display:grid;grid-template-columns:220px 1fr;gap:20px;background:var(--p2);border:1px solid var(--ln);border-radius:18px;padding:16px;margin-bottom:14px}
+.prev{position:relative;aspect-ratio:4/5;border-radius:12px;background:#222 center/cover;overflow:hidden}
+.prev .cap{position:absolute;left:12px;right:12px;bottom:12px;font-size:13px;font-weight:700;text-transform:uppercase;line-height:1.2;background:#000;padding:6px 8px;border-radius:6px}
+.prev .vd{position:absolute;right:10px;top:10px;background:#fff;color:#000;font-size:10px;font-weight:700;letter-spacing:.1em;padding:4px 8px;border-radius:99px}
+.slide .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+input[type=range]{padding:0;height:4px;border:0;background:#333;accent-color:#fff}
+.bn{display:grid;grid-template-columns:1fr auto auto auto;gap:6px;margin-bottom:8px}
+
+.foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px;padding-top:20px;border-top:1px solid var(--ln)}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#fff;color:#000;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:500;opacity:0;transition:.25s;pointer-events:none;z-index:50;max-width:calc(100% - 32px);text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.bad{background:var(--red);color:#fff}
+#busy{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:40;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.spin{width:34px;height:34px;border:2px solid #333;border-top-color:#fff;border-radius:50%;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+
+@media(max-width:860px){
+ header{flex-wrap:wrap;padding:10px 14px}
+ .tabs{order:3;width:100%;margin:0}
+ .tab{flex:1}
+ main{padding:16px 14px 110px}
+ .pg{grid-template-columns:1fr}
+ .list{position:static;max-height:none}
+ .pg.editing .list{display:none}
+ .pg:not(.editing) .ed{display:none}
+ .back{display:inline-flex;margin-bottom:16px}
+ .ed{padding:18px;border-radius:16px}
+ .row2{grid-template-columns:1fr}
+ .slide{grid-template-columns:1fr}
+ .prev{max-width:260px}
+ #pubwrap{position:fixed;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:30}
+ #pub{width:100%;height:50px}
+ #status{display:none}
+}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <form id="lf" autocomplete="on">
+    <img src="../img/vvs-kid-wordmark-white.svg" alt="VVSKID">
+    <div class="lab sub">Dashboard</div>
+    <label class="f"><span class="lab">Email</span><input type="email" name="email" id="le" autocomplete="username" required></label>
+    <label class="f"><span class="lab">Password</span><input type="password" name="password" id="lp" autocomplete="current-password" required></label>
+    <div class="err" id="lerr"></div>
+    <button class="pill w" style="width:100%;height:48px" id="lb">Sign in</button>
+  </form>
+</section>
+
+<section id="app" class="hide">
+  <header>
+    <img src="../img/vvs-kid-wordmark-white.svg" alt="VVSKID">
+    <nav class="tabs"><button class="tab on" data-tab="products">Products</button><button class="tab" data-tab="home">Homepage</button></nav>
+    <div class="sp"></div>
+    <span id="status">All changes live</span>
+    <span id="pubwrap"><button class="pill w" id="pub" disabled>Publish changes</button></span>
+    <div class="menu"><button class="ib" id="mb" aria-label="Menu" style="width:40px;height:40px;border:1px solid var(--ln);background:none">⋯</button>
+      <div class="dd hide" id="dd"><div class="who" id="who"></div><a href="/" target="_blank" rel="noopener">View website ↗</a><button id="discard">Discard unpublished changes</button><button id="out">Sign out</button></div></div>
+  </header>
+  <main>
+    <div id="v-products" class="pg">
+      <aside class="list">
+        <div class="top"><input id="q" placeholder="Search products"><button class="pill w sm" id="newp" style="height:44px">+ New</button></div>
+        <div class="items" id="plist"></div>
+      </aside>
+      <div class="ed" id="ped"><div class="empty">Pick a product to edit, or add a new one.</div></div>
+    </div>
+    <div id="v-home" class="hide">
+      <div class="ed" style="margin-bottom:24px">
+        <h2>Top banner</h2>
+        <p class="hint" style="margin:-12px 0 18px">The short messages that rotate in the bar at the very top of the site.</p>
+        <div id="banner"></div>
+        <button class="addrow" id="addban">+ Add message</button>
+      </div>
+      <div class="ed">
+        <h2>Hero slideshow</h2>
+        <p class="hint" style="margin:-12px 0 18px">The big photos at the top of the homepage, in this order. Keep captions short and plain. Say “diamond set”, never “iced”.</p>
+        <div id="slides"></div>
+        <button class="pill sm" id="addslide">+ Add slide</button>
+      </div>
+    </div>
+  </main>
+</section>
+
+<input type="file" id="fimg" accept="image/*" multiple class="hide">
+<input type="file" id="fvid" accept="video/mp4" class="hide">
+<div id="busy" class="hide"><div class="spin"></div><div class="lab" id="busyt">Publishing</div></div>
+<div id="toast"></div>
+
+<script>
+/* Paste the worker address here once it's set up, e.g. https://vvskid-admin.yourname.workers.dev */
+const API = window.VVS_API || 'https://vvskid-admin.REPLACE.workers.dev';
+
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CATS = {watches:'Watches',chains:'Chains',rings:'Rings',bracelets:'Bracelets',eyewear:'Eyewear',custom:'Custom'};
+const STYLES = {iced:'Fully diamond set',twotone:'Two-tone',gold:'Solid gold',classic:'Classic'};
+const PRE = {watches:'w',chains:'c',rings:'r',bracelets:'b',eyewear:'e',custom:'x'};
+
+let token = localStorage.getItem('vvsadm') || '';
+let D = null, saved = '', version = '', sel = -1;
+const pending = {}; // path -> {base64, url}
+
+function toast(m, bad){const t=$('#toast');t.textContent=m;t.className=bad?'on bad':'on';clearTimeout(t._);t._=setTimeout(()=>t.className=bad?'bad':'',bad?6000:2600);}
+function busy(on, txt){$('#busy').classList.toggle('hide',!on);if(txt)$('#busyt').textContent=txt;}
+const src = p => pending[p] ? pending[p].url : '/' + String(p||'').replace(/^\/+/,'');
+
+async function api(path, opts={}){
+  const r = await fetch(API + path, {...opts, headers:{'Content-Type':'application/json', ...(token?{Authorization:'Bearer '+token}:{})}});
+  const j = await r.json().catch(()=>({error:'Something went wrong'}));
+  if (r.status === 401 && path !== '/login') { signOut(true); throw new Error(j.error); }
+  if (!r.ok) throw new Error(j.error || 'Something went wrong');
+  return j;
+}
+
+/* ---------- sign in ---------- */
+$('#lf').onsubmit = async e => {
+  e.preventDefault(); $('#lerr').textContent=''; $('#lb').disabled=true; $('#lb').textContent='Signing in…';
+  try{
+    const r = await api('/login',{method:'POST',body:JSON.stringify({email:$('#le').value,password:$('#lp').value})});
+    token = r.token; localStorage.setItem('vvsadm', token); localStorage.setItem('vvsadm_e', r.email);
+    await start();
+  }catch(err){ $('#lerr').textContent = err.message; }
+  $('#lb').disabled=false; $('#lb').textContent='Sign in';
+};
+function signOut(expired){
+  token=''; localStorage.removeItem('vvsadm');
+  $('#app').classList.add('hide'); $('#login').classList.remove('hide');
+  if(expired) $('#lerr').textContent='Please sign in again.';
+}
+$('#out').onclick = () => { if(dirty() && !confirm('You have unpublished changes. Sign out anyway?')) return; signOut(); };
+
+async function start(){
+  busy(true,'Loading');
+  try{
+    const r = await api('/content');
+    D = {home:r.home, products:r.products}; version = r.version; saved = JSON.stringify(D);
+    // restore an unfinished session if there is one
+    try{
+      const draft = JSON.parse(localStorage.getItem('vvsadm_draft')||'null');
+      if(draft && draft.version===version && JSON.stringify(draft.D)!==saved && !draft.hasUploads && confirm('You have unpublished changes from last time. Keep them?')) D = draft.D;
+      else localStorage.removeItem('vvsadm_draft');
+    }catch(e){}
+    $('#who').textContent = 'Signed in as ' + (localStorage.getItem('vvsadm_e')||'');
+    $('#login').classList.add('hide'); $('#app').classList.remove('hide');
+    renderList(); renderHome(); sel=-1; renderEd(); mark();
+  }catch(err){ toast(err.message,true); }
+  busy(false);
+}
+
+/* ---------- state ---------- */
+const dirty = () => D && JSON.stringify(D) !== saved;
+function mark(){
+  const d = dirty();
+  $('#pub').disabled = !d;
+  $('#status').textContent = d ? 'Unpublished changes' : 'All changes live';
+  $('#status').classList.toggle('dirty', d);
+  try{ if(d) localStorage.setItem('vvsadm_draft', JSON.stringify({version, D, hasUploads:Object.keys(pending).length>0})); else localStorage.removeItem('vvsadm_draft'); }catch(e){}
+}
+addEventListener('beforeunload', e => { if(dirty()){ e.preventDefault(); e.returnValue=''; } });
+
+/* tabs + menu */
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  $('#v-products').classList.toggle('hide', t.dataset.tab!=='products');
+  $('#v-home').classList.toggle('hide', t.dataset.tab!=='home');
+  scrollTo(0,0);
+});
+$('#mb').onclick = e => { e.stopPropagation(); $('#dd').classList.toggle('hide'); };
+document.addEventListener('click', e => { if(!e.target.closest('.menu')) $('#dd').classList.add('hide'); });
+$('#discard').onclick = () => {
+  if(!dirty()) return toast('Nothing to discard');
+  if(!confirm('Throw away all unpublished changes?')) return;
+  D = JSON.parse(saved); Object.keys(pending).forEach(k=>delete pending[k]); sel=-1;
+  renderList(); renderEd(); renderHome(); mark();
+};
+
+/* ---------- uploads ---------- */
+const slugify = t => String(t||'').toLowerCase().replace(/\.[a-z0-9]+$/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40) || 'photo';
+const stamp = () => Date.now().toString(36) + Math.random().toString(36).slice(2,5);
+function pickFiles(input){ return new Promise(res => { input.value=''; input.onchange = () => res([...input.files]); input.click(); }); }
+function readB64(blob){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]); r.onerror=rej; r.readAsDataURL(blob); }); }
+async function prepImage(file){
+  // resize big phone photos so the site stays fast
+  const url = URL.createObjectURL(file);
+  const img = await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=()=>rej(new Error('Could not read '+file.name+'. Try a JPG or PNG.')); i.src=url; });
+  const max = 2000, k = Math.min(1, max/Math.max(img.naturalWidth,img.naturalHeight));
+  const c = document.createElement('canvas'); c.width=Math.round(img.naturalWidth*k); c.height=Math.round(img.naturalHeight*k);
+  const x = c.getContext('2d'); x.fillStyle='#000'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height);
+  URL.revokeObjectURL(url);
+  const blob = await new Promise(r=>c.toBlob(r,'image/jpeg',.86));
+  const path = 'img/' + slugify(file.name) + '-' + stamp() + '.jpg';
+  pending[path] = {base64: await readB64(blob), url: URL.createObjectURL(blob)};
+  return path;
+}
+async function addImages(multiple){
+  const files = await pickFiles(Object.assign($('#fimg'),{multiple}));
+  if(!files.length) return [];
+  busy(true,'Preparing photos');
+  const out=[];
+  try{ for(const f of files) out.push(await prepImage(f)); }catch(e){ toast(e.message,true); }
+  busy(false); return out;
+}
+async function addVideo(){
+  const [f] = await pickFiles($('#fvid'));
+  if(!f) return '';
+  if(f.size > 25*1024*1024){ toast('That video is over 25MB. Export a shorter or smaller version (under 10MB is best).',true); return ''; }
+  if(!/mp4$/i.test(f.type) && !/\.mp4$/i.test(f.name)){ toast('Videos need to be MP4.',true); return ''; }
+  busy(true,'Preparing video');
+  const path = 'vid/' + slugify(f.name) + '-' + stamp() + '.mp4';
+  pending[path] = {base64: await readB64(f), url: URL.createObjectURL(f)};
+  busy(false); return path;
+}
+
+/* ---------- products ---------- */
+function renderList(){
+  const q = $('#q').value.trim().toLowerCase();
+  let html='';
+  Object.keys(CATS).forEach(cat=>{
+    const rows = D.products.map((p,i)=>[p,i]).filter(([p])=>p.category===cat && (!q || (p.name+' '+p.description+' '+p.tag).toLowerCase().includes(q)));
+    if(!rows.length) return;
+    html += `<div class="grp lab">${CATS[cat]} · ${rows.length}</div>` + rows.map(([p,i])=>`<button class="it${i===sel?' on':''}" data-i="${i}"><span class="th" style="background-image:url('${esc(src(p.images[0]))}')"></span><span><div class="nm">${esc(p.name||'Untitled product')}</div><div class="ct">${(()=>{const k=p.category==='watches'&&p.style?STYLES[p.style]:CATS[p.category];return (p.tag&&p.tag.toLowerCase()!==k.toLowerCase()?esc(p.tag)+' · ':'')+k;})()}</div></span></button>`).join('');
+  });
+  $('#plist').innerHTML = html || '<div class="empty">No products found.</div>';
+}
+$('#q').oninput = renderList;
+$('#plist').onclick = e => { const b=e.target.closest('[data-i]'); if(!b) return; sel=+b.dataset.i; renderList(); renderEd(); $('#v-products').classList.add('editing'); if(innerWidth<=860) scrollTo(0,0); };
+
+function newId(cat){
+  const pre = PRE[cat]||'p', used = new Set(D.products.map(p=>p.id)); let n=1;
+  while(used.has(pre+n)) n++; return pre+n;
+}
+$('#newp').onclick = () => {
+  D.products.unshift({id:newId('watches'),name:'',category:'watches',style:'iced',tag:'New',description:'',images:[],options:[],specs:[]});
+  sel=0; $('#q').value=''; renderList(); renderEd(); mark(); $('#v-products').classList.add('editing'); scrollTo(0,0);
+  setTimeout(()=>$('#ped [data-k=name]')?.focus(),50);
+};
+
+function renderEd(){
+  const p = D.products[sel], ed = $('#ped');
+  if(!p){ ed.innerHTML='<div class="empty">Pick a product to edit, or add a new one.</div>'; return; }
+  ed.innerHTML = `
+    <button class="pill sm back" data-a="back">← All products</button>
+    <h2>${esc(p.name||'New product')}</h2>
+    <label class="f"><span class="lab">Product name</span><input data-k="name" value="${esc(p.name)}" placeholder="e.g. Fully Diamond Set 41, Blue Arabic Dial"></label>
+    <div class="row2">
+      <label class="f"><span class="lab">Category</span><select data-k="category">${Object.entries(CATS).map(([v,l])=>`<option value="${v}"${p.category===v?' selected':''}>${l}</option>`).join('')}</select></label>
+      ${p.category==='watches'?`<label class="f"><span class="lab">Watch style</span><select data-k="style">${Object.entries(STYLES).map(([v,l])=>`<option value="${v}"${p.style===v?' selected':''}>${l}</option>`).join('')}</select></label>`:'<div></div>'}
+    </div>
+    <label class="f"><span class="lab">Label on the card</span><input data-k="tag" value="${esc(p.tag)}" list="tags" placeholder="Optional, e.g. New"><datalist id="tags"><option>New</option><option>Signature</option><option>Best seller</option><option>Two-tone</option><option>Solid gold</option><option>Custom</option><option>Sold</option></datalist><div class="hint">Leave blank for no label.</div></label>
+    <label class="f"><span class="lab">Description</span><textarea data-k="description" placeholder="One or two short sentences.">${esc(p.description)}</textarea></label>
+
+    <div class="sec"><span class="lab">Photos</span>
+      <div class="pics">${p.images.map((im,i)=>`<div class="pic" style="background-image:url('${esc(src(im))}')">${i?'':'<span class="main">Main</span>'}<div class="ctl"><span><button class="ib" data-a="imgl" data-n="${i}" ${i?'':'disabled'} aria-label="Move left">←</button> <button class="ib" data-a="imgr" data-n="${i}" ${i<p.images.length-1?'':'disabled'} aria-label="Move right">→</button></span><button class="ib x" data-a="imgx" data-n="${i}" aria-label="Remove">✕</button></div></div>`).join('')}
+        <button class="add" data-a="imgadd"><b>+</b>Add photos</button></div>
+      <div class="hint">The first photo is the main one. Use the arrows to reorder.</div>
+    </div>
+
+    <div class="sec"><span class="lab">Options the customer picks</span>
+      ${p.options.map((o,i)=>`<div class="rw"><input data-o="${i}" data-f="label" value="${esc(o.label)}" placeholder="e.g. Bracelet"><input data-o="${i}" data-f="choices" value="${esc(o.choices.join(', '))}" placeholder="e.g. Oyster, Jubilee"><button class="ib x" data-a="optx" data-n="${i}" aria-label="Remove">✕</button></div>`).join('')}
+      <button class="addrow" data-a="optadd">+ Add option</button>
+      <div class="hint">Separate choices with commas. The first choice is selected by default.</div>
+    </div>
+
+    <div class="sec"><span class="lab">Details</span>
+      ${p.specs.map((s,i)=>`<div class="rw two"><input data-s="${i}" data-f="label" value="${esc(s.label)}" placeholder="e.g. Case"><input data-s="${i}" data-f="value" value="${esc(s.value)}" placeholder="e.g. 41mm"><button class="ib x" data-a="spx" data-n="${i}" aria-label="Remove">✕</button></div>`).join('')}
+      <button class="addrow" data-a="spadd">+ Add detail</button>
+    </div>
+
+    <div class="foot">
+      <button class="pill sm" data-a="up" ${sel?'':'disabled'}>↑ Move up</button>
+      <button class="pill sm" data-a="down" ${sel<D.products.length-1?'':'disabled'}>↓ Move down</button>
+      <button class="pill sm" data-a="dup">Duplicate</button>
+      <span class="sp"></span>
+      <button class="pill sm del" data-a="del">Delete product</button>
+    </div>`;
+}
+$('#ped').addEventListener('input', e => {
+  const p = D.products[sel]; if(!p) return; const t=e.target;
+  if(t.dataset.k){ p[t.dataset.k]=t.value;
+    if(t.dataset.k==='category'){ if(t.value==='watches'){p.style=p.style||'iced';} else delete p.style; renderEd(); }
+    if(t.dataset.k==='name') $('#ped h2').textContent = t.value || 'New product';
+    renderList();
+  }
+  if(t.dataset.o!=null){ const o=p.options[+t.dataset.o]; if(t.dataset.f==='choices') o.choices=t.value.split(',').map(s=>s.trim()).filter(Boolean); else o.label=t.value; }
+  if(t.dataset.s!=null){ p.specs[+t.dataset.s][t.dataset.f]=t.value; }
+  mark();
+});
+$('#ped').addEventListener('click', async e => {
+  const b = e.target.closest('[data-a]'); if(!b) return;
+  const p = D.products[sel], n = +b.dataset.n, a = b.dataset.a;
+  const mv = (arr,i,j) => { const [x]=arr.splice(i,1); arr.splice(j,0,x); };
+  if(a==='back'){ $('#v-products').classList.remove('editing'); sel=-1; renderList(); return; }
+  if(a==='imgadd'){ const got = await addImages(true); if(!got.length) return; p.images.push(...got); }
+  if(a==='imgl') mv(p.images,n,n-1);
+  if(a==='imgr') mv(p.images,n,n+1);
+  if(a==='imgx'){ if(!confirm('Remove this photo from the product?')) return; p.images.splice(n,1); }
+  if(a==='optadd') p.options.push({label:'',choices:[]});
+  if(a==='optx') p.options.splice(n,1);
+  if(a==='spadd') p.specs.push({label:'',value:''});
+  if(a==='spx') p.specs.splice(n,1);
+  if(a==='up'){ mv(D.products,sel,sel-1); sel--; }
+  if(a==='down'){ mv(D.products,sel,sel+1); sel++; }
+  if(a==='dup'){ const c=JSON.parse(JSON.stringify(p)); c.id=newId(c.category); c.name+=' (copy)'; D.products.splice(sel+1,0,c); sel++; }
+  if(a==='del'){ if(!confirm(`Delete “${p.name||'this product'}” from the website?`)) return; D.products.splice(sel,1); sel=-1; $('#v-products').classList.remove('editing'); }
+  renderList(); renderEd(); mark();
+  if(a==='optadd'||a==='spadd'){ const ins=$('#ped').querySelectorAll(a==='optadd'?'[data-o][data-f=label]':'[data-s][data-f=label]'); ins[ins.length-1]?.focus(); }
+});
+
+/* ---------- homepage ---------- */
+function renderHome(){
+  const h = D.home;
+  $('#banner').innerHTML = h.banner.map((b,i)=>`<div class="bn"><input data-b="${i}" value="${esc(b.text)}" placeholder="e.g. Complimentary shipping"><button class="ib" data-ba="up" data-n="${i}" ${i?'':'disabled'}>↑</button><button class="ib" data-ba="down" data-n="${i}" ${i<h.banner.length-1?'':'disabled'}>↓</button><button class="ib x" data-ba="x" data-n="${i}">✕</button></div>`).join('');
+  $('#slides').innerHTML = h.slides.map((s,i)=>`
+    <div class="slide">
+      <div class="prev" style="background-image:url('${esc(src(s.image))}');background-position:center ${s.focus??50}%">${s.video?'<span class="vd">Video</span>':''}<div class="cap">${esc(s.caption)}</div></div>
+      <div>
+        <div class="lab" style="margin-bottom:14px">Slide ${i+1}</div>
+        <label class="f"><span class="lab">Caption</span><input data-sl="${i}" data-f="caption" value="${esc(s.caption)}"></label>
+        <label class="f"><span class="lab">Photo position</span><input type="range" min="0" max="100" data-sl="${i}" data-f="focus" value="${s.focus??50}"><div class="hint">Slide to choose which part of the photo stays in view.</div></label>
+        <div class="acts">
+          <button class="pill sm" data-sa="img" data-n="${i}">Change photo</button>
+          <button class="pill sm" data-sa="vid" data-n="${i}">${s.video?'Change video':'Add video'}</button>
+          ${s.video?`<button class="pill sm" data-sa="novid" data-n="${i}">Remove video</button>`:''}
+        </div>
+        <div class="acts" style="margin-top:14px">
+          <button class="pill sm" data-sa="up" data-n="${i}" ${i?'':'disabled'}>↑ Up</button>
+          <button class="pill sm" data-sa="down" data-n="${i}" ${i<h.slides.length-1?'':'disabled'}>↓ Down</button>
+          <button class="pill sm del" data-sa="x" data-n="${i}">Delete slide</button>
+        </div>
+        ${s.video?'<div class="hint" style="margin-top:10px">With a video, the photo shows while it loads.</div>':''}
+      </div>
+    </div>`).join('');
+}
+$('#v-home').addEventListener('input', e => {
+  const t=e.target, h=D.home;
+  if(t.dataset.b!=null) h.banner[+t.dataset.b].text=t.value;
+  if(t.dataset.sl!=null){ const s=h.slides[+t.dataset.sl];
+    if(t.dataset.f==='focus'){ s.focus=+t.value; t.closest('.slide').querySelector('.prev').style.backgroundPosition=`center ${s.focus}%`; }
+    else { s.caption=t.value; t.closest('.slide').querySelector('.cap').textContent=t.value; } }
+  mark();
+});
+$('#v-home').addEventListener('click', async e => {
+  const h=D.home, mv=(arr,i,j)=>{const [x]=arr.splice(i,1);arr.splice(j,0,x);};
+  const b=e.target.closest('[data-ba],[data-sa],#addban,#addslide'); if(!b) return;
+  const n=+b.dataset.n;
+  if(b.id==='addban'){ h.banner.push({text:''}); renderHome(); mark(); const ins=$('#banner').querySelectorAll('input'); ins[ins.length-1].focus(); return; }
+  if(b.id==='addslide'){ const [im]=await addImages(false); if(!im) return; h.slides.push({caption:'',image:im,focus:50}); renderHome(); mark(); const ins=$('#slides').querySelectorAll('[data-f=caption]'); ins[ins.length-1].focus(); return; }
+  const a=b.dataset.ba||b.dataset.sa;
+  if(b.dataset.ba){ if(a==='up')mv(h.banner,n,n-1); if(a==='down')mv(h.banner,n,n+1); if(a==='x')h.banner.splice(n,1); }
+  else {
+    const s=h.slides[n];
+    if(a==='img'){ const [im]=await addImages(false); if(!im) return; s.image=im; }
+    if(a==='vid'){ const v=await addVideo(); if(!v) return; s.video=v; }
+    if(a==='novid') delete s.video;
+    if(a==='up')mv(h.slides,n,n-1);
+    if(a==='down')mv(h.slides,n,n+1);
+    if(a==='x'){ if(h.slides.length<2) return toast('Keep at least one slide.',true); if(!confirm('Delete this slide?')) return; h.slides.splice(n,1); }
+  }
+  renderHome(); mark();
+});
+
+/* ---------- publish ---------- */
+function check(){
+  for(const p of D.products){
+    if(!p.name.trim()) return 'A product is missing its name.';
+    if(!p.images.length) return `“${p.name}” needs at least one photo.`;
+    if(!p.description.trim()) return `“${p.name}” needs a description.`;
+  }
+  if(D.home.slides.some(s=>!s.caption.trim())) return 'Every hero slide needs a caption.';
+  return '';
+}
+$('#pub').onclick = async () => {
+  const problem = check();
+  if(problem){ toast(problem,true); return; }
+  const json = JSON.stringify(D);
+  const uploads = Object.keys(pending).filter(p=>pending[p].base64 && json.includes('"'+p+'"')).map(p=>({path:p,base64:pending[p].base64}));
+  busy(true, uploads.length ? 'Uploading and publishing' : 'Publishing');
+  try{
+    const r = await api('/save',{method:'POST',body:JSON.stringify({home:D.home,products:D.products,uploads,version})});
+    uploads.forEach(u=>delete pending[u.path].base64);
+    version = r.version; saved = JSON.stringify(D); mark();
+    toast('Published. The website updates in a minute or two.');
+  }catch(err){ toast(err.message,true); }
+  busy(false);
+};
+
+if(token) start();
+</script>
+</body>
+</html>
