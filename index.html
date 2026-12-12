@@ -34,7 +34,11 @@ h1,h2,h3{font-weight:700;text-transform:uppercase;letter-spacing:-.02em;line-hei
 .ann{height:34px;background:#000;border-bottom:1px solid #141414;position:relative;z-index:61;display:flex;align-items:center;justify-content:center;gap:14px}
 .ann .as{font-family:Stamp,F,sans-serif;font-weight:600;font-size:12px;letter-spacing:-.01em;color:#fff}
 .ann .ar{width:1px;height:11px;background:#333}
-.ann .at2{font-size:9.5px;letter-spacing:.26em;margin-right:-.26em;text-transform:uppercase;font-weight:500;color:#9a9a9a}
+.ann .at2{position:relative;display:grid;overflow:hidden;height:14px;align-items:center;}
+.ann .at2>span{grid-area:1/1;opacity:0;transform:translateY(100%);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.ann .at2>span.on{opacity:1;transform:none}
+.ann .at2>span.out{opacity:0;transform:translateY(-100%)}
+.ann .at2>span{font-size:9.5px;letter-spacing:.26em;margin-right:-.26em;text-transform:uppercase;font-weight:500;color:#9a9a9a}
 .ann span{white-space:nowrap}
 
 
@@ -51,6 +55,8 @@ header.nav.solid{background:rgba(8,8,8,.82);border-color:rgba(255,255,255,.16)}
 .logo img{height:22px}
 .bagbtn{display:flex;align-items:center;position:relative}
 .bagbtn svg{width:19px;height:19px}
+#wishbtn{margin-right:14px}
+#wishbtn .cnt{background:#fff;color:#000}
 .cnt{position:absolute;right:-9px;top:-7px;min-width:16px;height:16px;border-radius:8px;background:var(--bl);color:#fff;font-size:9px;font-weight:700;display:grid;place-items:center;padding:0 4px;letter-spacing:0}
 .burger{display:none;width:22px;height:10px;border-top:1.5px solid #fff;border-bottom:1.5px solid #fff}
 .mmenu{position:fixed;inset:0;background:var(--bk);z-index:80;transform:translateX(-100%);transition:transform .45s cubic-bezier(.7,0,.2,1);padding:28px 24px;display:flex;flex-direction:column}
@@ -72,7 +78,8 @@ header.nav.solid{background:rgba(8,8,8,.82);border-color:rgba(255,255,255,.16)}
 .drawer .pill.wa,.pd .pill.wa{background:#111;border-color:rgba(255,255,255,.2)}
 .fab{position:fixed;right:22px;bottom:22px;z-index:70;transition:opacity .3s,transform .3s}
 .fab.hide{opacity:0;transform:translateY(16px);pointer-events:none}
-.fab .pill{width:54px;height:54px;padding:0;justify-content:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}
+.fab .pill{width:54px;height:54px;padding:0;justify-content:center;border-color:rgba(37,211,102,.45);box-shadow:0 0 0 1px rgba(37,211,102,.18),0 0 16px 2px rgba(37,211,102,.32),0 10px 30px -10px rgba(0,0,0,.7);animation:waglow 3s ease-in-out infinite}
+@keyframes waglow{50%{box-shadow:0 0 0 1px rgba(37,211,102,.28),0 0 24px 5px rgba(37,211,102,.45),0 10px 30px -10px rgba(0,0,0,.7)}}
 .fab .pill svg{width:22px;height:22px}
 .fab .t{display:none}
 
@@ -91,7 +98,9 @@ header.nav.solid{background:rgba(8,8,8,.82);border-color:rgba(255,255,255,.16)}
 .nb{white-space:nowrap}
 .hh .sc{font-family:Script;font-size:24px;line-height:1.1;color:#fff;padding-left:2px}
 .hh .tt{white-space:normal;max-width:16em;font-weight:800;font-size:24px;letter-spacing:-.015em;line-height:1.05;text-transform:uppercase;color:#fff}
-.htx .ctas{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.htx .ctas{display:grid;grid-template-columns:repeat(2,124px);gap:8px;margin-top:12px}
+.htx .ctas .pill{box-sizing:border-box;width:100%!important;height:34px!important;padding:0!important;justify-content:center;border:1px solid #fff;font-size:8.5px;letter-spacing:.2em}
+.htx .ctas .pill.wa{border-color:rgba(255,255,255,.55)}
 .pill.sm{height:30px;width:118px;padding:0 0 0 .2em;justify-content:center;font-size:8.5px;letter-spacing:.2em;gap:6px;line-height:1}
 .pill.sm.w{border:1px solid #fff}
 .pill.sm svg{width:12px;height:12px}
@@ -223,6 +232,7 @@ button.set{width:100%;background:none;border:0;border-bottom:1px solid var(--ln)
  .set .svi svg{display:block;width:100%;height:auto}
  .set .svd{display:block;font-size:13px;color:var(--st);font-weight:300;margin-top:10px;line-height:1.5}
 }
+.slead{transition:opacity .25s}
 .ectas{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .pill.ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
 .vmap.view{margin-top:20px}
@@ -398,31 +408,78 @@ footer.ft{border-top:1px solid var(--ln);padding:44px 40px 0;max-width:1440px;ma
 .note{font-size:12px;color:var(--st);line-height:1.55;margin:12px 0 18px;font-weight:300}
 .empty{padding:60px 0;text-align:center;color:var(--st)}
 
-/* product modal */
-.pm{position:fixed;inset:0;z-index:95;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .35s}
-.pm.on{opacity:1;pointer-events:auto}
-.pmi{width:min(1120px,94vw);max-height:92vh;background:#080808;border:1px solid var(--ln);border-radius:6px;display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden;transform:translateY(20px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.pm.on .pmi{transform:none}
-.pg{position:relative;background:#000;min-height:560px}
-.pg .im{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .5s}
-.pg .im.on{opacity:1}
-.pg .dots{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:2}
-.pg .dots i{width:22px;height:2px;background:rgba(255,255,255,.35);cursor:pointer}
-.pg .dots i.on{background:#fff}
-.pd{padding:40px 40px 34px;overflow:auto;display:flex;flex-direction:column}
-.pd h3{font-size:34px;margin:14px 0 10px}
-.pd .pr{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--blt)}
-.pd .ds{font-size:14px;line-height:1.65;color:var(--tx);font-weight:300;margin-top:18px}
-.opt{margin-top:24px}
-.opt .lab{color:var(--st);margin-bottom:10px;display:block}
+/* product page */
+.pm{position:fixed;inset:0;z-index:95;background:#080808;opacity:0;pointer-events:none;transform:translateY(16px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1);overflow-y:auto;overscroll-behavior:contain}
+.pm.on{opacity:1;pointer-events:auto;transform:none}
+.pmbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 28px;background:rgba(8,8,8,.92);border-bottom:1px solid var(--ln)}
+.pmbar .back{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.pmbar .back svg{width:16px;height:16px}
+.pmbar .ico{display:flex;gap:4px}
+.ib{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:#fff;transition:background .2s}
+.ib:hover{background:#1a1a1a}.ib svg{width:19px;height:19px}
+.ib.fav.on svg{fill:#fff}
+.pmi{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;padding:28px 28px 60px}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-self:start}
+.pg .im{aspect-ratio:4/5;background:#111 center/cover no-repeat;border-radius:4px}
+.pg .im:first-child{grid-column:1/-1}
+.pg .cnt{display:none}
+.pd{position:sticky;top:84px;align-self:start}
+.crumb{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--st)}
+.crumb b{color:#fff;font-weight:500}
+.pd h3{font-size:30px;line-height:1.08;margin:10px 0 12px;letter-spacing:-.015em}
+.prow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pd .pr{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#fff;font-weight:500}
+.instock{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--st)}
+.instock i{width:7px;height:7px;border-radius:50%;background:#3ccf6e}
+.pd .ds{font-size:14px;line-height:1.6;color:var(--tx);font-weight:300;margin-top:14px}
+.opt{margin-top:18px}
+.opt .lab{color:var(--st);margin-bottom:8px;display:block}
+.opt .lab em{font-style:normal;color:#fff;margin-left:6px}
 .opts{display:flex;gap:8px;flex-wrap:wrap}
 .opts button{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--ln);font-size:12px;transition:all .2s}
 .opts button.on{border-color:#fff;background:#fff;color:var(--bk)}
-.pd .acts{display:grid;gap:10px;margin-top:30px}
-.pd .x{position:absolute;right:18px;top:16px}
-.specs{margin-top:26px;border-top:1px solid var(--ln)}
-.specs div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--ln);font-size:12.5px}
+.qrow{display:flex;align-items:center;gap:10px;margin-top:20px}
+.qty2{display:flex;align-items:center;height:50px;border:1px solid var(--ln);border-radius:999px}
+.qty2 button{width:44px;height:100%;font-size:18px;color:#fff}
+.qty2 span{min-width:22px;text-align:center;font-size:14px}
+.qrow .pill{flex:1;justify-content:center}
+.qrow .ib{width:50px;height:50px;border:1px solid var(--ln);flex:none}
+.pd .wa.full{margin-top:10px;width:100%;justify-content:center}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.perks div{border:1px solid var(--ln);border-radius:6px;padding:12px 10px;font-size:11px;line-height:1.35;color:var(--tx)}
+.perks svg{width:16px;height:16px;display:block;margin-bottom:6px;color:var(--blt)}
+.acc{margin-top:20px;border-top:1px solid var(--ln)}
+.acc details{border-bottom:1px solid var(--ln)}
+.acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:15px 0;cursor:pointer;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font-size:16px;color:var(--st)}
+.acc details[open] summary::after{content:"–"}
+.acc .ab{padding:0 0 16px;font-size:13px;line-height:1.6;color:var(--tx);font-weight:300}
+.specs div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid #161616;font-size:12.5px}
+.specs div:last-child{border-bottom:0}
 .specs div span:first-child{color:var(--st)}
+.rel{max-width:1280px;margin:0 auto;padding:10px 28px 90px}
+.rel h4{font-size:20px;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:16px}
+.relg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sbar{display:none}
+@media (max-width:900px){
+ .pmbar{padding:0 10px 0 16px;height:54px}
+ .pmi{grid-template-columns:1fr;gap:0;padding:0 0 10px}
+ .pg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;position:relative;scrollbar-width:none}
+ .pg::-webkit-scrollbar{display:none}
+ .pg .im{flex:0 0 100%;scroll-snap-align:start;border-radius:0;aspect-ratio:4/5}
+ .pgw{position:relative}
+ .pgw .cnt{display:block;position:absolute;right:14px;top:12px;background:rgba(10,10,10,.7);border-radius:999px;padding:5px 10px;font-family:Mono;font-size:10px;letter-spacing:.1em}
+ .pd{position:static;padding:18px 20px 0}
+ .pd h3{font-size:24px}
+ .relg{grid-template-columns:1fr 1fr;gap:22px 10px}
+ .rel{padding:24px 20px 110px}
+ .sbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:96;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(8,8,8,.96);border-top:1px solid var(--ln);transform:translateY(110%);transition:transform .35s}
+ .sbar.on{transform:none}
+ .sbar .pill{flex:1;justify-content:center;height:48px}
+ .sbar .wa{flex:0 0 48px;padding:0;justify-content:center}
+ .sbar .wa .t{display:none}
+}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,220%);opacity:0;z-index:99;background:#fff;color:var(--bk);padding:14px 22px;border-radius:999px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .toast.on{transform:translate(-50%,0);opacity:1}
 
@@ -471,10 +528,6 @@ footer.ft{border-top:1px solid var(--ln);padding:44px 40px 0;max-width:1440px;ma
  .grid{grid-template-columns:1fr 1fr;gap:26px 10px}
  .custom{grid-template-columns:1fr}.custom .im{min-height:380px}.custom .im::after{background:linear-gradient(180deg,rgba(17,17,17,0) 60%,var(--g1))}.custom .tx{padding:40px 22px 50px}
  .visit{grid-template-columns:1fr}.visit>div{border-right:0;border-bottom:1px solid var(--ln);padding:36px 20px}
- .pmi{grid-template-columns:1fr;max-height:94vh;overflow:auto;width:100vw;border-radius:0;height:100svh;max-height:none}
- .pm{place-items:end}
- .pg{min-height:62vw;aspect-ratio:1}
- .pd{padding:26px 20px 30px;overflow:visible}
  .fab{right:14px;bottom:14px}
  .fab .t{display:none}.fab{}
  .fab .pill{width:50px;height:50px}
@@ -515,13 +568,13 @@ footer.ft{border-top:1px solid var(--ln);padding:44px 40px 0;max-width:1440px;ma
 <body>
 
 <!-- announcement -->
-<div class="ann"><span class="as">©VVS KID</span><i class="ar"></i><span class="at2">Complimentary shipping</span></div>
+<div class="ann"><span class="as">©VVS KID</span><i class="ar"></i><span class="at2" id="annr"><span class="on">Complimentary shipping</span><span>Now taking international orders</span><span>Final week for Christmas orders</span><span>New stock just landed</span></span></div>
 
 <div class="stickwrap">
 <header class="nav" id="nav">
   <div class="l"><button class="burger" id="burger" aria-label="Menu"></button><div class="dd"><a class="lab" href="#watches" data-f="watches">Watches<svg class="chev" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m1 1 4 4 4-4"/></svg></a><div class="menu"><a href="#watches" data-f="watches">All watches</a><a href="#watches" data-f="iced">Fully diamond set</a><a href="#watches" data-f="twotone">Two-tone</a><a href="#watches" data-f="gold">Solid gold</a><a href="#watches" data-f="classic">Classic</a></div></div><div class="dd"><a class="lab" href="#jewellery" data-f="jewellery">Jewellery<svg class="chev" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m1 1 4 4 4-4"/></svg></a><div class="menu"><a href="#jewellery" data-f="jewellery">All jewellery</a><a href="#jewellery" data-f="chains">Chains</a><a href="#jewellery" data-f="rings">Rings</a><a href="#jewellery" data-f="bracelets">Bracelets</a></div></div><a class="lab" href="#eyewear" data-f="eyewear">Eyewear</a><div class="dd"><a class="lab" href="#services" data-f="services">Services<svg class="chev" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m1 1 4 4 4-4"/></svg></a><div class="menu"><a href="#custom" data-f="custom">Custom pieces</a><a href="#service" data-f="service">Polish and service</a></div></div></div>
   <a class="logo" href="#top" aria-label="VVSKID home"><img src="img/vvs-kid-wordmark-white.svg" alt="VVSKID"></a>
-  <div class="r"><a class="lab" href="#craft">The Craft</a><a class="lab" href="#visit">Visit</a><button class="bagbtn lab" id="bagbtn" aria-label="Bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt" id="cnt">0</span></button></div>
+  <div class="r"><a class="lab" href="#craft">The Craft</a><a class="lab" href="#visit">Visit</a><button class="bagbtn lab" id="wishbtn" aria-label="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span class="cnt" id="wcnt">0</span></button><button class="bagbtn lab" id="bagbtn" aria-label="Bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt" id="cnt">0</span></button></div>
 </header>
 </div>
 
@@ -616,12 +669,12 @@ footer.ft{border-top:1px solid var(--ln);padding:44px 40px 0;max-width:1440px;ma
 
 <!-- SHOP -->
 <section data-view="watches" class="pad shop view" id="watches"><div class="wrap">
-  <div class="sh rv"><div><div class="stamp eb">©VVS KID * PRICE ON REQUEST</div><h2>Watches</h2><p class="slead">Fully diamond set, bezel set or untouched. Every watch can be customised to order.</p></div>
+  <div class="sh rv"><div><div class="stamp eb">©VVS KID * PRICE ON REQUEST</div><h2>Watches</h2><p class="slead" id="lead-watches">Fully diamond set, bezel set or untouched. Every watch can be customised to order.</p></div>
     <div class="chips"><button class="chip on" data-g="watches" data-v="all">All</button><button class="chip" data-g="watches" data-v="iced">Fully diamond set</button><button class="chip" data-g="watches" data-v="twotone">Two-tone</button><button class="chip" data-g="watches" data-v="gold">Solid gold</button><button class="chip" data-g="watches" data-v="classic">Classic</button></div></div>
   <div class="grid" id="g-watches"></div>
 </div></section>
 <section data-view="jewellery" class="pad shop view" id="jewellery"><div class="wrap">
-  <div class="sh rv"><div><div class="stamp eb">©VVS KID * PRICE ON REQUEST</div><h2>Jewellery</h2><p class="slead">Chains, rings, bracelets and one-off custom pieces, set by hand in Hatton Garden.</p></div>
+  <div class="sh rv"><div><div class="stamp eb">©VVS KID * PRICE ON REQUEST</div><h2>Jewellery</h2><p class="slead" id="lead-jewellery">Chains, rings, bracelets and one-off custom pieces. Diamond set, in stock now or made to order.</p></div>
     <div class="chips"><button class="chip on" data-g="jewellery" data-v="all">All</button><button class="chip" data-g="jewellery" data-v="chains">Chains</button><button class="chip" data-g="jewellery" data-v="rings">Rings</button><button class="chip" data-g="jewellery" data-v="bracelets">Bracelets</button><button class="chip" data-g="jewellery" data-v="custom">Custom</button></div></div>
   <div class="grid" id="g-jewellery"></div>
 </div></section>
@@ -687,6 +740,10 @@ footer.ft{border-top:1px solid var(--ln);padding:44px 40px 0;max-width:1440px;ma
 
 <!-- Bag drawer -->
 <div class="scrim" id="scrim"></div>
+<aside class="drawer" id="wish" aria-label="Your wishlist">
+  <div class="dh"><span class="lab">Wishlist (<span id="wcnt2">0</span>)</span><button class="lab mut" id="wishclose">Close</button></div>
+  <div class="db" id="wishitems"></div>
+</aside>
 <aside class="drawer" id="bag" aria-label="Your bag">
   <div class="dh"><span class="lab">Your bag (<span id="cnt2">0</span>)</span><button class="lab mut" id="bagclose">Close</button></div>
   <div class="db" id="bagitems"></div>
@@ -699,10 +756,13 @@ footer.ft{border-top:1px solid var(--ln);padding:44px 40px 0;max-width:1440px;ma
 </aside>
 
 <!-- Product modal -->
-<div class="pm" id="pm"><div class="pmi" style="position:relative">
-  <div class="pg" id="pg"></div>
-  <div class="pd" id="pd"></div>
-</div></div>
+<div class="pm" id="pm" role="dialog" aria-label="Product">
+  <div class="pmbar"><button class="back" id="pmx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+    <div class="ico"><button class="ib" id="pshare" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><button class="ib fav" id="pfav" aria-label="Add to wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button><button class="ib" id="pbag" aria-label="Bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></button></div></div>
+  <div class="pmi"><div class="pgw"><div class="pg" id="pg"></div><span class="cnt" id="pgc"></span></div><div class="pd" id="pd"></div></div>
+  <div class="rel"><h4>You may also like</h4><div class="relg" id="relg"></div></div>
+  <div class="sbar" id="sbar"><button class="pill w" id="sadd">Add to bag</button><a class="pill wa" id="swa" target="_blank" rel="noopener"></a></div>
+</div>
 
 <div class="cov" id="cov" aria-hidden="true">
   <button class="x lab" id="cclose">Close</button>
@@ -834,6 +894,8 @@ function initMap(){if(mapOn||!window.L||!document.getElementById('map').offsetWi
 (()=>{const sc=document.createElement('script');sc.src='lib/leaflet.js';sc.onload=initMap;document.head.appendChild(sc);
  addEventListener('hashchange',()=>setTimeout(initMap,200));
  if(window.ResizeObserver)new ResizeObserver(()=>initMap()).observe(document.getElementById('map'));})();
+/* announcement rotator */
+{const it=[...document.querySelectorAll('#annr>span')];let k=0;setInterval(()=>{const a=it[k];a.classList.remove('on');a.classList.add('out');setTimeout(()=>a.classList.remove('out'),600);k=(k+1)%it.length;it[k].classList.add('on');},3500);}
 /* hero slideshow */
 const slides=[...document.querySelectorAll('.slide')],bars=document.getElementById('bars'),hh=document.getElementById('hh'),htx=document.getElementById('htx');
 bars.innerHTML=slides.map(()=>'<div class="bar"><i></i></div>').join('');
@@ -880,7 +942,10 @@ const rp=()=>{const m=rail.scrollWidth-rail.clientWidth;const f=m>0?rail.scrollL
 rail.addEventListener('scroll',rp,{passive:true});addEventListener('resize',rp);setTimeout(rp,100);
 
 /* filters */
-function filt(g,v){document.querySelectorAll(`.chip[data-g="${g}"]`).forEach(c=>c.classList.toggle('on',c.dataset.v===v));
+const LEADS={watches:{all:'Fully diamond set, bezel set or untouched. Every watch can be customised to order.',iced:'Fully diamond set from the case to the bracelet. Every angle catches the light.',twotone:'Steel and gold, finished with diamonds. Two-tone pieces with real presence.',gold:'Solid gold cases and bracelets, diamond set or left clean.',classic:'Untouched classics, ready to wear as they are or customised to order.'},
+ jewellery:{all:'Chains, rings, bracelets and one-off custom pieces. Diamond set, in stock now or made to order.',chains:'From tennis chains to custom Cuban links, whatever you have in mind, we can make it happen.',rings:'From your dream engagement ring to a championship ring. Every stone chosen with care, every setting built to last.',bracelets:'A wide range of diamond set bracelets in stock and ready to wear, with custom pieces made to order.',custom:'You dream it, we make it happen. One-off pieces designed with you and brought to reality.'}};
+function setLead(g,v){const el=document.getElementById('lead-'+g);const t=LEADS[g]&&(LEADS[g][v]||LEADS[g].all);if(!el||!t||el.textContent===t)return;el.style.opacity=0;setTimeout(()=>{el.textContent=t;el.style.opacity=1;},180);}
+function filt(g,v){setLead(g,v);document.querySelectorAll(`.chip[data-g="${g}"]`).forEach(c=>c.classList.toggle('on',c.dataset.v===v));
   document.querySelectorAll(`#g-${g} .card`).forEach(c=>c.classList.toggle('hide',!(v==='all'||c.dataset.sub===v)));}
 document.querySelectorAll('.chip[data-g]').forEach(c=>c.onclick=()=>filt(c.dataset.g,c.dataset.v));
 const ROUTE={iced:['watches','iced'],twotone:['watches','twotone'],gold:['watches','gold'],classic:['watches','classic'],watches:['watches','all'],jewellery:['jewellery','all'],chains:['jewellery','chains'],rings:['jewellery','rings'],bracelets:['jewellery','bracelets'],eyewear:['eyewear','all']};
@@ -904,32 +969,70 @@ document.getElementById('bagitems').addEventListener('click',e=>{const q=e.targe
   if(q){const b=bag[+q.dataset.q];b.q=Math.max(1,b.q+(+q.dataset.d));renderBag();}
   if(r){bag.splice(+r.dataset.rm,1);renderBag();}});
 const openBag=()=>{bagEl.classList.add('on');scrim.classList.add('on');document.body.style.overflow='hidden';};
-const closeAll=()=>{bagEl.classList.remove('on');pm.classList.remove('on');scrim.classList.remove('on');document.body.style.overflow='';};
+const closeAll=()=>{bagEl.classList.remove('on');pm.classList.remove('on');document.getElementById('wish').classList.remove('on');document.getElementById('sbar').classList.remove('on');scrim.classList.remove('on');document.body.style.overflow='';if(location.search.includes('p=')){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}};
 document.getElementById('bagbtn').onclick=openBag;document.getElementById('bagclose').onclick=closeAll;scrim.onclick=closeAll;
 addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();});
 
-/* product modal */
-let sel={},gi=0,cp=null;
+/* product page */
+let sel={},cp=null,qn=1;
+let wish=[];try{wish=JSON.parse(localStorage.getItem('vvswish')||'[]')}catch(e){}
+const saveWish=()=>{try{localStorage.setItem('vvswish',JSON.stringify(wish))}catch(e){}};
+const CATN={watches:'Watches',chains:'Chains',bracelets:'Bracelets',rings:'Rings',eyewear:'Eyewear',custom:'Custom'};
+const SUBN={iced:'Fully diamond set',twotone:'Two-tone',gold:'Solid gold',classic:'Classic'};
+const PK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">';
 function openP(id){
-  cp=byId[id];sel={};Object.entries(cp.opt).forEach(([k,v])=>sel[k]=v[0]);gi=0;
-  document.getElementById('pg').innerHTML=cp.img.map((s,i)=>`<div class="im ${i?'':'on'}" style="background-image:url(img/${s})"></div>`).join('')+(cp.img.length>1?`<div class="dots">${cp.img.map((s,i)=>`<i data-g="${i}" class="${i?'':'on'}"></i>`).join('')}</div>`:'');
-  renderPD();pm.classList.add('on');scrim.classList.add('on');document.body.style.overflow='hidden';
+  cp=byId[id];if(!cp)return;sel={};Object.entries(cp.opt).forEach(([k,v])=>sel[k]=v[0]);qn=1;
+  const pg=document.getElementById('pg');pg.innerHTML=cp.img.map(s=>`<div class="im" style="background-image:url(img/${s})"></div>`).join('');pg.scrollLeft=0;
+  document.getElementById('pgc').textContent=cp.img.length>1?`1 / ${cp.img.length}`:'';
+  const rel=P.filter(p=>p.id!==cp.id&&p.cat===cp.cat).concat(P.filter(p=>p.id!==cp.id&&p.cat!==cp.cat)).slice(0,4);
+  document.getElementById('relg').innerHTML=rel.map(cardHTML).join('');
+  renderPD();pm.scrollTop=0;pm.classList.add('on');document.body.style.overflow='hidden';
+  try{history.replaceState(null,'',location.pathname+'?p='+cp.id+location.hash)}catch(e){}
 }
+function enqMsg(){return `Hi VVSKID, I'd like to buy the ${cp.name}${Object.keys(sel).length?' ('+Object.values(sel).join(', ')+')':''}${qn>1?' x'+qn:''}. Could you send me the price and availability?`}
 function renderPD(){
-  const p=cp;const enq=`Hi VVSKID, I'm interested in the ${p.name} (${Object.values(sel).join(', ')}). Could you send me the price and availability?`;
-  document.getElementById('pd').innerHTML=`<button class="x lab mut" id="pmx">Close</button>
-  <div class="lab mut">${({watches:'Watches',chains:'Chains',bracelets:'Bracelets',rings:'Rings',eyewear:'Eyewear',custom:'Custom'})[p.cat]}</div>
-  <h3>${p.name}</h3><div class="pr">Price on request</div><p class="ds">${p.d}</p>
-  ${Object.entries(p.opt).map(([k,v])=>`<div class="opt"><span class="lab">${k}</span><div class="opts">${v.map(x=>`<button data-k="${k}" data-v="${x}" class="${sel[k]===x?'on':''}">${x}</button>`).join('')}</div></div>`).join('')}
-  <div class="acts"><button class="pill w full" id="addb">Add to bag</button><a class="pill wa full" href="${waLink(enq)}" target="_blank" rel="noopener">${WAICON}<span>Enquire on WhatsApp</span></a></div>
-  <div class="specs">${p.sp.map(s=>`<div><span>${s[0]}</span><span>${s[1]}</span></div>`).join('')}<div><span>Shipping</span><span>Worldwide, from London</span></div></div>`;
-  document.getElementById('pmx').onclick=closeAll;
-  document.getElementById('addb').onclick=()=>{const key=p.id+JSON.stringify(sel);const ex=bag.find(b=>b.k===key);if(ex)ex.q++;else bag.push({k:key,id:p.id,o:{...sel},q:1});renderBag();toast();pm.classList.remove('on');setTimeout(openBag,250);};
+  const p=cp,fav=wish.includes(p.id),stock=p.cat!=='custom';
+  document.getElementById('pd').innerHTML=`<div class="crumb">${CATN[p.cat]}${p.sub&&SUBN[p.sub]?' / <b>'+SUBN[p.sub]+'</b>':''}</div>
+  <h3>${p.name}</h3>
+  <div class="prow"><span class="pr">Price on request</span><span class="instock">${stock?'<i></i>In stock':'Made to order'}</span></div>
+  <p class="ds">${p.d}</p>
+  ${Object.entries(p.opt).map(([k,v])=>`<div class="opt"><span class="lab">${k}<em>${sel[k]}</em></span><div class="opts">${v.map(x=>`<button data-k="${k}" data-v="${x}" class="${sel[k]===x?'on':''}">${x}</button>`).join('')}</div></div>`).join('')}
+  <div class="qrow" id="qrow"><div class="qty2"><button data-qd="-1" aria-label="Less">−</button><span>${qn}</span><button data-qd="1" aria-label="More">+</button></div><button class="pill w" id="addb">Add to bag</button><button class="ib fav${fav?' on':''}" id="favb" aria-label="Add to wishlist">${'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>'}</button></div>
+  <a class="pill wa full" id="pwa" href="${waLink(enqMsg())}" target="_blank" rel="noopener">${WAICON}<span>Buy on WhatsApp</span></a>
+  <div class="perks"><div>${PK}<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>Complimentary worldwide shipping</div><div>${PK}<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21Z"/><circle cx="12" cy="10" r="2.3"/></svg>Personal drop-off in London</div><div>${PK}<path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/></svg>Customise to order</div></div>
+  <div class="acc"><details open><summary>Details</summary><div class="ab specs">${p.sp.map(s=>`<div><span>${s[0]}</span><span>${s[1]}</span></div>`).join('')}<div><span>Ref</span><span>VVS-${p.id.toUpperCase()}</span></div></div></details>
+  <details><summary>Shipping and delivery</summary><div class="ab">Complimentary insured shipping worldwide from London. Personal drop-off is available on request. Collection by appointment from 32 The Arcade, Hatton Garden.</div></details>
+  <details><summary>How to buy</summary><div class="ab">No payment is taken online. Add the piece to your bag or tap Buy on WhatsApp, and we'll confirm price, availability and delivery with you directly.</div></details></div>`;
+  document.getElementById('addb').onclick=addCur;
+  document.getElementById('favb').onclick=toggleFav;
+  const swa=document.getElementById('swa');swa.href=waLink(enqMsg());swa.innerHTML=WAICON+'<span class="t">WhatsApp</span>';
+  document.getElementById('pfav').classList.toggle('on',fav);
 }
-document.getElementById('pd').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){sel[b.dataset.k]=b.dataset.v;renderPD();}});
-document.getElementById('pg').addEventListener('click',e=>{const d=e.target.closest('[data-g]');if(d){gi=+d.dataset.g;document.querySelectorAll('#pg .im').forEach((el,i)=>el.classList.toggle('on',i===gi));document.querySelectorAll('#pg .dots i').forEach((el,i)=>el.classList.toggle('on',i===gi));}});
-pm.addEventListener('click',e=>{if(e.target===pm)closeAll();});
-const toastEl=document.getElementById('toast');function toast(){toastEl.classList.add('on');setTimeout(()=>toastEl.classList.remove('on'),1800);}
+function addCur(){const key=cp.id+JSON.stringify(sel);const ex=bag.find(b=>b.k===key);if(ex)ex.q+=qn;else bag.push({k:key,id:cp.id,o:{...sel},q:qn});renderBag();toast('Added to bag');}
+function toggleFav(){const i=wish.indexOf(cp.id);if(i>-1){wish.splice(i,1);toast('Removed from wishlist')}else{wish.push(cp.id);toast('Saved to wishlist')}saveWish();renderPD();renderWish();}
+document.getElementById('pd').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){sel[b.dataset.k]=b.dataset.v;renderPD();return;}
+  const q=e.target.closest('[data-qd]');if(q){qn=Math.max(1,qn+(+q.dataset.qd));renderPD();}});
+document.getElementById('pg').addEventListener('scroll',e=>{const g=e.target,i=Math.round(g.scrollLeft/g.clientWidth);if(cp&&cp.img.length>1)document.getElementById('pgc').textContent=`${i+1} / ${cp.img.length}`;},{passive:true});
+document.getElementById('relg').addEventListener('click',e=>{const c=e.target.closest('.card');if(c){e.stopPropagation();openP(c.dataset.id);}});
+document.getElementById('pmx').onclick=()=>closeAll();
+document.getElementById('pfav').onclick=()=>cp&&toggleFav();
+document.getElementById('pbag').onclick=()=>{closeAll();setTimeout(openBag,200);};
+document.getElementById('sadd').onclick=addCur;
+document.getElementById('pshare').onclick=async()=>{const url=location.origin+location.pathname+'?p='+cp.id;
+  if(navigator.share){try{await navigator.share({title:cp.name+' · VVSKID',text:cp.name,url});}catch(e){}}
+  else{try{await navigator.clipboard.writeText(url);toast('Link copied')}catch(e){prompt('Copy this link',url)}}};
+pm.addEventListener('scroll',()=>{const q=document.getElementById('qrow');if(!q)return;const r=q.getBoundingClientRect();document.getElementById('sbar').classList.toggle('on',r.bottom<60||r.top>innerHeight);},{passive:true});
+/* wishlist drawer */
+function renderWish(){document.getElementById('wcnt').textContent=wish.length;document.getElementById('wcnt2').textContent=wish.length;
+  const box=document.getElementById('wishitems');
+  box.innerHTML=wish.length?wish.map(id=>{const p=byId[id];if(!p)return'';return `<div class="li" data-open="${p.id}"><div class="th" style="background-image:url(img/${p.img[0]})"></div><div><div class="nm">${p.name}</div><div class="op">Price on request</div><button class="lab mut" data-unwish="${p.id}" style="margin-top:10px">Remove</button></div></div>`}).join(''):'<div class="empty"><div class="lab">Your wishlist is empty</div><p style="margin-top:14px;font-size:14px;font-weight:300">Tap the heart on any piece to save it here.</p></div>';}
+document.getElementById('wishitems').addEventListener('click',e=>{const u=e.target.closest('[data-unwish]');if(u){wish=wish.filter(x=>x!==u.dataset.unwish);saveWish();renderWish();return;}
+  const o=e.target.closest('[data-open]');if(o){document.getElementById('wish').classList.remove('on');scrim.classList.remove('on');openP(o.dataset.open);}});
+document.getElementById('wishbtn').onclick=()=>{renderWish();document.getElementById('wish').classList.add('on');scrim.classList.add('on');document.body.style.overflow='hidden';};
+document.getElementById('wishclose').onclick=()=>closeAll();
+renderWish();
+{const q=new URLSearchParams(location.search).get('p');if(q&&byId[q])setTimeout(()=>openP(q),300);}
+const toastEl=document.getElementById('toast');function toast(m){toastEl.textContent=m||'Added to bag';toastEl.classList.add('on');setTimeout(()=>toastEl.classList.remove('on'),1800);}
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.12});
