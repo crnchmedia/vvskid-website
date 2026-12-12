@@ -99,7 +99,12 @@ header.nav.solid{background:rgba(8,8,8,.82);border-color:rgba(255,255,255,.16)}
 .bars{display:flex;gap:6px;justify-content:flex-end}
 .bar{width:34px;height:2px;background:rgba(255,255,255,.25);overflow:hidden;cursor:pointer}
 .bar i{display:block;height:100%;width:0;background:#fff}
-.bar.on i{animation:fill 6s linear forwards}
+.bar.on i{animation:fill var(--d,6s) linear forwards}
+.htap{position:absolute;top:0;bottom:0;z-index:2;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.htap.p{left:0;width:33%;cursor:w-resize}.htap.n{right:0;width:67%;cursor:e-resize}
+.htx{pointer-events:none}.htx a,.htx button,.htx .bars,.htx .bar{pointer-events:auto}
+.hero video::-webkit-media-controls,.hero video::-webkit-media-controls-start-playback-button,.hero video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0}
+.hero.paused .bar.on i{animation-play-state:paused}
 .bar.done i{width:100%}
 @keyframes fill{to{width:100%}}
 .scnt{font-family:Mono;font-size:11px;color:var(--st);margin-top:12px}
@@ -486,12 +491,13 @@ footer.ft{border-top:1px solid var(--ln);padding:44px 40px 0;max-width:1440px;ma
 
 <!-- HERO -->
 <section data-view="home" class="hero" id="top">
-  <div class="slide on" data-h="Iced 41, Arabic dial|"><video class="im vid" src="vid/hero-wrist.mp4" poster="vid/hero-wrist.jpg" autoplay muted loop playsinline preload="auto"></video></div>
+  <div class="slide on" data-h="Iced 41, Arabic dial|"><video class="im vid" src="vid/hero-wrist.mp4" poster="vid/hero-wrist.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback></video></div>
   <div class="slide" data-h="Baguette bezel octagon|"><div class="im" style="background-image:url(img/octagon-wrist.jpg);background-position:center 45%"></div></div>
   <div class="slide" data-h="Iced Cuban link|"><div class="im" style="background-image:url(img/cuban-pendant-set.jpg);background-position:center 45%"></div></div>
   <div class="slide" data-h="Rose gold Day-Date|"><div class="im" style="background-image:url(img/daydate-rose-wrist.jpg);background-position:center 50%"></div></div>
   <div class="slide" data-h="Iced square watch|"><div class="im" style="background-image:url(img/square-dj-hand.jpg);background-position:center 45%"></div></div>
   <div class="slide" data-h="Eternity bands|"><div class="im" style="background-image:url(img/rings-close.jpg);background-position:center 55%"></div></div>
+  <div class="htap p" id="hprev" aria-label="Previous slide"></div><div class="htap n" id="hnext" aria-label="Next slide"></div>
   <div class="htx in" id="htx">
     <div class="hcopy">
       <div class="hh" id="hh"><span class="tt">Iced 41, Arabic dial</span></div>
@@ -770,10 +776,25 @@ function show(i){
   htx.classList.remove('in');
   setTimeout(()=>{hh.innerHTML=`<span class="tt">${a}</span>`;requestAnimationFrame(()=>requestAnimationFrame(()=>htx.classList.add('in')));},350);
   barEls.forEach((el,k)=>{el.classList.remove('on','done');void el.offsetWidth;if(k<cur)el.classList.add('done');if(k===cur)el.classList.add('on');});
-  clearTimeout(timer);timer=setTimeout(()=>show(cur+1),6000);
+  slides.forEach((s,k)=>{const v=s.querySelector('video');if(!v)return;if(k===cur){try{v.currentTime=0}catch(e){}v.muted=true;v.play().catch(()=>{});}else v.pause();});
+  const sv=slides[cur].querySelector('video');const d=sv?Math.min((sv.duration||10)*1000,12000):6000;
+  barEls[cur].style.setProperty('--d',d+'ms');
+  clearTimeout(timer);timer=setTimeout(()=>show(cur+1),d);
 }
 barEls.forEach((el,k)=>el.onclick=()=>show(k));
-show(0);
+/* tap / swipe through */
+const hero=document.querySelector('.hero');let tx=0,ty=0,swiped=false;
+document.getElementById('hprev').addEventListener('click',()=>{if(!swiped)show(cur-1)});
+document.getElementById('hnext').addEventListener('click',()=>{if(!swiped)show(cur+1)});
+hero.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;swiped=false},{passive:true});
+hero.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){swiped=true;show(cur+(dx<0?1:-1));setTimeout(()=>swiped=false,400);}},{passive:true});
+/* make sure the hero video starts even where autoplay is held back */
+const hv=document.querySelector('.hero video');
+const kick=()=>{if(hv&&slides[cur].contains(hv)&&hv.paused){hv.muted=true;hv.play().catch(()=>{});}};
+hv&&hv.addEventListener('loadedmetadata',()=>{if(cur===0){const d=Math.min(hv.duration*1000,12000);barEls[0].style.setProperty('--d',d+'ms');clearTimeout(timer);timer=setTimeout(()=>show(1),Math.max(d-hv.currentTime*1000,1000));}});
+['touchstart','pointerdown','scroll','keydown'].forEach(ev=>addEventListener(ev,kick,{once:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+show(0);kick();
 
 /* product cards */
 const cardHTML=p=>`<div class="card" data-id="${p.id}" data-cat="${p.cat}"><div class="ph"><div class="im" style="background-image:url(img/${p.img[0]})"></div>${p.cat==='custom'?'<span class="tag lab">Made to order</span>':'<span class="tag lab stock"><i></i>In stock</span>'}<span class="quick">View piece</span></div><div class="meta"><div class="nm">${p.name}</div><div class="pr">Price on request</div></div></div>`;
