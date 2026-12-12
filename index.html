@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VVSKID Jewellers · Hatton Garden, London</title>
+<meta name="claude:search" content="Website concept for a Hatton Garden jewellery shop selling iced watches, chains, bracelets and diamond eyewear. Black luxury streetwear look with sticky header, hero slideshow, product sliders, a shopping bag and WhatsApp ordering instead of a checkout.">
+<meta name="description" content="Fine jewellery, iced watches, eyewear and custom pieces, set by hand in Hatton Garden, London.">
+<style>
+@font-face{font-family:F;src:url(fonts/funnel-display-latin-300-normal.woff2) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:F;src:url(fonts/funnel-display-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:F;src:url(fonts/funnel-display-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:F;src:url(fonts/funnel-display-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:F;src:url(fonts/funnel-display-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:Script;src:url(fonts/pinyon-script-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Stamp;src:url(fonts/inter-tight-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Mono;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{--bk:#050505;--g1:#0B0B0B;--g2:#141414;--ln:#1A1A1A;--st:#8C8C8C;--tx:#D6D6D6;--bl:#2C5BC0;--bl2:#1F4594;--blt:#7EA2F2;--wa1:#25D366;--wa2:#128C7E;--hd:104px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hd)}
+body{background:var(--bk);color:#fff;font-family:F,system-ui,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.stamp{font-family:Stamp,F,sans-serif;font-weight:600;font-size:13px;letter-spacing:-.01em;text-transform:none;color:#cfcfcf}
+.lab{font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:500}
+.mut{color:var(--st)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 40px}
+h1,h2,h3{font-weight:700;text-transform:uppercase;letter-spacing:-.02em;line-height:.95}
+.blue{color:var(--bl)}
+.at{letter-spacing:-.01em}
+
+/* ===== Header ===== */
+.ann{height:34px;background:#000;border-bottom:1px solid #141414;position:relative;z-index:61;display:flex;align-items:center;justify-content:center;gap:14px}
+.ann .as{font-family:Stamp,F,sans-serif;font-weight:600;font-size:12px;letter-spacing:-.01em;color:#fff}
+.ann .ar{width:1px;height:11px;background:#333}
+.ann .at2{font-size:9.5px;letter-spacing:.26em;margin-right:-.26em;text-transform:uppercase;font-weight:500;color:#9a9a9a}
+.ann span{white-space:nowrap}
+
+
+
+@keyframes tick{to{transform:translateX(-50%)}}
+.stickwrap{position:sticky;top:0;z-index:60;padding:12px 20px 0;pointer-events:none}
+header.nav{pointer-events:auto;max-width:1400px;margin:0 auto;height:60px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 28px;border-radius:999px;background:rgba(12,12,12,.55);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 40px -12px rgba(0,0,0,.6);transition:background .35s,border-color .35s}
+header.nav.solid{background:rgba(8,8,8,.82);border-color:rgba(255,255,255,.16)}
+.nav .l,.nav .r{display:flex;gap:30px;align-items:center}
+.nav .r{justify-content:flex-end}
+.nav a.lab{position:relative;padding:6px 0}
+.nav a.lab::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav a.lab:hover::after{transform:scaleX(1)}
+.logo img{height:22px}
+.bagbtn{display:flex;align-items:center;position:relative}
+.bagbtn svg{width:19px;height:19px}
+.cnt{position:absolute;right:-9px;top:-7px;min-width:16px;height:16px;border-radius:8px;background:var(--bl);color:#fff;font-size:9px;font-weight:700;display:grid;place-items:center;padding:0 4px;letter-spacing:0}
+.burger{display:none;width:22px;height:10px;border-top:1.5px solid #fff;border-bottom:1.5px solid #fff}
+.mmenu{position:fixed;inset:0;background:var(--bk);z-index:80;transform:translateX(-100%);transition:transform .45s cubic-bezier(.7,0,.2,1);padding:28px 24px;display:flex;flex-direction:column}
+.mmenu.open{transform:none}
+.mmenu a{font-size:40px;font-weight:700;text-transform:uppercase;letter-spacing:-.02em;padding:6px 0;border-bottom:1px solid var(--ln)}
+.mmenu .x{align-self:flex-end;font-size:11px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:30px}
+
+/* ===== Pills ===== */
+.pill{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 26px;border-radius:999px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;transition:transform .2s,filter .2s;white-space:nowrap}
+.pill:hover{transform:translateY(-2px)}
+.pill.w{background:#fff;color:var(--bk)}
+.pill.o{border:1px solid rgba(255,255,255,.5)}
+.pill.o:hover{border-color:#fff}
+.pill.wa{background:rgba(12,12,12,.55);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(255,255,255,.14);color:#fff}
+.pill.wa svg{color:#25D366}
+.pill.wa:hover{background:rgba(20,20,20,.7);border-color:rgba(255,255,255,.28)}
+.pill svg{width:18px;height:18px;flex:none}
+.pill.full{width:100%;justify-content:center}
+.drawer .pill.wa,.pd .pill.wa{background:#111;border-color:rgba(255,255,255,.2)}
+.fab{position:fixed;right:22px;bottom:22px;z-index:70;transition:opacity .3s,transform .3s}
+.fab.hide{opacity:0;transform:translateY(16px);pointer-events:none}
+.fab .pill{width:54px;height:54px;padding:0;justify-content:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}
+.fab .pill svg{width:22px;height:22px}
+.fab .t{display:none}
+
+/* ===== Hero ===== */
+.hero{position:relative;height:calc(100svh - 34px - 93px);min-height:460px;max-height:900px;margin-top:-72px;overflow:hidden;background:#000}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.slide.on{opacity:1}
+.slide .im{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.12)}
+.slide.on .im{animation:kb 7s ease-out forwards}
+.slide video.im{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1.0)}}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.35) 0%,rgba(5,5,5,0) 18%,rgba(5,5,5,0) 62%,rgba(5,5,5,.75) 100%)}
+.htx{position:absolute;left:40px;right:40px;bottom:40px;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.hh{display:flex;flex-direction:column;gap:2px;transition:opacity .5s,transform .5s}
+.htx:not(.in) .hh{opacity:0;transform:translateY(8px)}
+.hh .sc{font-family:Script;font-size:24px;line-height:1.1;color:#fff;padding-left:2px}
+.hh .tt{white-space:nowrap;font-weight:800;font-size:24px;letter-spacing:-.015em;line-height:1;text-transform:uppercase;color:#fff}
+.htx .ctas{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.pill.sm{height:30px;width:118px;padding:0 0 0 .2em;justify-content:center;font-size:8.5px;letter-spacing:.2em;gap:6px;line-height:1}
+.pill.sm.w{border:1px solid #fff}
+.pill.sm svg{width:12px;height:12px}
+.hside{display:flex;flex-direction:column;align-items:flex-end;gap:14px;margin-bottom:64px}
+.hside .stamp{font-size:12px}
+.bars{display:flex;gap:6px;justify-content:flex-end}
+.bar{width:34px;height:2px;background:rgba(255,255,255,.25);overflow:hidden;cursor:pointer}
+.bar i{display:block;height:100%;width:0;background:#fff}
+.bar.on i{animation:fill 6s linear forwards}
+.bar.done i{width:100%}
+@keyframes fill{to{width:100%}}
+.scnt{font-family:Mono;font-size:11px;color:var(--st);margin-top:12px}
+
+/* ===== Marquee ===== */
+.mq{border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);overflow:hidden;padding:22px 0}
+.mq .track{display:flex;width:max-content;animation:tick 30s linear infinite}
+.mq span{font-size:40px;font-weight:700;text-transform:uppercase;letter-spacing:-.02em;padding:0 28px;display:flex;align-items:center;gap:56px;white-space:nowrap}
+.mq span::after{content:"";width:12px;height:12px;background:var(--bl);transform:rotate(45deg);display:block}
+.mq span.o{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.55)}
+
+/* ===== Section heads ===== */
+section{position:relative}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:36px}
+.sh h2{font-size:clamp(30px,3.4vw,48px)}
+.sh .eb{margin-bottom:10px;font-size:11px;color:var(--st)}
+.sh .pill.o{height:34px;padding:0 16px;font-size:9px;flex:none}
+.pad{padding:120px 0}
+
+.cbar{border-bottom:1px solid var(--ln);padding:22px 0;height:93px;box-sizing:border-box}
+.cbin{display:flex;gap:10px;justify-content:center;overflow-x:auto;scrollbar-width:none;padding:0 40px}
+.cbin::-webkit-scrollbar{display:none}
+.cbtn{flex:none;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 6px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;transition:background .25s,border-color .25s}
+.cbtn:hover{background:#fff;color:var(--bk);border-color:#fff}
+.ci{width:36px;height:36px;border-radius:50%;background-size:cover;background-position:center}
+.reels{padding:70px 0 20px}
+@media (max-width:900px){.cbar{padding:12px 0;height:69px;box-sizing:border-box}.cbin{justify-content:flex-start;padding:0 16px;gap:8px}.cbtn{height:44px;font-size:10px;padding:0 16px 0 5px}.ci{width:32px;height:32px}}
+
+.rrail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 40px}
+.rrail::-webkit-scrollbar{display:none}
+.reel{flex:0 0 calc((min(100vw,1440px) - 80px - 48px)/5);min-width:220px;aspect-ratio:9/16;position:relative;border-radius:6px;overflow:hidden;background:var(--g1);scroll-snap-align:start}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.reel:hover video{transform:scale(1.04)}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,0) 60%,rgba(5,5,5,.85))}
+.rc{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.rc .nm{font-size:14px;font-weight:500;line-height:1.3}
+@media (max-width:900px){.reels{padding:36px 0 10px}.rrail{padding:0 20px}.reel{flex:0 0 62%}}
+/* ===== Category tiles ===== */
+.pad.colsec{padding-top:40px}
+@media (max-width:900px){.pad.colsec{padding-top:30px;padding-bottom:30px}}
+.cats{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;grid-template-rows:300px 300px;gap:10px}
+.cat{position:relative;overflow:hidden;background:var(--g1);border-radius:4px}
+.cat:first-child{grid-row:span 2}
+.cat .im{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.cat:hover .im{transform:scale(1.06)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,0) 45%,rgba(5,5,5,.85))}
+.cat .t{position:absolute;left:22px;right:22px;bottom:20px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end}
+.cat h3{font-size:30px}
+.arrow{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;transition:background .3s,border-color .3s}
+.cat:hover .arrow{background:#fff;border-color:#fff;color:var(--bk)}
+.arrow svg{width:14px;height:14px}
+
+/* ===== Product rail ===== */
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 40px 6px;scroll-padding:0 40px}
+.rail::-webkit-scrollbar{display:none}
+.railwrap{max-width:1440px;margin:0 auto}
+.card{flex:0 0 calc((100% - 42px)/4.25);min-width:240px;scroll-snap-align:start;cursor:pointer}
+.card .ph{aspect-ratio:4/5;background:var(--g1);overflow:hidden;position:relative;border-radius:4px}
+.card .ph .im{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.card:hover .ph .im{transform:scale(1.05)}
+.tag{position:absolute;left:12px;top:12px;z-index:2;background:rgba(5,5,5,.7);backdrop-filter:blur(8px);padding:7px 10px;border-radius:999px;font-size:9.5px}
+.quick{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;height:42px;border-radius:999px;background:#fff;color:var(--bk);display:flex;align-items:center;justify-content:center;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.card:hover .quick{transform:none}
+.card .meta{padding:14px 2px 0}
+.card .nm{font-size:15px;font-weight:500;line-height:1.3}
+.card .pr{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--st);margin-top:6px}
+.rnav{display:flex;gap:8px}
+.rnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;transition:border-color .3s,background .3s}
+.rnav button:hover{border-color:#fff}
+.rnav svg{width:14px;height:14px}
+.prog{height:1px;background:var(--ln);margin:30px 40px 0;position:relative}
+.prog i{position:absolute;left:0;top:0;height:1px;background:#fff;width:20%;transition:transform .2s}
+
+
+.newin{padding-top:10px}
+.card .tag{background:rgba(20,20,20,.7)!important;border:1px solid rgba(255,255,255,.18)}
+.pad.colsec{padding-bottom:40px}
+.rnav button{width:36px;height:36px}
+.quick{height:34px;font-size:9px;left:10px;right:10px;bottom:10px}
+@media (max-width:900px){
+ .newin .rnav{display:none}
+ .rail .card,.card{flex:0 0 46%!important;min-width:0!important}
+ .card .nm{font-size:13px}.card .pr{font-size:9px;letter-spacing:.18em}
+ .quick{display:none}
+ .tag{left:8px;top:8px;padding:5px 8px;font-size:8px}
+ .grid .card .nm{font-size:13px}
+}
+.tag.stock{display:inline-flex;align-items:center;gap:7px}
+.tag.stock i{width:6px;height:6px;border-radius:50%;background:#25D366;box-shadow:0 0 3px 0 rgba(37,211,102,.45);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 2px 0 rgba(37,211,102,.35)}50%{box-shadow:0 0 5px 1px rgba(37,211,102,.5)}}
+/* ===== Craft ===== */
+.craft{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.craft .img{min-height:720px;background:url(img/dj-jubilee-baguette.jpg) center 40%/cover;position:relative}
+.craft .tx{padding:90px 70px;display:flex;flex-direction:column;justify-content:space-between}
+.craft h2{font-size:clamp(32px,3.6vw,54px)}
+.craft p.lead{font-size:16px;line-height:1.65;color:var(--tx);max-width:470px;margin-top:28px;font-weight:300}
+.sets{margin-top:50px;border-top:1px solid var(--ln)}
+.set{display:grid;grid-template-columns:60px 1fr auto;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--ln);cursor:default}
+.set .n{font-family:Mono;font-size:12px;color:var(--st)}
+.set .k{font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:-.01em;transition:color .3s,transform .3s}
+.set .d{font-size:13px;color:var(--st);font-weight:300;max-width:260px;text-align:right}
+.set:hover .k{color:var(--bl);transform:translateX(6px)}
+
+/* ===== Shop grid ===== */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--ln);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;transition:all .25s}
+.chip:hover{border-color:#fff}
+.chip.on{background:#fff;color:var(--bk);border-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 14px}
+.grid .card{min-width:0}
+.grid .card.hide{display:none}
+.shop+.shop{padding-top:0}
+.shop .sh{border-top:1px solid var(--ln);padding-top:60px}
+.slead{font-size:15px;color:var(--st);font-weight:300;margin-top:16px;max-width:460px;line-height:1.6}
+
+/* ===== Custom ===== */
+.custom{position:relative;overflow:hidden;border-radius:6px;min-height:640px;display:grid;grid-template-columns:1.1fr 1fr;background:var(--g1)}
+.custom .im{background:url(img/custom-pendant.jpg) center 30%/cover;position:relative}
+.custom .im::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,17,17,0) 60%,var(--g1))}
+.custom .tx{padding:80px 60px;display:flex;flex-direction:column;justify-content:center}
+.custom h2{font-size:clamp(32px,3.6vw,54px)}
+.steps{margin:40px 0 44px;display:grid;gap:22px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px}
+.step b{width:34px;height:34px;border-radius:50%;border:1px solid var(--bl);color:var(--blt);display:grid;place-items:center;font-family:Mono;font-size:11px;font-weight:500}
+.step h4{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.step p{font-size:14px;color:var(--st);font-weight:300;margin-top:4px;line-height:1.55}
+
+/* ===== Custom + Service ===== */
+.duo{padding:0 0 120px}
+.duog{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:var(--g1);border:1px solid var(--ln);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.bim{height:340px;background-size:cover;position:relative}
+.bim::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,0) 55%,var(--g1))}
+.btx{padding:6px 34px 34px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.btx h3{font-size:28px;margin-top:14px}
+.bsc{font-family:Script;font-size:24px;margin-top:4px}
+.blist{list-style:none;margin:22px 0 26px;display:grid;gap:10px;width:100%}
+.blist li{display:flex;gap:14px;font-size:14px;font-weight:300;color:var(--tx);border-bottom:1px solid var(--ln);padding-bottom:10px}
+.blist b{font-family:Mono;font-size:11px;color:var(--st);font-weight:500;padding-top:2px}
+.btags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 12px}
+.btags span{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--ln);display:inline-flex;align-items:center;font-size:12.5px;color:var(--tx)}
+.bnote{font-size:12px;color:var(--st);margin-bottom:22px}
+.btx .pill{margin-top:auto}
+@media (max-width:900px){.duo{padding-bottom:80px}.duog{grid-template-columns:1fr}.bim{height:260px}.btx{padding:4px 22px 26px}.btx h3{font-size:24px}}
+/* ===== Worldwide ===== */
+.world{padding:0 0 60px}
+.wbox{display:grid;grid-template-columns:.8fr 1.6fr;gap:30px;align-items:center;border:1px solid var(--ln);border-radius:10px;background:var(--g1);padding:34px 34px 30px;overflow:hidden}
+.wtx h2{font-size:clamp(24px,2.6vw,36px);margin-top:4px}
+.wtx p{font-size:14px;color:var(--tx);font-weight:300;line-height:1.6;margin-top:12px;max-width:320px}
+.wst{display:flex;gap:18px;margin-top:20px;flex-wrap:wrap}
+.wst span{font-size:11px;color:var(--st);display:flex;flex-direction:column;gap:2px}
+.wst b{font-size:13px;color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.drop{margin-top:20px;padding:18px 18px 18px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.03)}
+.drop .dtop{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.01em}
+.drop .live{width:7px;height:7px;border-radius:50%;background:#7EA2F2;box-shadow:0 0 5px 1px rgba(126,162,242,.5)}
+.drop p{font-size:13.5px;color:var(--tx);font-weight:300;line-height:1.55;margin:8px 0 14px}
+.drop .pill{height:36px;padding:0 16px;font-size:9.5px}
+.wship{margin-top:14px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--st);font-weight:500}
+.wmap{width:100%;height:auto;display:block;color:#fff}
+.wmap .dots{stroke:#333;stroke-width:3.4;stroke-linecap:round}
+.wmap .arc{fill:none;stroke:rgba(44,91,192,.7);stroke-width:1.2;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 6s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:600}35%,70%{stroke-dashoffset:0}100%{stroke-dashoffset:-600}}
+.wmap .pin{color:#fff;opacity:.9}
+.wmap .pin.home{color:#7EA2F2;opacity:1}
+.wmap .ring{fill:none;stroke:#7EA2F2;stroke-width:1;transform-box:fill-box;transform-origin:center;animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{transform:scale(.6);opacity:1}100%{transform:scale(3.4);opacity:0}}
+@media (max-width:900px){.world{padding-bottom:40px}.wbox{grid-template-columns:1fr;padding:24px 20px;gap:18px}.wmap .dots{stroke-width:4}}
+/* ===== Visit ===== */
+.visit{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-top:1px solid var(--ln)}
+.visit>div{padding:44px 40px 50px;border-right:1px solid var(--ln)}
+.visit>div:last-child{border-right:0}
+.visit h4{margin-bottom:22px}
+.visit p,.visit li{font-size:17px;line-height:1.7;font-weight:300;color:var(--tx);list-style:none}
+.hrs li{display:flex;justify-content:space-between;border-bottom:1px solid var(--ln);padding:8px 0;font-size:15px}
+.hrs li span:last-child{color:#fff}
+.visit .big{font-size:clamp(36px,4vw,60px);font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:-.02em}
+
+/* ===== Footer ===== */
+footer.ft{border-top:1px solid var(--ln);padding:44px 40px 0;max-width:1440px;margin:0 auto}
+.ftop{display:grid;grid-template-columns:1.2fr 2fr;gap:40px;align-items:start}
+.fbrand .fwm{height:22px;width:auto;display:block}
+.fbrand .fsc{font-family:Script;font-size:20px;margin-top:8px;color:#cfcfcf}
+.fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.fcols .lab{font-size:9px;margin-bottom:8px}
+.fcols p{font-size:13px;font-weight:300;color:#bdbdbd;line-height:1.7}
+.fcols a:hover{color:#fff}
+.fmid{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:34px;padding:18px 0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.flinks{display:flex;gap:26px;flex-wrap:wrap;font-size:9.5px}
+.flinks a{color:var(--tx)}.flinks a:hover{color:#fff}
+.fsoc{display:flex;gap:8px}
+.fsoc a{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;color:#d6d6d6;transition:background .25s,color .25s}
+.fsoc a:hover{background:#fff;color:#050505}
+.fsoc svg{width:15px;height:15px}
+.fbar{display:flex;align-items:center;gap:24px;padding:16px 74px 22px 0}
+.fbar .stamp{font-size:11px}
+.fbar .lab{font-size:8.5px}
+.fcoin{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:8.5px;color:var(--tx)}
+.fcoin:hover{color:#fff}
+.fcoin .mini{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6e7a8,#c9a44c 60%,#8a6a22);position:relative}
+.fcoin .mini::after{content:"";position:absolute;inset:4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#bdbdbd)}
+@media (max-width:900px){
+ footer.ft{padding:36px 20px 70px}
+ .ftop{grid-template-columns:1fr;gap:24px}
+ .fcols{grid-template-columns:1fr 1fr;gap:20px}
+ .fcols>div:last-child{grid-column:span 2}
+ .fmid{flex-direction:column;align-items:flex-start;gap:16px;margin-top:24px}
+ .flinks{gap:14px 20px}
+ .fbar{flex-wrap:wrap;gap:8px 16px;padding-right:0}
+ .fcoin{margin-left:0}
+}
+/* coin overlay */
+.cov{position:fixed;inset:0;z-index:120;background:rgba(3,3,3,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;opacity:0;pointer-events:none;transition:opacity .35s}
+.cov.on{opacity:1;pointer-events:auto}
+.cov .x{position:absolute;top:22px;right:24px;color:var(--st)}
+.cstage{perspective:1200px;height:min(64vw,300px);display:grid;place-items:center}
+.bcoin{width:min(64vw,300px);height:min(64vw,300px);position:relative;transform-style:preserve-3d;transform:rotateX(14deg)}
+.bcoin .fc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:50%;overflow:hidden;transform:translateZ(6.4px)}
+.bcoin .fc.t{transform:rotateX(180deg) translateZ(6.4px)}
+.bcoin .edge,.bcoin .edge i{position:absolute;inset:0;border-radius:50%;transform-style:preserve-3d}
+.bcoin .edge i{background:repeating-conic-gradient(from 0deg,#b48a32 0 1.2deg,#6e5114 1.2deg 2.4deg);box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}
+.bcoin .glare{position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 48%,transparent 60%);background-size:250% 250%;background-position:100% 0;mix-blend-mode:screen;pointer-events:none}
+.bcoin.spin .glare{animation:glare .5s linear infinite}
+@keyframes glare{from{background-position:100% 0}to{background-position:-100% 0}}
+.cstage{filter:drop-shadow(0 34px 30px rgba(0,0,0,.65))}
+.bcoin .fc svg{width:100%;height:100%;display:block}
+.cshadow{width:min(40vw,180px);height:16px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.08),transparent 70%);margin-top:-10px}
+.cout{text-align:center;min-height:86px}
+.cout .r{font-size:clamp(40px,9vw,72px);font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:1;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.cout .r.on{opacity:1;transform:none}
+.cout .s{font-family:Stamp,F,sans-serif;font-weight:600;font-size:12px;color:var(--st);margin-top:12px}
+.cov .again{height:40px;padding:0 22px;font-size:10px}
+/* ===== Drawers ===== */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:90;opacity:0;pointer-events:none;transition:opacity .4s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:#080808;border-left:1px solid var(--ln);z-index:95;transform:translateX(100%);transition:transform .5s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:24px 28px;border-bottom:1px solid var(--ln)}
+.db{flex:1;overflow:auto;padding:8px 28px}
+.df{padding:22px 28px 28px;border-top:1px solid var(--ln)}
+.li{display:grid;grid-template-columns:84px 1fr auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--ln)}
+.li .th{aspect-ratio:4/5;background-size:cover;background-position:center;border-radius:3px}
+.li .nm{font-size:14px;font-weight:500}
+.li .op{font-size:12px;color:var(--st);margin-top:5px;line-height:1.5}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--ln);border-radius:999px;margin-top:12px;height:32px}
+.qty button{width:30px;height:30px}
+.qty span{min-width:18px;text-align:center;font-size:12px}
+.rm{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--st)}
+.rm:hover{color:#fff}
+.sum{display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px}
+.note{font-size:12px;color:var(--st);line-height:1.55;margin:12px 0 18px;font-weight:300}
+.empty{padding:60px 0;text-align:center;color:var(--st)}
+
+/* product modal */
+.pm{position:fixed;inset:0;z-index:95;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .35s}
+.pm.on{opacity:1;pointer-events:auto}
+.pmi{width:min(1120px,94vw);max-height:92vh;background:#080808;border:1px solid var(--ln);border-radius:6px;display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden;transform:translateY(20px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.pm.on .pmi{transform:none}
+.pg{position:relative;background:#000;min-height:560px}
+.pg .im{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .5s}
+.pg .im.on{opacity:1}
+.pg .dots{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:2}
+.pg .dots i{width:22px;height:2px;background:rgba(255,255,255,.35);cursor:pointer}
+.pg .dots i.on{background:#fff}
+.pd{padding:40px 40px 34px;overflow:auto;display:flex;flex-direction:column}
+.pd h3{font-size:34px;margin:14px 0 10px}
+.pd .pr{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--blt)}
+.pd .ds{font-size:14px;line-height:1.65;color:var(--tx);font-weight:300;margin-top:18px}
+.opt{margin-top:24px}
+.opt .lab{color:var(--st);margin-bottom:10px;display:block}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--ln);font-size:12px;transition:all .2s}
+.opts button.on{border-color:#fff;background:#fff;color:var(--bk)}
+.pd .acts{display:grid;gap:10px;margin-top:30px}
+.pd .x{position:absolute;right:18px;top:16px}
+.specs{margin-top:26px;border-top:1px solid var(--ln)}
+.specs div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--ln);font-size:12.5px}
+.specs div span:first-child{color:var(--st)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,220%);opacity:0;z-index:99;background:#fff;color:var(--bk);padding:14px 22px;border-radius:999px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.toast.on{transform:translate(-50%,0);opacity:1}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ===== Mobile ===== */
+@media (max-width:900px){
+ :root{--hd:94px}
+ .wrap{padding:0 20px}
+ .stickwrap{padding:10px 12px 0}
+ header.nav{padding:0 18px;height:52px}
+ .nav .l a,.nav .r a.lab{display:none}
+ .burger{display:block}
+ .logo img{height:17px}
+ .hero{margin-top:-62px;height:calc(100svh - 34px - 69px);min-height:440px;max-height:none}
+ .htx{left:20px;right:20px;bottom:18px;flex-direction:column;align-items:stretch;gap:14px}
+ .hh .tt{font-size:20px}
+ .pill.sm{width:124px;height:32px}
+ .hside{flex-direction:row;justify-content:space-between;align-items:center;margin-bottom:0}
+ .hside .stamp{font-size:11px;white-space:nowrap}
+ .bars{gap:4px}.bar{width:18px}
+ .htx .ctas{margin-top:12px}.bars{justify-content:flex-start}
+ .sig .s{font-size:26px}
+ .bar{width:36px}
+ .pill{height:46px;padding:0 20px;font-size:10px}
+ .mq span{font-size:26px;padding:0 18px;gap:36px}
+ .pad{padding:80px 0}
+ .sh{flex-direction:row;align-items:flex-end;gap:14px;margin-bottom:20px}
+ .shop .sh{flex-direction:column;align-items:flex-start}
+ .sh .eb{margin-bottom:6px;font-size:10.5px}
+ .sh h2{font-size:26px;line-height:1;white-space:nowrap}
+ .sh .pill.o{height:26px;padding:0 12px;font-size:8px;margin-bottom:0}
+ .sh{align-items:flex-end}
+ .rc .lab{display:none}.rc .nm{font-size:13px}
+ .cats{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+ .cat{height:220px}.cat:first-child{grid-column:span 2;grid-row:auto;height:340px}.cat:nth-child(2){grid-column:auto}
+ .cat h3{font-size:22px}.arrow{display:none}
+ .rail{padding:0 20px 6px;scroll-padding:0 20px}
+ .card{flex:0 0 72%}
+ .quick{transform:none;height:38px}
+ .prog{margin:24px 20px 0}
+ .craft{grid-template-columns:1fr}.craft .img{min-height:420px}.craft .tx{padding:60px 20px}
+ .set{grid-template-columns:40px 1fr}.set .d{display:none}
+ .grid{grid-template-columns:1fr 1fr;gap:26px 10px}
+ .custom{grid-template-columns:1fr}.custom .im{min-height:380px}.custom .im::after{background:linear-gradient(180deg,rgba(17,17,17,0) 60%,var(--g1))}.custom .tx{padding:40px 22px 50px}
+ .visit{grid-template-columns:1fr}.visit>div{border-right:0;border-bottom:1px solid var(--ln);padding:36px 20px}
+ .pmi{grid-template-columns:1fr;max-height:94vh;overflow:auto;width:100vw;border-radius:0;height:100svh;max-height:none}
+ .pm{place-items:end}
+ .pg{min-height:62vw;aspect-ratio:1}
+ .pd{padding:26px 20px 30px;overflow:visible}
+ .fab{right:14px;bottom:14px}
+ .fab .t{display:none}.fab{}
+ .fab .pill{width:50px;height:50px}
+}
+
+/* ===== Views + dropdowns ===== */
+[hidden]{display:none!important}
+.nav .l{gap:26px}
+.dd{position:relative}
+.dd>a{display:inline-flex;align-items:center;gap:6px}
+.chev{width:9px;height:6px;opacity:.7;transition:transform .25s}
+.dd:hover .chev,.dd:focus-within .chev{transform:rotate(180deg)}
+.dd .menu{position:absolute;left:-22px;top:calc(100% + 20px);min-width:210px;padding:10px;border-radius:16px;background:rgba(10,10,10,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .2s,transform .2s}
+.dd .menu::before{content:"";position:absolute;left:0;right:0;top:-22px;height:22px}
+.dd:hover .menu,.dd:focus-within .menu{opacity:1;transform:none;pointer-events:auto}
+.dd.shut .menu{opacity:0!important;pointer-events:none!important}
+.dd .menu a{padding:11px 14px;border-radius:10px;font-size:13.5px;color:var(--tx)}
+.dd .menu a:hover{background:rgba(255,255,255,.07);color:#fff}
+.mmenu{overflow:auto}
+.mmenu a.top,.mmenu summary{display:block;font-size:30px;font-weight:700;text-transform:uppercase;letter-spacing:-.02em;padding:12px 0;border-bottom:1px solid var(--ln);cursor:pointer;list-style:none}
+.mmenu summary::-webkit-details-marker{display:none}
+.mmenu summary::after{content:"+";float:right;font-weight:300;color:var(--st)}
+.mmenu details[open] summary::after{content:"–"}
+.mmenu details a{display:block;font-size:16px;font-weight:400;text-transform:none;letter-spacing:0;padding:12px 0 12px 4px;border-bottom:1px solid var(--ln);color:var(--tx)}
+.mmenu a.pill{font-size:11px;border:0}
+.shop.pad{padding:50px 0 100px}
+.shop .sh{border-top:0;padding-top:0}
+.phead{padding:50px 0 34px}
+.phead h1{font-size:clamp(30px,3.4vw,48px);font-weight:700;text-transform:uppercase;letter-spacing:-.02em;line-height:1}
+.duo{padding:0 0 100px}
+.craft.view{margin-top:30px}
+.visit.view{border-bottom:1px solid var(--ln);margin-bottom:60px}
+@media (max-width:900px){.nav .l .dd,.nav .l>a.lab{display:none}.shop.pad{padding:34px 0 70px}.phead{padding:34px 0 24px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- announcement -->
+<div class="ann"><span class="as">©VVS KID</span><i class="ar"></i><span class="at2">Complimentary shipping</span></div>
+
+<div class="stickwrap">
+<header class="nav" id="nav">
+  <div class="l"><button class="burger" id="burger" aria-label="Menu"></button><div class="dd"><a class="lab" href="#watches" data-f="watches">Watches<svg class="chev" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m1 1 4 4 4-4"/></svg></a><div class="menu"><a href="#watches" data-f="watches">All watches</a><a href="#watches" data-f="iced">Fully iced</a><a href="#watches" data-f="twotone">Two-tone</a><a href="#watches" data-f="gold">Solid gold</a><a href="#watches" data-f="classic">Classic</a></div></div><div class="dd"><a class="lab" href="#jewellery" data-f="jewellery">Jewellery<svg class="chev" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m1 1 4 4 4-4"/></svg></a><div class="menu"><a href="#jewellery" data-f="jewellery">All jewellery</a><a href="#jewellery" data-f="chains">Chains</a><a href="#jewellery" data-f="rings">Rings</a><a href="#jewellery" data-f="bracelets">Bracelets</a></div></div><a class="lab" href="#eyewear" data-f="eyewear">Eyewear</a><div class="dd"><a class="lab" href="#services" data-f="services">Services<svg class="chev" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m1 1 4 4 4-4"/></svg></a><div class="menu"><a href="#custom" data-f="custom">Custom pieces</a><a href="#service" data-f="service">Polish and service</a></div></div></div>
+  <a class="logo" href="#top" aria-label="VVSKID home"><img src="img/vvs-kid-wordmark-white.svg" alt="VVSKID"></a>
+  <div class="r"><a class="lab" href="#craft">The Craft</a><a class="lab" href="#visit">Visit</a><button class="bagbtn lab" id="bagbtn" aria-label="Bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt" id="cnt">0</span></button></div>
+</header>
+</div>
+
+<nav class="mmenu" id="mmenu">
+  <button class="x" id="mclose">Close</button>
+  <a class="top" href="#top">Home</a><details><summary>Watches</summary><a href="#watches" data-f="watches">All watches</a><a href="#watches" data-f="iced">Fully iced</a><a href="#watches" data-f="twotone">Two-tone</a><a href="#watches" data-f="gold">Solid gold</a><a href="#watches" data-f="classic">Classic</a></details><details><summary>Jewellery</summary><a href="#jewellery" data-f="jewellery">All jewellery</a><a href="#jewellery" data-f="chains">Chains</a><a href="#jewellery" data-f="rings">Rings</a><a href="#jewellery" data-f="bracelets">Bracelets</a></details><a class="top" href="#eyewear" data-f="eyewear">Eyewear</a><details><summary>Services</summary><a href="#custom" data-f="custom">Custom pieces</a><a href="#service" data-f="service">Polish and service</a></details><a class="top" href="#craft">The Craft</a><a class="top" href="#visit">Visit</a>
+  <div style="margin-top:auto"><a class="pill wa full" data-wa="general"></a></div>
+</nav>
+
+<!-- HERO -->
+<section data-view="home" class="hero" id="top">
+  <div class="slide on" data-h="Iced 41, Arabic dial|"><video class="im vid" src="vid/hero-wrist.mp4" poster="vid/hero-wrist.jpg" autoplay muted loop playsinline preload="auto"></video></div>
+  <div class="slide" data-h="Baguette bezel octagon|"><div class="im" style="background-image:url(img/octagon-wrist.jpg);background-position:center 45%"></div></div>
+  <div class="slide" data-h="Iced Cuban link|"><div class="im" style="background-image:url(img/cuban-pendant-set.jpg);background-position:center 45%"></div></div>
+  <div class="slide" data-h="Rose gold Day-Date|"><div class="im" style="background-image:url(img/daydate-rose-wrist.jpg);background-position:center 50%"></div></div>
+  <div class="slide" data-h="Iced square watch|"><div class="im" style="background-image:url(img/square-dj-hand.jpg);background-position:center 45%"></div></div>
+  <div class="slide" data-h="Eternity bands|"><div class="im" style="background-image:url(img/rings-close.jpg);background-position:center 55%"></div></div>
+  <div class="htx in" id="htx">
+    <div class="hcopy">
+      <div class="hh" id="hh"><span class="tt">Iced 41, Arabic dial</span></div>
+      <div class="ctas"><a class="pill w sm" href="#watches">Shop now</a><a class="pill wa sm" data-wa="general"></a></div>
+    </div>
+    <div class="hside">
+      <div class="stamp">©VVS KID * EST 2019</div>
+      <div class="bars" id="bars"></div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- CATEGORY BUTTONS -->
+<nav data-view="home" class="cbar" aria-label="Shop by category"><div class="cbin"><a class="cbtn" href="#watches" data-f="watches"><span class="ci" style="background-image:url(img/square-pair.jpg)"></span><span>Watches</span></a><a class="cbtn" href="#watches" data-f="chains"><span class="ci" style="background-image:url(img/cuban-pendant-set.jpg)"></span><span>Chains</span></a><a class="cbtn" href="#watches" data-f="rings"><span class="ci" style="background-image:url(img/rings-stack.jpg)"></span><span>Rings</span></a><a class="cbtn" href="#watches" data-f="bracelets"><span class="ci" style="background-image:url(img/daydate-rose-wrist.jpg)"></span><span>Bracelets</span></a><a class="cbtn" href="#watches" data-f="eyewear"><span class="ci" style="background-image:url(img/frames-red.jpg)"></span><span>Eyewear</span></a><a class="cbtn" href="#custom" data-f="custom"><span class="ci" style="background-image:url(img/custom-pendant.jpg)"></span><span>Custom</span></a><a class="cbtn" href="#service"><span class="ci" style="background-image:url(img/dj-blue-fluted.jpg)"></span><span>Service</span></a></div></nav>
+
+<!-- REELS -->
+<section data-view="home" class="reels"><div class="wrap"><div class="sh rv"><div><h2>On the wrist.</h2></div></div></div>
+<div class="rrail"><a class="reel" href="#watches" data-f="watches"><video src="vid/reel-wrist.mp4" poster="vid/reel-wrist.jpg" muted loop playsinline preload="none"></video><span class="rc"><span class="nm">Fully iced 41, Arabic dial</span><span class="lab">Shop</span></span></a><a class="reel" href="#watches" data-f="watches"><video src="vid/reel-iced-dj.mp4" poster="vid/reel-iced-dj.jpg" muted loop playsinline preload="none"></video><span class="rc"><span class="nm">Iced octagon and tennis bracelet</span><span class="lab">Shop</span></span></a><a class="reel" href="#jewellery" data-f="jewellery"><video src="vid/reel-tennis.mp4" poster="vid/reel-tennis.jpg" muted loop playsinline preload="none"></video><span class="rc"><span class="nm">Mixed cut tennis chains</span><span class="lab">Shop</span></span></a><a class="reel" href="#jewellery" data-f="rings"><video src="vid/reel-rings.mp4" poster="vid/reel-rings.jpg" muted loop playsinline preload="none"></video><span class="rc"><span class="nm">Eternity band stack</span><span class="lab">Shop</span></span></a><a class="reel" href="#watches" data-f="watches"><video src="vid/reel-lifestyle.mp4" poster="vid/reel-lifestyle.jpg" muted loop playsinline preload="none"></video><span class="rc"><span class="nm">Worn every day</span><span class="lab">Shop</span></span></a></div></section>
+
+<!-- CATEGORIES -->
+<section data-view="home" class="pad colsec"><div class="wrap">
+  <div class="sh rv"><div><div class="stamp eb">©VVS KID * SHOP BY CATEGORY</div><h2>The Collection</h2></div><a class="pill o" href="#watches">Shop all</a></div>
+  <div class="cats rv">
+    <a class="cat" href="#shop" data-f="watches"><div class="im" style="background-image:url(img/square-pair.jpg);background-position:center 40%"></div><div class="t"><h3>Watches</h3><span class="arrow"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12 12 2M5 2h7v7"/></svg></span></div></a>
+    <a class="cat" href="#shop" data-f="chains"><div class="im" style="background-image:url(img/cuban-pendant-set.jpg);background-position:center 50%"></div><div class="t"><h3>Chains</h3><span class="arrow"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12 12 2M5 2h7v7"/></svg></span></div></a>
+    <a class="cat" href="#shop" data-f="rings"><div class="im" style="background-image:url(img/rings-stack.jpg);background-position:center 45%"></div><div class="t"><h3>Rings</h3><span class="arrow"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12 12 2M5 2h7v7"/></svg></span></div></a>
+    <a class="cat" href="#shop" data-f="bracelets"><div class="im" style="background-image:url(img/daydate-rose-wrist.jpg);background-position:30% 40%"></div><div class="t"><h3>Bracelets</h3><span class="arrow"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12 12 2M5 2h7v7"/></svg></span></div></a>
+    <a class="cat" href="#shop" data-f="eyewear"><div class="im" style="background-image:url(img/frames-red.jpg);background-position:center"></div><div class="t"><h3>Eyewear</h3><span class="arrow"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12 12 2M5 2h7v7"/></svg></span></div></a>
+    <a class="cat" href="#custom" data-f="custom"><div class="im" style="background-image:url(img/custom-pendant.jpg);background-position:center 30%"></div><div class="t"><h3>Custom</h3><span class="arrow"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12 12 2M5 2h7v7"/></svg></span></div></a>
+    <a class="cat" href="#service"><div class="im" style="background-image:url(img/dj-blue-fluted.jpg);background-position:center 45%"></div><div class="t"><h3>Polish &amp; Service</h3><span class="arrow"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12 12 2M5 2h7v7"/></svg></span></div></a>
+  </div>
+</div></section>
+
+<!-- WORLDWIDE -->
+<section data-view="home" class="world"><div class="wrap"><div class="wbox rv">
+  <div class="wtx">
+    <div class="stamp eb">©VVS KID * WORLDWIDE</div>
+    <h2>London to the world</h2>
+    <div class="drop">
+      <div class="dtop"><span class="live"></span>Personal drop-off</div>
+      <p>Hand-delivered by our team, on request. Tell us where and when.</p>
+      <a class="pill wa" data-wa="dropoff"></a>
+    </div>
+    <div class="wship">Free insured shipping worldwide</div>
+  </div>
+  <svg class="wmap" viewBox="0 0 1000 375" aria-label="World map with VVSKID marks on cities around the world"><path class="dots" d="M160.6 2.8h0M167.8 2.8h0M175.0 2.8h0M225.6 2.8h0M240.0 2.8h0M348.3 2.8h0M355.6 2.8h0M362.8 2.8h0M370.0 2.8h0M377.2 2.8h0M384.4 2.8h0M391.7 2.8h0M398.9 2.8h0M406.1 2.8h0M413.3 2.8h0M420.6 2.8h0M427.8 2.8h0M435.0 2.8h0M651.7 2.8h0M658.9 2.8h0M745.6 2.8h0M752.8 2.8h0M760.0 2.8h0M767.2 2.8h0M774.4 2.8h0M781.7 2.8h0M788.9 2.8h0M796.1 2.8h0M890.0 2.8h0M160.6 10.0h0M182.2 10.0h0M189.4 10.0h0M196.7 10.0h0M203.9 10.0h0M225.6 10.0h0M240.0 10.0h0M254.4 10.0h0M261.7 10.0h0M268.9 10.0h0M276.1 10.0h0M283.3 10.0h0M290.6 10.0h0M297.8 10.0h0M348.3 10.0h0M355.6 10.0h0M362.8 10.0h0M370.0 10.0h0M377.2 10.0h0M384.4 10.0h0M391.7 10.0h0M398.9 10.0h0M406.1 10.0h0M413.3 10.0h0M420.6 10.0h0M427.8 10.0h0M435.0 10.0h0M651.7 10.0h0M687.8 10.0h0M695.0 10.0h0M716.7 10.0h0M723.9 10.0h0M738.3 10.0h0M745.6 10.0h0M752.8 10.0h0M760.0 10.0h0M767.2 10.0h0M774.4 10.0h0M781.7 10.0h0M788.9 10.0h0M796.1 10.0h0M803.3 10.0h0M810.6 10.0h0M817.8 10.0h0M825.0 10.0h0M832.2 10.0h0M839.4 10.0h0M846.7 10.0h0M853.9 10.0h0M868.3 10.0h0M875.6 10.0h0M890.0 10.0h0M897.2 10.0h0M904.4 10.0h0M911.7 10.0h0M918.9 10.0h0M45.0 17.2h0M52.2 17.2h0M59.4 17.2h0M66.7 17.2h0M73.9 17.2h0M81.1 17.2h0M88.3 17.2h0M95.6 17.2h0M102.8 17.2h0M110.0 17.2h0M117.2 17.2h0M124.4 17.2h0M131.7 17.2h0M138.9 17.2h0M146.1 17.2h0M153.3 17.2h0M160.6 17.2h0M167.8 17.2h0M175.0 17.2h0M189.4 17.2h0M196.7 17.2h0M203.9 17.2h0M232.8 17.2h0M240.0 17.2h0M247.2 17.2h0M254.4 17.2h0M268.9 17.2h0M297.8 17.2h0M305.0 17.2h0M362.8 17.2h0M370.0 17.2h0M377.2 17.2h0M384.4 17.2h0M391.7 17.2h0M398.9 17.2h0M406.1 17.2h0M413.3 17.2h0M420.6 17.2h0M427.8 17.2h0M543.3 17.2h0M550.6 17.2h0M557.8 17.2h0M565.0 17.2h0M572.2 17.2h0M579.4 17.2h0M586.7 17.2h0M593.9 17.2h0M601.1 17.2h0M673.3 17.2h0M680.6 17.2h0M695.0 17.2h0M709.4 17.2h0M716.7 17.2h0M723.9 17.2h0M731.1 17.2h0M738.3 17.2h0M745.6 17.2h0M752.8 17.2h0M760.0 17.2h0M767.2 17.2h0M774.4 17.2h0M781.7 17.2h0M788.9 17.2h0M796.1 17.2h0M803.3 17.2h0M810.6 17.2h0M817.8 17.2h0M825.0 17.2h0M832.2 17.2h0M839.4 17.2h0M846.7 17.2h0M853.9 17.2h0M861.1 17.2h0M868.3 17.2h0M875.6 17.2h0M882.8 17.2h0M890.0 17.2h0M897.2 17.2h0M904.4 17.2h0M911.7 17.2h0M918.9 17.2h0M926.1 17.2h0M933.3 17.2h0M940.6 17.2h0M947.8 17.2h0M955.0 17.2h0M962.2 17.2h0M969.4 17.2h0M976.7 17.2h0M983.9 17.2h0M991.1 17.2h0M998.3 17.2h0M52.2 24.4h0M59.4 24.4h0M66.7 24.4h0M73.9 24.4h0M81.1 24.4h0M88.3 24.4h0M95.6 24.4h0M102.8 24.4h0M110.0 24.4h0M117.2 24.4h0M124.4 24.4h0M131.7 24.4h0M138.9 24.4h0M146.1 24.4h0M153.3 24.4h0M160.6 24.4h0M167.8 24.4h0M175.0 24.4h0M182.2 24.4h0M189.4 24.4h0M196.7 24.4h0M203.9 24.4h0M211.1 24.4h0M218.3 24.4h0M225.6 24.4h0M232.8 24.4h0M240.0 24.4h0M247.2 24.4h0M254.4 24.4h0M297.8 24.4h0M305.0 24.4h0M312.2 24.4h0M319.4 24.4h0M355.6 24.4h0M362.8 24.4h0M370.0 24.4h0M377.2 24.4h0M384.4 24.4h0M391.7 24.4h0M398.9 24.4h0M456.7 24.4h0M543.3 24.4h0M550.6 24.4h0M557.8 24.4h0M565.0 24.4h0M572.2 24.4h0M579.4 24.4h0M586.7 24.4h0M593.9 24.4h0M608.3 24.4h0M622.8 24.4h0M630.0 24.4h0M637.2 24.4h0M644.4 24.4h0M651.7 24.4h0M658.9 24.4h0M666.1 24.4h0M673.3 24.4h0M680.6 24.4h0M687.8 24.4h0M695.0 24.4h0M702.2 24.4h0M709.4 24.4h0M716.7 24.4h0M723.9 24.4h0M731.1 24.4h0M738.3 24.4h0M745.6 24.4h0M752.8 24.4h0M760.0 24.4h0M767.2 24.4h0M774.4 24.4h0M781.7 24.4h0M788.9 24.4h0M796.1 24.4h0M803.3 24.4h0M810.6 24.4h0M817.8 24.4h0M825.0 24.4h0M832.2 24.4h0M839.4 24.4h0M846.7 24.4h0M853.9 24.4h0M861.1 24.4h0M868.3 24.4h0M875.6 24.4h0M882.8 24.4h0M890.0 24.4h0M897.2 24.4h0M904.4 24.4h0M911.7 24.4h0M918.9 24.4h0M926.1 24.4h0M933.3 24.4h0M940.6 24.4h0M947.8 24.4h0M955.0 24.4h0M962.2 24.4h0M969.4 24.4h0M976.7 24.4h0M983.9 24.4h0M991.1 24.4h0M998.3 24.4h0M59.4 31.7h0M66.7 31.7h0M73.9 31.7h0M81.1 31.7h0M88.3 31.7h0M95.6 31.7h0M102.8 31.7h0M110.0 31.7h0M117.2 31.7h0M124.4 31.7h0M131.7 31.7h0M138.9 31.7h0M146.1 31.7h0M153.3 31.7h0M160.6 31.7h0M167.8 31.7h0M175.0 31.7h0M182.2 31.7h0M189.4 31.7h0M196.7 31.7h0M203.9 31.7h0M211.1 31.7h0M218.3 31.7h0M225.6 31.7h0M232.8 31.7h0M240.0 31.7h0M247.2 31.7h0M305.0 31.7h0M312.2 31.7h0M319.4 31.7h0M362.8 31.7h0M370.0 31.7h0M377.2 31.7h0M384.4 31.7h0M449.4 31.7h0M528.9 31.7h0M536.1 31.7h0M543.3 31.7h0M550.6 31.7h0M565.0 31.7h0M572.2 31.7h0M579.4 31.7h0M586.7 31.7h0M593.9 31.7h0M601.1 31.7h0M608.3 31.7h0M615.6 31.7h0M622.8 31.7h0M630.0 31.7h0M637.2 31.7h0M644.4 31.7h0M651.7 31.7h0M658.9 31.7h0M666.1 31.7h0M673.3 31.7h0M680.6 31.7h0M687.8 31.7h0M695.0 31.7h0M702.2 31.7h0M709.4 31.7h0M716.7 31.7h0M723.9 31.7h0M731.1 31.7h0M738.3 31.7h0M745.6 31.7h0M752.8 31.7h0M760.0 31.7h0M767.2 31.7h0M774.4 31.7h0M781.7 31.7h0M788.9 31.7h0M796.1 31.7h0M803.3 31.7h0M810.6 31.7h0M817.8 31.7h0M825.0 31.7h0M832.2 31.7h0M839.4 31.7h0M846.7 31.7h0M853.9 31.7h0M861.1 31.7h0M868.3 31.7h0M875.6 31.7h0M882.8 31.7h0M890.0 31.7h0M897.2 31.7h0M904.4 31.7h0M911.7 31.7h0M918.9 31.7h0M926.1 31.7h0M933.3 31.7h0M940.6 31.7h0M947.8 31.7h0M955.0 31.7h0M962.2 31.7h0M969.4 31.7h0M976.7 31.7h0M983.9 31.7h0M991.1 31.7h0M45.0 38.9h0M52.2 38.9h0M59.4 38.9h0M66.7 38.9h0M73.9 38.9h0M88.3 38.9h0M95.6 38.9h0M102.8 38.9h0M110.0 38.9h0M117.2 38.9h0M124.4 38.9h0M131.7 38.9h0M138.9 38.9h0M146.1 38.9h0M153.3 38.9h0M160.6 38.9h0M167.8 38.9h0M175.0 38.9h0M182.2 38.9h0M189.4 38.9h0M196.7 38.9h0M203.9 38.9h0M211.1 38.9h0M218.3 38.9h0M225.6 38.9h0M232.8 38.9h0M290.6 38.9h0M297.8 38.9h0M305.0 38.9h0M370.0 38.9h0M377.2 38.9h0M514.4 38.9h0M521.7 38.9h0M528.9 38.9h0M536.1 38.9h0M543.3 38.9h0M565.0 38.9h0M572.2 38.9h0M579.4 38.9h0M586.7 38.9h0M593.9 38.9h0M601.1 38.9h0M608.3 38.9h0M615.6 38.9h0M622.8 38.9h0M630.0 38.9h0M637.2 38.9h0M644.4 38.9h0M651.7 38.9h0M658.9 38.9h0M666.1 38.9h0M673.3 38.9h0M680.6 38.9h0M687.8 38.9h0M695.0 38.9h0M702.2 38.9h0M709.4 38.9h0M716.7 38.9h0M723.9 38.9h0M731.1 38.9h0M738.3 38.9h0M745.6 38.9h0M752.8 38.9h0M760.0 38.9h0M767.2 38.9h0M774.4 38.9h0M781.7 38.9h0M788.9 38.9h0M796.1 38.9h0M803.3 38.9h0M810.6 38.9h0M817.8 38.9h0M825.0 38.9h0M832.2 38.9h0M839.4 38.9h0M846.7 38.9h0M853.9 38.9h0M861.1 38.9h0M868.3 38.9h0M875.6 38.9h0M882.8 38.9h0M890.0 38.9h0M897.2 38.9h0M904.4 38.9h0M911.7 38.9h0M918.9 38.9h0M926.1 38.9h0M933.3 38.9h0M955.0 38.9h0M962.2 38.9h0M969.4 38.9h0M976.7 38.9h0M66.7 46.1h0M124.4 46.1h0M131.7 46.1h0M138.9 46.1h0M146.1 46.1h0M153.3 46.1h0M160.6 46.1h0M167.8 46.1h0M175.0 46.1h0M182.2 46.1h0M189.4 46.1h0M196.7 46.1h0M203.9 46.1h0M211.1 46.1h0M218.3 46.1h0M225.6 46.1h0M232.8 46.1h0M240.0 46.1h0M283.3 46.1h0M290.6 46.1h0M297.8 46.1h0M305.0 46.1h0M319.4 46.1h0M521.7 46.1h0M536.1 46.1h0M543.3 46.1h0M572.2 46.1h0M579.4 46.1h0M586.7 46.1h0M593.9 46.1h0M601.1 46.1h0M608.3 46.1h0M615.6 46.1h0M622.8 46.1h0M630.0 46.1h0M637.2 46.1h0M644.4 46.1h0M651.7 46.1h0M658.9 46.1h0M666.1 46.1h0M673.3 46.1h0M680.6 46.1h0M687.8 46.1h0M695.0 46.1h0M702.2 46.1h0M709.4 46.1h0M716.7 46.1h0M723.9 46.1h0M731.1 46.1h0M738.3 46.1h0M745.6 46.1h0M752.8 46.1h0M760.0 46.1h0M767.2 46.1h0M774.4 46.1h0M781.7 46.1h0M788.9 46.1h0M796.1 46.1h0M803.3 46.1h0M810.6 46.1h0M817.8 46.1h0M825.0 46.1h0M832.2 46.1h0M839.4 46.1h0M846.7 46.1h0M853.9 46.1h0M861.1 46.1h0M868.3 46.1h0M875.6 46.1h0M882.8 46.1h0M890.0 46.1h0M947.8 46.1h0M52.2 53.3h0M131.7 53.3h0M138.9 53.3h0M146.1 53.3h0M153.3 53.3h0M160.6 53.3h0M167.8 53.3h0M175.0 53.3h0M182.2 53.3h0M189.4 53.3h0M196.7 53.3h0M203.9 53.3h0M211.1 53.3h0M218.3 53.3h0M225.6 53.3h0M232.8 53.3h0M240.0 53.3h0M247.2 53.3h0M254.4 53.3h0M290.6 53.3h0M297.8 53.3h0M305.0 53.3h0M312.2 53.3h0M319.4 53.3h0M326.7 53.3h0M492.8 53.3h0M536.1 53.3h0M565.0 53.3h0M572.2 53.3h0M579.4 53.3h0M586.7 53.3h0M593.9 53.3h0M601.1 53.3h0M608.3 53.3h0M615.6 53.3h0M622.8 53.3h0M630.0 53.3h0M637.2 53.3h0M644.4 53.3h0M651.7 53.3h0M658.9 53.3h0M666.1 53.3h0M673.3 53.3h0M680.6 53.3h0M687.8 53.3h0M695.0 53.3h0M702.2 53.3h0M709.4 53.3h0M716.7 53.3h0M723.9 53.3h0M731.1 53.3h0M738.3 53.3h0M745.6 53.3h0M752.8 53.3h0M760.0 53.3h0M767.2 53.3h0M774.4 53.3h0M781.7 53.3h0M788.9 53.3h0M796.1 53.3h0M803.3 53.3h0M810.6 53.3h0M817.8 53.3h0M825.0 53.3h0M832.2 53.3h0M839.4 53.3h0M846.7 53.3h0M853.9 53.3h0M861.1 53.3h0M868.3 53.3h0M875.6 53.3h0M933.3 53.3h0M940.6 53.3h0M947.8 53.3h0M146.1 60.6h0M153.3 60.6h0M160.6 60.6h0M167.8 60.6h0M175.0 60.6h0M182.2 60.6h0M189.4 60.6h0M196.7 60.6h0M203.9 60.6h0M211.1 60.6h0M218.3 60.6h0M225.6 60.6h0M232.8 60.6h0M240.0 60.6h0M247.2 60.6h0M254.4 60.6h0M261.7 60.6h0M268.9 60.6h0M283.3 60.6h0M290.6 60.6h0M297.8 60.6h0M305.0 60.6h0M312.2 60.6h0M319.4 60.6h0M326.7 60.6h0M333.9 60.6h0M341.1 60.6h0M478.3 60.6h0M492.8 60.6h0M500.0 60.6h0M521.7 60.6h0M528.9 60.6h0M536.1 60.6h0M543.3 60.6h0M550.6 60.6h0M557.8 60.6h0M565.0 60.6h0M572.2 60.6h0M579.4 60.6h0M586.7 60.6h0M593.9 60.6h0M601.1 60.6h0M608.3 60.6h0M615.6 60.6h0M622.8 60.6h0M630.0 60.6h0M637.2 60.6h0M644.4 60.6h0M651.7 60.6h0M658.9 60.6h0M666.1 60.6h0M673.3 60.6h0M680.6 60.6h0M687.8 60.6h0M695.0 60.6h0M702.2 60.6h0M709.4 60.6h0M716.7 60.6h0M723.9 60.6h0M731.1 60.6h0M738.3 60.6h0M745.6 60.6h0M752.8 60.6h0M760.0 60.6h0M767.2 60.6h0M774.4 60.6h0M781.7 60.6h0M788.9 60.6h0M796.1 60.6h0M803.3 60.6h0M810.6 60.6h0M817.8 60.6h0M825.0 60.6h0M832.2 60.6h0M839.4 60.6h0M846.7 60.6h0M853.9 60.6h0M861.1 60.6h0M868.3 60.6h0M875.6 60.6h0M882.8 60.6h0M890.0 60.6h0M897.2 60.6h0M940.6 60.6h0M146.1 67.8h0M153.3 67.8h0M160.6 67.8h0M167.8 67.8h0M175.0 67.8h0M182.2 67.8h0M189.4 67.8h0M196.7 67.8h0M203.9 67.8h0M211.1 67.8h0M218.3 67.8h0M225.6 67.8h0M232.8 67.8h0M240.0 67.8h0M247.2 67.8h0M254.4 67.8h0M261.7 67.8h0M268.9 67.8h0M276.1 67.8h0M283.3 67.8h0M290.6 67.8h0M297.8 67.8h0M305.0 67.8h0M312.2 67.8h0M319.4 67.8h0M326.7 67.8h0M333.9 67.8h0M341.1 67.8h0M507.2 67.8h0M514.4 67.8h0M521.7 67.8h0M528.9 67.8h0M536.1 67.8h0M543.3 67.8h0M550.6 67.8h0M557.8 67.8h0M565.0 67.8h0M572.2 67.8h0M579.4 67.8h0M586.7 67.8h0M593.9 67.8h0M601.1 67.8h0M608.3 67.8h0M615.6 67.8h0M622.8 67.8h0M630.0 67.8h0M637.2 67.8h0M644.4 67.8h0M651.7 67.8h0M658.9 67.8h0M666.1 67.8h0M673.3 67.8h0M680.6 67.8h0M687.8 67.8h0M695.0 67.8h0M702.2 67.8h0M709.4 67.8h0M716.7 67.8h0M723.9 67.8h0M731.1 67.8h0M738.3 67.8h0M745.6 67.8h0M752.8 67.8h0M760.0 67.8h0M767.2 67.8h0M774.4 67.8h0M781.7 67.8h0M788.9 67.8h0M796.1 67.8h0M803.3 67.8h0M810.6 67.8h0M817.8 67.8h0M825.0 67.8h0M832.2 67.8h0M839.4 67.8h0M846.7 67.8h0M853.9 67.8h0M861.1 67.8h0M868.3 67.8h0M875.6 67.8h0M882.8 67.8h0M890.0 67.8h0M897.2 67.8h0M933.3 67.8h0M160.6 75.0h0M167.8 75.0h0M175.0 75.0h0M182.2 75.0h0M189.4 75.0h0M196.7 75.0h0M203.9 75.0h0M211.1 75.0h0M218.3 75.0h0M225.6 75.0h0M232.8 75.0h0M240.0 75.0h0M247.2 75.0h0M254.4 75.0h0M261.7 75.0h0M268.9 75.0h0M276.1 75.0h0M283.3 75.0h0M290.6 75.0h0M297.8 75.0h0M305.0 75.0h0M312.2 75.0h0M341.1 75.0h0M348.3 75.0h0M492.8 75.0h0M500.0 75.0h0M507.2 75.0h0M514.4 75.0h0M521.7 75.0h0M528.9 75.0h0M536.1 75.0h0M543.3 75.0h0M550.6 75.0h0M557.8 75.0h0M565.0 75.0h0M572.2 75.0h0M579.4 75.0h0M586.7 75.0h0M593.9 75.0h0M601.1 75.0h0M608.3 75.0h0M615.6 75.0h0M622.8 75.0h0M630.0 75.0h0M637.2 75.0h0M644.4 75.0h0M651.7 75.0h0M658.9 75.0h0M666.1 75.0h0M673.3 75.0h0M680.6 75.0h0M687.8 75.0h0M695.0 75.0h0M702.2 75.0h0M709.4 75.0h0M716.7 75.0h0M723.9 75.0h0M731.1 75.0h0M738.3 75.0h0M745.6 75.0h0M752.8 75.0h0M760.0 75.0h0M767.2 75.0h0M774.4 75.0h0M781.7 75.0h0M788.9 75.0h0M796.1 75.0h0M803.3 75.0h0M810.6 75.0h0M817.8 75.0h0M825.0 75.0h0M832.2 75.0h0M839.4 75.0h0M846.7 75.0h0M853.9 75.0h0M861.1 75.0h0M868.3 75.0h0M875.6 75.0h0M882.8 75.0h0M160.6 82.2h0M167.8 82.2h0M175.0 82.2h0M182.2 82.2h0M189.4 82.2h0M196.7 82.2h0M203.9 82.2h0M211.1 82.2h0M218.3 82.2h0M225.6 82.2h0M232.8 82.2h0M240.0 82.2h0M247.2 82.2h0M254.4 82.2h0M261.7 82.2h0M268.9 82.2h0M276.1 82.2h0M283.3 82.2h0M290.6 82.2h0M297.8 82.2h0M305.0 82.2h0M312.2 82.2h0M326.7 82.2h0M500.0 82.2h0M507.2 82.2h0M514.4 82.2h0M521.7 82.2h0M528.9 82.2h0M543.3 82.2h0M550.6 82.2h0M557.8 82.2h0M565.0 82.2h0M572.2 82.2h0M579.4 82.2h0M593.9 82.2h0M601.1 82.2h0M608.3 82.2h0M615.6 82.2h0M622.8 82.2h0M630.0 82.2h0M637.2 82.2h0M644.4 82.2h0M651.7 82.2h0M658.9 82.2h0M666.1 82.2h0M673.3 82.2h0M680.6 82.2h0M687.8 82.2h0M695.0 82.2h0M702.2 82.2h0M709.4 82.2h0M716.7 82.2h0M723.9 82.2h0M731.1 82.2h0M738.3 82.2h0M745.6 82.2h0M752.8 82.2h0M760.0 82.2h0M767.2 82.2h0M774.4 82.2h0M781.7 82.2h0M788.9 82.2h0M796.1 82.2h0M803.3 82.2h0M810.6 82.2h0M817.8 82.2h0M825.0 82.2h0M832.2 82.2h0M839.4 82.2h0M846.7 82.2h0M853.9 82.2h0M861.1 82.2h0M868.3 82.2h0M875.6 82.2h0M160.6 89.4h0M167.8 89.4h0M175.0 89.4h0M182.2 89.4h0M189.4 89.4h0M196.7 89.4h0M203.9 89.4h0M211.1 89.4h0M218.3 89.4h0M225.6 89.4h0M232.8 89.4h0M240.0 89.4h0M247.2 89.4h0M254.4 89.4h0M261.7 89.4h0M268.9 89.4h0M276.1 89.4h0M283.3 89.4h0M290.6 89.4h0M297.8 89.4h0M478.3 89.4h0M485.6 89.4h0M492.8 89.4h0M500.0 89.4h0M507.2 89.4h0M528.9 89.4h0M536.1 89.4h0M550.6 89.4h0M557.8 89.4h0M565.0 89.4h0M572.2 89.4h0M615.6 89.4h0M622.8 89.4h0M630.0 89.4h0M637.2 89.4h0M644.4 89.4h0M651.7 89.4h0M658.9 89.4h0M666.1 89.4h0M673.3 89.4h0M680.6 89.4h0M687.8 89.4h0M695.0 89.4h0M702.2 89.4h0M709.4 89.4h0M716.7 89.4h0M723.9 89.4h0M731.1 89.4h0M738.3 89.4h0M745.6 89.4h0M752.8 89.4h0M760.0 89.4h0M767.2 89.4h0M774.4 89.4h0M781.7 89.4h0M788.9 89.4h0M796.1 89.4h0M803.3 89.4h0M810.6 89.4h0M817.8 89.4h0M825.0 89.4h0M832.2 89.4h0M839.4 89.4h0M846.7 89.4h0M853.9 89.4h0M861.1 89.4h0M890.0 89.4h0M897.2 89.4h0M160.6 96.7h0M167.8 96.7h0M175.0 96.7h0M182.2 96.7h0M189.4 96.7h0M196.7 96.7h0M203.9 96.7h0M211.1 96.7h0M218.3 96.7h0M225.6 96.7h0M232.8 96.7h0M240.0 96.7h0M247.2 96.7h0M254.4 96.7h0M261.7 96.7h0M268.9 96.7h0M276.1 96.7h0M283.3 96.7h0M290.6 96.7h0M478.3 96.7h0M485.6 96.7h0M492.8 96.7h0M500.0 96.7h0M543.3 96.7h0M550.6 96.7h0M557.8 96.7h0M579.4 96.7h0M586.7 96.7h0M593.9 96.7h0M601.1 96.7h0M608.3 96.7h0M615.6 96.7h0M622.8 96.7h0M630.0 96.7h0M637.2 96.7h0M644.4 96.7h0M651.7 96.7h0M658.9 96.7h0M666.1 96.7h0M673.3 96.7h0M680.6 96.7h0M687.8 96.7h0M695.0 96.7h0M702.2 96.7h0M709.4 96.7h0M716.7 96.7h0M723.9 96.7h0M731.1 96.7h0M738.3 96.7h0M745.6 96.7h0M752.8 96.7h0M760.0 96.7h0M767.2 96.7h0M774.4 96.7h0M781.7 96.7h0M788.9 96.7h0M796.1 96.7h0M803.3 96.7h0M810.6 96.7h0M817.8 96.7h0M825.0 96.7h0M832.2 96.7h0M839.4 96.7h0M846.7 96.7h0M853.9 96.7h0M890.0 96.7h0M167.8 103.9h0M175.0 103.9h0M182.2 103.9h0M189.4 103.9h0M196.7 103.9h0M203.9 103.9h0M211.1 103.9h0M218.3 103.9h0M225.6 103.9h0M232.8 103.9h0M240.0 103.9h0M247.2 103.9h0M254.4 103.9h0M261.7 103.9h0M268.9 103.9h0M276.1 103.9h0M283.3 103.9h0M478.3 103.9h0M485.6 103.9h0M492.8 103.9h0M536.1 103.9h0M565.0 103.9h0M579.4 103.9h0M586.7 103.9h0M593.9 103.9h0M601.1 103.9h0M608.3 103.9h0M615.6 103.9h0M622.8 103.9h0M630.0 103.9h0M637.2 103.9h0M644.4 103.9h0M651.7 103.9h0M658.9 103.9h0M666.1 103.9h0M673.3 103.9h0M680.6 103.9h0M687.8 103.9h0M695.0 103.9h0M702.2 103.9h0M709.4 103.9h0M716.7 103.9h0M723.9 103.9h0M731.1 103.9h0M738.3 103.9h0M745.6 103.9h0M752.8 103.9h0M760.0 103.9h0M767.2 103.9h0M774.4 103.9h0M781.7 103.9h0M788.9 103.9h0M796.1 103.9h0M803.3 103.9h0M810.6 103.9h0M817.8 103.9h0M825.0 103.9h0M853.9 103.9h0M890.0 103.9h0M167.8 111.1h0M175.0 111.1h0M182.2 111.1h0M189.4 111.1h0M196.7 111.1h0M203.9 111.1h0M211.1 111.1h0M218.3 111.1h0M225.6 111.1h0M232.8 111.1h0M240.0 111.1h0M247.2 111.1h0M254.4 111.1h0M261.7 111.1h0M268.9 111.1h0M276.1 111.1h0M283.3 111.1h0M485.6 111.1h0M492.8 111.1h0M500.0 111.1h0M507.2 111.1h0M514.4 111.1h0M521.7 111.1h0M528.9 111.1h0M593.9 111.1h0M601.1 111.1h0M608.3 111.1h0M615.6 111.1h0M622.8 111.1h0M630.0 111.1h0M637.2 111.1h0M644.4 111.1h0M651.7 111.1h0M658.9 111.1h0M666.1 111.1h0M673.3 111.1h0M680.6 111.1h0M687.8 111.1h0M695.0 111.1h0M702.2 111.1h0M709.4 111.1h0M716.7 111.1h0M723.9 111.1h0M731.1 111.1h0M738.3 111.1h0M745.6 111.1h0M752.8 111.1h0M760.0 111.1h0M767.2 111.1h0M774.4 111.1h0M781.7 111.1h0M788.9 111.1h0M796.1 111.1h0M803.3 111.1h0M810.6 111.1h0M817.8 111.1h0M825.0 111.1h0M853.9 111.1h0M868.3 111.1h0M875.6 111.1h0M882.8 111.1h0M175.0 118.3h0M182.2 118.3h0M189.4 118.3h0M196.7 118.3h0M203.9 118.3h0M211.1 118.3h0M218.3 118.3h0M225.6 118.3h0M232.8 118.3h0M240.0 118.3h0M247.2 118.3h0M254.4 118.3h0M261.7 118.3h0M268.9 118.3h0M276.1 118.3h0M478.3 118.3h0M485.6 118.3h0M492.8 118.3h0M500.0 118.3h0M507.2 118.3h0M514.4 118.3h0M521.7 118.3h0M528.9 118.3h0M536.1 118.3h0M557.8 118.3h0M601.1 118.3h0M608.3 118.3h0M615.6 118.3h0M622.8 118.3h0M630.0 118.3h0M637.2 118.3h0M644.4 118.3h0M651.7 118.3h0M658.9 118.3h0M666.1 118.3h0M673.3 118.3h0M680.6 118.3h0M687.8 118.3h0M695.0 118.3h0M702.2 118.3h0M709.4 118.3h0M716.7 118.3h0M723.9 118.3h0M731.1 118.3h0M738.3 118.3h0M745.6 118.3h0M752.8 118.3h0M760.0 118.3h0M767.2 118.3h0M774.4 118.3h0M781.7 118.3h0M788.9 118.3h0M796.1 118.3h0M803.3 118.3h0M810.6 118.3h0M817.8 118.3h0M825.0 118.3h0M832.2 118.3h0M861.1 118.3h0M182.2 125.6h0M189.4 125.6h0M196.7 125.6h0M203.9 125.6h0M211.1 125.6h0M218.3 125.6h0M225.6 125.6h0M232.8 125.6h0M240.0 125.6h0M247.2 125.6h0M268.9 125.6h0M478.3 125.6h0M485.6 125.6h0M492.8 125.6h0M500.0 125.6h0M507.2 125.6h0M514.4 125.6h0M521.7 125.6h0M528.9 125.6h0M536.1 125.6h0M543.3 125.6h0M550.6 125.6h0M557.8 125.6h0M565.0 125.6h0M572.2 125.6h0M579.4 125.6h0M586.7 125.6h0M593.9 125.6h0M601.1 125.6h0M608.3 125.6h0M615.6 125.6h0M622.8 125.6h0M630.0 125.6h0M644.4 125.6h0M651.7 125.6h0M658.9 125.6h0M666.1 125.6h0M673.3 125.6h0M680.6 125.6h0M687.8 125.6h0M695.0 125.6h0M702.2 125.6h0M709.4 125.6h0M716.7 125.6h0M723.9 125.6h0M731.1 125.6h0M738.3 125.6h0M745.6 125.6h0M752.8 125.6h0M760.0 125.6h0M767.2 125.6h0M774.4 125.6h0M781.7 125.6h0M788.9 125.6h0M796.1 125.6h0M803.3 125.6h0M810.6 125.6h0M817.8 125.6h0M825.0 125.6h0M832.2 125.6h0M182.2 132.8h0M196.7 132.8h0M203.9 132.8h0M211.1 132.8h0M218.3 132.8h0M225.6 132.8h0M276.1 132.8h0M463.9 132.8h0M471.1 132.8h0M478.3 132.8h0M485.6 132.8h0M492.8 132.8h0M500.0 132.8h0M507.2 132.8h0M514.4 132.8h0M521.7 132.8h0M528.9 132.8h0M536.1 132.8h0M543.3 132.8h0M550.6 132.8h0M557.8 132.8h0M565.0 132.8h0M572.2 132.8h0M579.4 132.8h0M586.7 132.8h0M593.9 132.8h0M601.1 132.8h0M608.3 132.8h0M615.6 132.8h0M622.8 132.8h0M630.0 132.8h0M651.7 132.8h0M658.9 132.8h0M666.1 132.8h0M673.3 132.8h0M680.6 132.8h0M687.8 132.8h0M695.0 132.8h0M702.2 132.8h0M709.4 132.8h0M716.7 132.8h0M723.9 132.8h0M731.1 132.8h0M738.3 132.8h0M745.6 132.8h0M752.8 132.8h0M760.0 132.8h0M767.2 132.8h0M774.4 132.8h0M781.7 132.8h0M788.9 132.8h0M796.1 132.8h0M803.3 132.8h0M810.6 132.8h0M817.8 132.8h0M825.0 132.8h0M832.2 132.8h0M189.4 140.0h0M203.9 140.0h0M211.1 140.0h0M218.3 140.0h0M225.6 140.0h0M283.3 140.0h0M463.9 140.0h0M471.1 140.0h0M478.3 140.0h0M485.6 140.0h0M492.8 140.0h0M500.0 140.0h0M507.2 140.0h0M514.4 140.0h0M521.7 140.0h0M528.9 140.0h0M536.1 140.0h0M543.3 140.0h0M550.6 140.0h0M557.8 140.0h0M565.0 140.0h0M572.2 140.0h0M579.4 140.0h0M586.7 140.0h0M593.9 140.0h0M608.3 140.0h0M615.6 140.0h0M622.8 140.0h0M630.0 140.0h0M637.2 140.0h0M687.8 140.0h0M695.0 140.0h0M702.2 140.0h0M709.4 140.0h0M716.7 140.0h0M723.9 140.0h0M731.1 140.0h0M738.3 140.0h0M745.6 140.0h0M752.8 140.0h0M760.0 140.0h0M767.2 140.0h0M774.4 140.0h0M781.7 140.0h0M788.9 140.0h0M796.1 140.0h0M803.3 140.0h0M810.6 140.0h0M817.8 140.0h0M825.0 140.0h0M211.1 147.2h0M218.3 147.2h0M225.6 147.2h0M456.7 147.2h0M463.9 147.2h0M471.1 147.2h0M478.3 147.2h0M485.6 147.2h0M492.8 147.2h0M500.0 147.2h0M507.2 147.2h0M514.4 147.2h0M521.7 147.2h0M528.9 147.2h0M536.1 147.2h0M543.3 147.2h0M550.6 147.2h0M557.8 147.2h0M565.0 147.2h0M572.2 147.2h0M579.4 147.2h0M586.7 147.2h0M593.9 147.2h0M601.1 147.2h0M615.6 147.2h0M622.8 147.2h0M630.0 147.2h0M637.2 147.2h0M644.4 147.2h0M651.7 147.2h0M658.9 147.2h0M695.0 147.2h0M702.2 147.2h0M709.4 147.2h0M716.7 147.2h0M723.9 147.2h0M731.1 147.2h0M738.3 147.2h0M745.6 147.2h0M760.0 147.2h0M767.2 147.2h0M774.4 147.2h0M781.7 147.2h0M788.9 147.2h0M796.1 147.2h0M803.3 147.2h0M810.6 147.2h0M211.1 154.4h0M218.3 154.4h0M225.6 154.4h0M254.4 154.4h0M305.0 154.4h0M456.7 154.4h0M463.9 154.4h0M471.1 154.4h0M478.3 154.4h0M485.6 154.4h0M492.8 154.4h0M500.0 154.4h0M507.2 154.4h0M514.4 154.4h0M521.7 154.4h0M528.9 154.4h0M536.1 154.4h0M543.3 154.4h0M550.6 154.4h0M557.8 154.4h0M565.0 154.4h0M572.2 154.4h0M579.4 154.4h0M586.7 154.4h0M593.9 154.4h0M601.1 154.4h0M615.6 154.4h0M622.8 154.4h0M630.0 154.4h0M637.2 154.4h0M644.4 154.4h0M651.7 154.4h0M658.9 154.4h0M702.2 154.4h0M709.4 154.4h0M716.7 154.4h0M723.9 154.4h0M731.1 154.4h0M760.0 154.4h0M767.2 154.4h0M774.4 154.4h0M781.7 154.4h0M788.9 154.4h0M803.3 154.4h0M225.6 161.7h0M232.8 161.7h0M240.0 161.7h0M247.2 161.7h0M254.4 161.7h0M456.7 161.7h0M463.9 161.7h0M471.1 161.7h0M478.3 161.7h0M485.6 161.7h0M492.8 161.7h0M500.0 161.7h0M507.2 161.7h0M514.4 161.7h0M521.7 161.7h0M528.9 161.7h0M536.1 161.7h0M543.3 161.7h0M550.6 161.7h0M557.8 161.7h0M565.0 161.7h0M572.2 161.7h0M579.4 161.7h0M586.7 161.7h0M593.9 161.7h0M601.1 161.7h0M608.3 161.7h0M622.8 161.7h0M630.0 161.7h0M637.2 161.7h0M644.4 161.7h0M709.4 161.7h0M716.7 161.7h0M723.9 161.7h0M767.2 161.7h0M774.4 161.7h0M781.7 161.7h0M788.9 161.7h0M796.1 161.7h0M839.4 161.7h0M247.2 168.9h0M254.4 168.9h0M261.7 168.9h0M456.7 168.9h0M463.9 168.9h0M471.1 168.9h0M478.3 168.9h0M485.6 168.9h0M492.8 168.9h0M500.0 168.9h0M507.2 168.9h0M514.4 168.9h0M521.7 168.9h0M528.9 168.9h0M536.1 168.9h0M543.3 168.9h0M550.6 168.9h0M557.8 168.9h0M565.0 168.9h0M572.2 168.9h0M579.4 168.9h0M586.7 168.9h0M593.9 168.9h0M601.1 168.9h0M608.3 168.9h0M622.8 168.9h0M630.0 168.9h0M709.4 168.9h0M716.7 168.9h0M774.4 168.9h0M781.7 168.9h0M788.9 168.9h0M796.1 168.9h0M261.7 176.1h0M297.8 176.1h0M463.9 176.1h0M471.1 176.1h0M478.3 176.1h0M485.6 176.1h0M492.8 176.1h0M500.0 176.1h0M507.2 176.1h0M514.4 176.1h0M521.7 176.1h0M528.9 176.1h0M536.1 176.1h0M543.3 176.1h0M550.6 176.1h0M557.8 176.1h0M565.0 176.1h0M572.2 176.1h0M579.4 176.1h0M586.7 176.1h0M593.9 176.1h0M601.1 176.1h0M608.3 176.1h0M615.6 176.1h0M716.7 176.1h0M774.4 176.1h0M788.9 176.1h0M796.1 176.1h0M839.4 176.1h0M846.7 176.1h0M268.9 183.3h0M276.1 183.3h0M283.3 183.3h0M290.6 183.3h0M297.8 183.3h0M305.0 183.3h0M312.2 183.3h0M319.4 183.3h0M326.7 183.3h0M463.9 183.3h0M471.1 183.3h0M478.3 183.3h0M485.6 183.3h0M492.8 183.3h0M500.0 183.3h0M507.2 183.3h0M514.4 183.3h0M521.7 183.3h0M528.9 183.3h0M536.1 183.3h0M543.3 183.3h0M550.6 183.3h0M557.8 183.3h0M565.0 183.3h0M572.2 183.3h0M579.4 183.3h0M586.7 183.3h0M593.9 183.3h0M601.1 183.3h0M608.3 183.3h0M615.6 183.3h0M622.8 183.3h0M630.0 183.3h0M637.2 183.3h0M716.7 183.3h0M723.9 183.3h0M774.4 183.3h0M846.7 183.3h0M290.6 190.6h0M297.8 190.6h0M305.0 190.6h0M312.2 190.6h0M319.4 190.6h0M326.7 190.6h0M333.9 190.6h0M471.1 190.6h0M478.3 190.6h0M485.6 190.6h0M492.8 190.6h0M500.0 190.6h0M507.2 190.6h0M514.4 190.6h0M521.7 190.6h0M528.9 190.6h0M536.1 190.6h0M543.3 190.6h0M550.6 190.6h0M557.8 190.6h0M565.0 190.6h0M572.2 190.6h0M579.4 190.6h0M586.7 190.6h0M593.9 190.6h0M601.1 190.6h0M608.3 190.6h0M615.6 190.6h0M622.8 190.6h0M630.0 190.6h0M723.9 190.6h0M781.7 190.6h0M825.0 190.6h0M846.7 190.6h0M290.6 197.8h0M297.8 197.8h0M305.0 197.8h0M312.2 197.8h0M319.4 197.8h0M326.7 197.8h0M333.9 197.8h0M341.1 197.8h0M348.3 197.8h0M355.6 197.8h0M528.9 197.8h0M536.1 197.8h0M543.3 197.8h0M550.6 197.8h0M557.8 197.8h0M565.0 197.8h0M572.2 197.8h0M579.4 197.8h0M586.7 197.8h0M593.9 197.8h0M601.1 197.8h0M608.3 197.8h0M615.6 197.8h0M622.8 197.8h0M630.0 197.8h0M781.7 197.8h0M817.8 197.8h0M825.0 197.8h0M283.3 205.0h0M290.6 205.0h0M297.8 205.0h0M305.0 205.0h0M312.2 205.0h0M319.4 205.0h0M326.7 205.0h0M333.9 205.0h0M341.1 205.0h0M348.3 205.0h0M355.6 205.0h0M528.9 205.0h0M536.1 205.0h0M543.3 205.0h0M550.6 205.0h0M557.8 205.0h0M565.0 205.0h0M572.2 205.0h0M579.4 205.0h0M586.7 205.0h0M593.9 205.0h0M601.1 205.0h0M608.3 205.0h0M615.6 205.0h0M781.7 205.0h0M803.3 205.0h0M810.6 205.0h0M817.8 205.0h0M825.0 205.0h0M846.7 205.0h0M853.9 205.0h0M276.1 212.2h0M283.3 212.2h0M290.6 212.2h0M297.8 212.2h0M305.0 212.2h0M312.2 212.2h0M319.4 212.2h0M326.7 212.2h0M333.9 212.2h0M341.1 212.2h0M348.3 212.2h0M355.6 212.2h0M362.8 212.2h0M370.0 212.2h0M528.9 212.2h0M536.1 212.2h0M543.3 212.2h0M550.6 212.2h0M557.8 212.2h0M565.0 212.2h0M572.2 212.2h0M579.4 212.2h0M586.7 212.2h0M593.9 212.2h0M601.1 212.2h0M608.3 212.2h0M615.6 212.2h0M774.4 212.2h0M781.7 212.2h0M788.9 212.2h0M810.6 212.2h0M817.8 212.2h0M832.2 212.2h0M839.4 212.2h0M868.3 212.2h0M276.1 219.4h0M283.3 219.4h0M290.6 219.4h0M297.8 219.4h0M305.0 219.4h0M312.2 219.4h0M319.4 219.4h0M326.7 219.4h0M333.9 219.4h0M341.1 219.4h0M348.3 219.4h0M355.6 219.4h0M362.8 219.4h0M370.0 219.4h0M377.2 219.4h0M384.4 219.4h0M391.7 219.4h0M536.1 219.4h0M543.3 219.4h0M550.6 219.4h0M557.8 219.4h0M565.0 219.4h0M572.2 219.4h0M579.4 219.4h0M586.7 219.4h0M593.9 219.4h0M601.1 219.4h0M608.3 219.4h0M788.9 219.4h0M839.4 219.4h0M875.6 219.4h0M882.8 219.4h0M890.0 219.4h0M897.2 219.4h0M283.3 226.7h0M290.6 226.7h0M297.8 226.7h0M305.0 226.7h0M312.2 226.7h0M319.4 226.7h0M326.7 226.7h0M333.9 226.7h0M341.1 226.7h0M348.3 226.7h0M355.6 226.7h0M362.8 226.7h0M370.0 226.7h0M377.2 226.7h0M384.4 226.7h0M391.7 226.7h0M398.9 226.7h0M536.1 226.7h0M543.3 226.7h0M550.6 226.7h0M557.8 226.7h0M565.0 226.7h0M572.2 226.7h0M579.4 226.7h0M586.7 226.7h0M593.9 226.7h0M601.1 226.7h0M608.3 226.7h0M796.1 226.7h0M890.0 226.7h0M897.2 226.7h0M904.4 226.7h0M283.3 233.9h0M290.6 233.9h0M297.8 233.9h0M305.0 233.9h0M312.2 233.9h0M319.4 233.9h0M326.7 233.9h0M333.9 233.9h0M341.1 233.9h0M348.3 233.9h0M355.6 233.9h0M362.8 233.9h0M370.0 233.9h0M377.2 233.9h0M384.4 233.9h0M391.7 233.9h0M398.9 233.9h0M543.3 233.9h0M550.6 233.9h0M557.8 233.9h0M565.0 233.9h0M572.2 233.9h0M579.4 233.9h0M586.7 233.9h0M593.9 233.9h0M601.1 233.9h0M608.3 233.9h0M846.7 233.9h0M897.2 233.9h0M911.7 233.9h0M947.8 233.9h0M290.6 241.1h0M297.8 241.1h0M305.0 241.1h0M312.2 241.1h0M319.4 241.1h0M326.7 241.1h0M333.9 241.1h0M341.1 241.1h0M348.3 241.1h0M355.6 241.1h0M362.8 241.1h0M370.0 241.1h0M377.2 241.1h0M384.4 241.1h0M391.7 241.1h0M543.3 241.1h0M550.6 241.1h0M557.8 241.1h0M565.0 241.1h0M572.2 241.1h0M579.4 241.1h0M586.7 241.1h0M593.9 241.1h0M601.1 241.1h0M608.3 241.1h0M868.3 241.1h0M290.6 248.3h0M297.8 248.3h0M305.0 248.3h0M312.2 248.3h0M319.4 248.3h0M326.7 248.3h0M333.9 248.3h0M341.1 248.3h0M348.3 248.3h0M355.6 248.3h0M362.8 248.3h0M370.0 248.3h0M377.2 248.3h0M384.4 248.3h0M536.1 248.3h0M543.3 248.3h0M550.6 248.3h0M557.8 248.3h0M565.0 248.3h0M572.2 248.3h0M579.4 248.3h0M586.7 248.3h0M593.9 248.3h0M601.1 248.3h0M608.3 248.3h0M637.2 248.3h0M853.9 248.3h0M861.1 248.3h0M868.3 248.3h0M875.6 248.3h0M897.2 248.3h0M305.0 255.6h0M312.2 255.6h0M319.4 255.6h0M326.7 255.6h0M333.9 255.6h0M341.1 255.6h0M348.3 255.6h0M355.6 255.6h0M362.8 255.6h0M370.0 255.6h0M377.2 255.6h0M384.4 255.6h0M536.1 255.6h0M543.3 255.6h0M550.6 255.6h0M557.8 255.6h0M565.0 255.6h0M572.2 255.6h0M579.4 255.6h0M586.7 255.6h0M593.9 255.6h0M601.1 255.6h0M608.3 255.6h0M630.0 255.6h0M637.2 255.6h0M846.7 255.6h0M853.9 255.6h0M861.1 255.6h0M868.3 255.6h0M875.6 255.6h0M882.8 255.6h0M897.2 255.6h0M904.4 255.6h0M305.0 262.8h0M312.2 262.8h0M319.4 262.8h0M326.7 262.8h0M333.9 262.8h0M341.1 262.8h0M348.3 262.8h0M355.6 262.8h0M362.8 262.8h0M370.0 262.8h0M377.2 262.8h0M384.4 262.8h0M536.1 262.8h0M543.3 262.8h0M550.6 262.8h0M557.8 262.8h0M565.0 262.8h0M572.2 262.8h0M579.4 262.8h0M586.7 262.8h0M593.9 262.8h0M630.0 262.8h0M839.4 262.8h0M846.7 262.8h0M853.9 262.8h0M861.1 262.8h0M868.3 262.8h0M875.6 262.8h0M882.8 262.8h0M890.0 262.8h0M897.2 262.8h0M904.4 262.8h0M305.0 270.0h0M312.2 270.0h0M319.4 270.0h0M326.7 270.0h0M333.9 270.0h0M341.1 270.0h0M348.3 270.0h0M355.6 270.0h0M362.8 270.0h0M370.0 270.0h0M377.2 270.0h0M384.4 270.0h0M543.3 270.0h0M550.6 270.0h0M557.8 270.0h0M565.0 270.0h0M572.2 270.0h0M579.4 270.0h0M586.7 270.0h0M593.9 270.0h0M622.8 270.0h0M630.0 270.0h0M825.0 270.0h0M832.2 270.0h0M839.4 270.0h0M846.7 270.0h0M853.9 270.0h0M861.1 270.0h0M868.3 270.0h0M875.6 270.0h0M882.8 270.0h0M890.0 270.0h0M897.2 270.0h0M904.4 270.0h0M911.7 270.0h0M305.0 277.2h0M312.2 277.2h0M319.4 277.2h0M326.7 277.2h0M333.9 277.2h0M341.1 277.2h0M348.3 277.2h0M355.6 277.2h0M362.8 277.2h0M543.3 277.2h0M550.6 277.2h0M557.8 277.2h0M565.0 277.2h0M572.2 277.2h0M579.4 277.2h0M586.7 277.2h0M593.9 277.2h0M622.8 277.2h0M630.0 277.2h0M817.8 277.2h0M825.0 277.2h0M832.2 277.2h0M839.4 277.2h0M846.7 277.2h0M853.9 277.2h0M861.1 277.2h0M868.3 277.2h0M875.6 277.2h0M882.8 277.2h0M890.0 277.2h0M897.2 277.2h0M904.4 277.2h0M911.7 277.2h0M918.9 277.2h0M305.0 284.4h0M312.2 284.4h0M319.4 284.4h0M326.7 284.4h0M333.9 284.4h0M341.1 284.4h0M348.3 284.4h0M355.6 284.4h0M362.8 284.4h0M543.3 284.4h0M550.6 284.4h0M557.8 284.4h0M565.0 284.4h0M572.2 284.4h0M579.4 284.4h0M586.7 284.4h0M817.8 284.4h0M825.0 284.4h0M832.2 284.4h0M839.4 284.4h0M846.7 284.4h0M853.9 284.4h0M861.1 284.4h0M868.3 284.4h0M875.6 284.4h0M882.8 284.4h0M890.0 284.4h0M897.2 284.4h0M904.4 284.4h0M911.7 284.4h0M918.9 284.4h0M305.0 291.7h0M312.2 291.7h0M319.4 291.7h0M326.7 291.7h0M333.9 291.7h0M341.1 291.7h0M348.3 291.7h0M355.6 291.7h0M550.6 291.7h0M557.8 291.7h0M565.0 291.7h0M572.2 291.7h0M579.4 291.7h0M825.0 291.7h0M832.2 291.7h0M839.4 291.7h0M846.7 291.7h0M853.9 291.7h0M861.1 291.7h0M868.3 291.7h0M875.6 291.7h0M882.8 291.7h0M890.0 291.7h0M897.2 291.7h0M904.4 291.7h0M911.7 291.7h0M918.9 291.7h0M305.0 298.9h0M312.2 298.9h0M319.4 298.9h0M326.7 298.9h0M333.9 298.9h0M341.1 298.9h0M348.3 298.9h0M557.8 298.9h0M565.0 298.9h0M572.2 298.9h0M825.0 298.9h0M832.2 298.9h0M839.4 298.9h0M846.7 298.9h0M875.6 298.9h0M890.0 298.9h0M897.2 298.9h0M904.4 298.9h0M911.7 298.9h0M918.9 298.9h0M305.0 306.1h0M312.2 306.1h0M319.4 306.1h0M326.7 306.1h0M333.9 306.1h0M890.0 306.1h0M897.2 306.1h0M904.4 306.1h0M911.7 306.1h0M297.8 313.3h0M305.0 313.3h0M312.2 313.3h0M319.4 313.3h0M326.7 313.3h0M333.9 313.3h0M890.0 313.3h0M897.2 313.3h0M904.4 313.3h0M911.7 313.3h0M297.8 320.6h0M305.0 320.6h0M312.2 320.6h0M319.4 320.6h0M911.7 320.6h0M305.0 327.8h0M312.2 327.8h0M319.4 327.8h0M904.4 327.8h0M976.7 327.8h0M297.8 335.0h0M305.0 335.0h0M312.2 335.0h0M969.4 335.0h0M290.6 342.2h0M297.8 342.2h0M305.0 342.2h0M312.2 342.2h0M297.8 349.4h0M305.0 349.4h0M297.8 356.7h0M305.0 356.7h0"/><path class="arc" style="animation-delay:0.35s" d="M499.7 65.3Q397.1 10.1 294.4 95.3"/><path class="arc" style="animation-delay:0.70s" d="M499.7 65.3Q335.7 -16.9 171.7 113.9"/><path class="arc" style="animation-delay:1.05s" d="M499.7 65.3Q389.6 6.8 279.4 86.9"/><path class="arc" style="animation-delay:1.40s" d="M499.7 65.3Q576.7 21.4 653.6 138.3"/><path class="arc" style="animation-delay:1.75s" d="M499.7 65.3Q503.1 53.8 506.4 72.5"/><path class="arc" style="animation-delay:2.10s" d="M499.7 65.3Q504.6 53.1 509.4 190.3"/><path class="arc" style="animation-delay:2.45s" d="M499.7 65.3Q709.9 -37.2 920.0 302.5"/><path class="arc" style="animation-delay:2.80s" d="M499.7 65.3Q658.5 -14.6 817.2 146.4"/><path class="arc" style="animation-delay:3.15s" d="M499.7 65.3Q564.7 26.7 629.7 139.7"/><path class="arc" style="animation-delay:3.50s" d="M499.7 65.3Q388.5 6.3 277.2 136.7"/><path class="arc" style="animation-delay:3.85s" d="M499.7 65.3Q506.7 49.7 513.6 62.8"/><g class="pin" style="animation-delay:0.35s" transform="translate(284.4 90.6) scale(.1)"><path d="M3.55,3.35L86.9,86.7L86.9,3.35M22.95,3.35L74,54.4L74,3.35M106.4,3.35L106.4,86.9L189.95,3.35M119.5,3.35L119.5,54.1L170.25,3.35" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g><g class="pin" style="animation-delay:0.70s" transform="translate(161.7 109.2) scale(.1)"><path d="M3.55,3.35L86.9,86.7L86.9,3.35M22.95,3.35L74,54.4L74,3.35M106.4,3.35L106.4,86.9L189.95,3.35M119.5,3.35L119.5,54.1L170.25,3.35" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g><g class="pin" style="animation-delay:1.05s" transform="translate(269.4 82.2) scale(.1)"><path d="M3.55,3.35L86.9,86.7L86.9,3.35M22.95,3.35L74,54.4L74,3.35M106.4,3.35L106.4,86.9L189.95,3.35M119.5,3.35L119.5,54.1L170.25,3.35" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g><g class="pin" style="animation-delay:1.40s" transform="translate(643.6 133.6) scale(.1)"><path d="M3.55,3.35L86.9,86.7L86.9,3.35M22.95,3.35L74,54.4L74,3.35M106.4,3.35L106.4,86.9L189.95,3.35M119.5,3.35L119.5,54.1L170.25,3.35" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g><g class="pin" style="animation-delay:1.75s" transform="translate(496.4 67.8) scale(.1)"><path d="M3.55,3.35L86.9,86.7L86.9,3.35M22.95,3.35L74,54.4L74,3.35M106.4,3.35L106.4,86.9L189.95,3.35M119.5,3.35L119.5,54.1L170.25,3.35" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g><g class="pin" style="animation-delay:2.10s" transform="translate(499.4 185.6) scale(.1)"><path d="M3.55,3.35L86.9,86.7L86.9,3.35M22.95,3.35L74,54.4L74,3.35M106.4,3.35L106.4,86.9L189.95,3.35M119.5,3.35L119.5,54.1L170.25,3.35" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g><g class="pin" style="animation-delay:2.45s" transform="translate(910.0 297.8) scale(.1)"><path d="M3.55,3.35L86.9,86.7L86.9,3.35M22.95,3.35L74,54.4L74,3.35M106.4,3.35L106.4,86.9L189.95,3.35M119.5,3.35L119.5,54.1L170.25,3.35" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g><g class="pin" style="animation-delay:2.80s" transform="translate(807.2 141.7) scale(.1)"><path d="M3.55,3.35L86.9,86.7L86.9,3.35M22.95,3.35L74,54.4L74,3.35M106.4,3.35L106.4,86.9L189.95,3.35M119.5,3.35L119.5,54.1L170.25,3.35" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g><g class="pin" style="animation-delay:3.15s" transform="translate(619.7 135.0) scale(.1)"><path d="M3.55,3.35L86.9,86.7L86.9,3.35M22.95,3.35L74,54.4L74,3.35M106.4,3.35L106.4,86.9L189.95,3.35M119.5,3.35L119.5,54.1L170.25,3.35" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g><g class="pin" style="animation-delay:3.50s" transform="translate(267.2 132.0) scale(.1)"><path d="M3.55,3.35L86.9,86.7L86.9,3.35M22.95,3.35L74,54.4L74,3.35M106.4,3.35L106.4,86.9L189.95,3.35M119.5,3.35L119.5,54.1L170.25,3.35" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g><g class="pin" style="animation-delay:3.85s" transform="translate(503.6 58.1) scale(.1)"><path d="M3.55,3.35L86.9,86.7L86.9,3.35M22.95,3.35L74,54.4L74,3.35M106.4,3.35L106.4,86.9L189.95,3.35M119.5,3.35L119.5,54.1L170.25,3.35" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g><g class="pin home" transform="translate(488.7 59.8) scale(.115)"><path d="M3.55,3.35L86.9,86.7L86.9,3.35M22.95,3.35L74,54.4L74,3.35M106.4,3.35L106.4,86.9L189.95,3.35M119.5,3.35L119.5,54.1L170.25,3.35" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g><circle class="ring" cx="499.7" cy="65.3" r="6"/></svg>
+</div></div></section>
+
+<!-- NEW IN RAIL -->
+<section data-view="home" class="newin" style="padding-bottom:70px">
+  <div class="wrap"><div class="sh rv"><div><div class="stamp eb">©VVS KID * JUST LANDED</div><h2>New In</h2></div><div class="rnav"><button id="rprev" aria-label="Previous"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 2 4 7l5 5"/></svg></button><button id="rnext" aria-label="Next"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m5 2 5 5-5 5"/></svg></button></div></div></div>
+  <div class="railwrap"><div class="rail" id="rail"></div><div class="prog"><i id="rprog"></i></div></div>
+</section>
+
+<!-- CRAFT -->
+<section data-view="craft" class="craft view" id="craft">
+  <div class="img"></div>
+  <div class="tx">
+    <div class="rv">
+      <div class="stamp" style="margin-bottom:18px">©VVS KID * THE CRAFT</div>
+      <h2>The setting<br>is the <span class="blue">statement.</span></h2>
+      <p class="lead">Every stone is set by hand in our Hatton Garden workshop. Mosaic setting is our signature: stones cut and fitted so tightly the metal disappears and the piece reads as solid ice.</p>
+    </div>
+    <div class="sets rv">
+      <div class="set"><span class="n">01</span><span class="k">Mosaic</span><span class="d">Our signature. Stones fitted edge to edge, no metal showing.</span></div>
+      <div class="set"><span class="n">02</span><span class="k">Pavé</span><span class="d">Small stones set close for an unbroken surface.</span></div>
+      <div class="set"><span class="n">03</span><span class="k">Bezel</span><span class="d">A metal rim wrapped around the stone. Clean and secure.</span></div>
+      <div class="set"><span class="n">04</span><span class="k">Custom</span><span class="d">Designed with you, set to order.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section data-view="watches" class="pad shop view" id="watches"><div class="wrap">
+  <div class="sh rv"><div><div class="stamp eb">©VVS KID * PRICE ON REQUEST</div><h2>Watches</h2><p class="slead">Fully iced, bezel set or untouched. Every watch can be customised to order.</p></div>
+    <div class="chips"><button class="chip on" data-g="watches" data-v="all">All</button><button class="chip" data-g="watches" data-v="iced">Fully iced</button><button class="chip" data-g="watches" data-v="twotone">Two-tone</button><button class="chip" data-g="watches" data-v="gold">Solid gold</button><button class="chip" data-g="watches" data-v="classic">Classic</button></div></div>
+  <div class="grid" id="g-watches"></div>
+</div></section>
+<section data-view="jewellery" class="pad shop view" id="jewellery"><div class="wrap">
+  <div class="sh rv"><div><div class="stamp eb">©VVS KID * PRICE ON REQUEST</div><h2>Jewellery</h2><p class="slead">Chains, rings, bracelets and one-off custom pieces, set by hand in Hatton Garden.</p></div>
+    <div class="chips"><button class="chip on" data-g="jewellery" data-v="all">All</button><button class="chip" data-g="jewellery" data-v="chains">Chains</button><button class="chip" data-g="jewellery" data-v="rings">Rings</button><button class="chip" data-g="jewellery" data-v="bracelets">Bracelets</button><button class="chip" data-g="jewellery" data-v="custom">Custom</button></div></div>
+  <div class="grid" id="g-jewellery"></div>
+</div></section>
+<section data-view="eyewear" class="pad shop view" id="eyewear"><div class="wrap">
+  <div class="sh rv"><div><div class="stamp eb">©VVS KID * PRICE ON REQUEST</div><h2>Eyewear</h2><p class="slead">Rimless frames with diamond set hardware.</p></div>
+    <div class="chips"><button class="chip on" data-g="eyewear" data-v="all">All</button></div></div>
+  <div class="grid" id="g-eyewear"></div>
+</div></section>
+<!-- CUSTOM + SERVICE -->
+<section data-view="services" class="duo view" id="services"><div class="wrap"><div class="phead"><div class="stamp eb">©VVS KID * SERVICES</div><h1>Services</h1></div><div class="duog">
+  <div class="box rv" id="custom">
+    <div class="bim" style="background-image:url(img/custom-pendant.jpg);background-position:center 30%"></div>
+    <div class="btx">
+      <div class="stamp">©VVS KID * CUSTOM PIECES</div>
+      <h3>Custom Pieces</h3><div class="bsc">Your name, our setting</div>
+      <ol class="blist"><li><b>01</b>Message us your idea, sketch or reference</li><li><b>02</b>We design it and agree metal, stones and price</li><li><b>03</b>Finished and delivered from Hatton Garden</li></ol>
+      <a class="pill wa" data-wa="custom"></a>
+    </div>
+  </div>
+  <div class="box rv" id="service">
+    <div class="bim" style="background-image:url(img/dj-blue-fluted.jpg);background-position:center 45%"></div>
+    <div class="btx">
+      <div class="stamp">©VVS KID * POLISH AND SERVICE</div>
+      <h3>Polish and Service</h3><div class="bsc">Back to brand new</div>
+      <div class="btags"><span>Watch servicing</span><span>Polish and refinish</span><span>Clean and polish</span><span>Repairs</span><span>Resizing</span><span>Stone replacement</span></div>
+      <p class="bnote">Price on request · Quoted on inspection</p>
+      <a class="pill wa" data-wa="service"></a>
+    </div>
+  </div>
+</div></div></section>
+
+<!-- VISIT -->
+<div data-view="visit" class="wrap phead view"><div class="stamp eb">©VVS KID * VISIT</div><h1>Visit the shop</h1></div>
+<section data-view="visit" id="visit" class="visit view">
+  <div class="rv"><div class="stamp" style="margin-bottom:22px">©VVS KID * VISIT</div><div class="big">The Arcade,<br>Hatton Garden</div><p class="mut" style="margin-top:14px">London, United Kingdom</p></div>
+  <div class="rv"><h4 class="lab mut">Opening hours</h4><ul class="hrs"><li><span>Monday – Friday</span><span>10am – 6pm</span></li><li><span>Saturday</span><span>By appointment</span></li><li><span>Sunday</span><span>By appointment</span></li></ul></div>
+  <div class="rv"><h4 class="lab mut">Contact</h4><p><a href="tel:+447392765858">07392 765858</a><br><a href="mailto:info@vvskid.com">info@vvskid.com</a><br><a class="at" href="https://instagram.com/vvskidjewellers" target="_blank" rel="noopener">@vvskidjewellers</a></p><div style="margin-top:26px"><a class="pill wa" data-wa="visit"></a></div></div>
+</section>
+
+<footer class="ft">
+  <div class="ftop">
+    <div class="fbrand"><img class="fwm" src="img/vvs-kid-wordmark-white.svg" alt="VVSKID"><div class="fsc">Diamonds are Forever</div></div>
+    <div class="fcols">
+    <div><div class="lab mut">Visit</div><p>The Arcade<br>Hatton Garden, London</p></div>
+    <div><div class="lab mut">Opening hours</div><p>Mon – Fri &nbsp;10am – 6pm<br>Sat – Sun &nbsp;By appointment</p></div>
+    <div><div class="lab mut">Contact</div><p><a href="tel:+447392765858">07392 765858</a><br><a href="mailto:info@vvskid.com">info@vvskid.com</a><br><a class="at" href="https://instagram.com/vvskidjewellers" target="_blank" rel="noopener">@vvskidjewellers</a></p></div>
+  </div>
+  </div>
+  <div class="fmid"><nav class="flinks lab"><a href="#watches" data-f="watches">Watches</a><a href="#jewellery" data-f="jewellery">Jewellery</a><a href="#eyewear" data-f="eyewear">Eyewear</a><a href="#services">Services</a><a href="#craft">The Craft</a><a href="#visit">Visit</a></nav><div class="fsoc"><a href="https://instagram.com/vvskidjewellers" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></a><a href="https://www.snapchat.com/add/vvskidjewellers" target="_blank" rel="noopener" aria-label="Snapchat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3c3 0 5 2.2 5 5.2v2.2l1.8-.5c.6 0 .8.7.3 1-.9.5-2 .8-2.2 1.3.4 1.6 2 3.2 3.6 3.6.3.1.3.5 0 .7-.8.4-1.8.4-2.1.8-.2.4-.1 1-.5 1.2-.6.3-1.5-.2-2.5 0-1.1.3-1.8 1.5-3.4 1.5s-2.3-1.2-3.4-1.5c-1-.2-1.9.3-2.5 0-.4-.2-.3-.8-.5-1.2-.3-.4-1.3-.4-2.1-.8-.3-.2-.3-.6 0-.7 1.6-.4 3.2-2 3.6-3.6-.2-.5-1.3-.8-2.2-1.3-.5-.3-.3-1 .3-1l1.8.5V8.2C7 5.2 9 3 12 3Z"/></svg></a><a href="https://www.tiktok.com/@vvskidjewellers" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.3 2.6 2 4.5 5 4.8"/></svg></a><a href="https://x.com/vvskidjewellers" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l16 16M20 4 4 20"/></svg></a><a href="https://wa.me/447392765858" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg></a></div></div>
+  <div class="fbar"><span class="stamp">©VVS KID * EST 2019</span><span class="lab mut">No affiliation to any brands advertised</span><button class="fcoin lab" id="flipbtn"><span class="mini"></span>Flip a coin</button></div>
+</footer>
+
+<!-- floating WhatsApp -->
+<div class="fab"><a class="pill wa" data-wa="general" data-short="1"></a></div>
+
+<!-- Bag drawer -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="bag" aria-label="Your bag">
+  <div class="dh"><span class="lab">Your bag (<span id="cnt2">0</span>)</span><button class="lab mut" id="bagclose">Close</button></div>
+  <div class="db" id="bagitems"></div>
+  <div class="df">
+    <div class="sum"><span class="mut">Items</span><span id="sumn">0</span></div>
+    <div class="sum"><span class="mut">Subtotal</span><span>Price on request</span></div>
+    <p class="note">No payment is taken online. Tap below and your order is sent to us on WhatsApp. We'll confirm price, sizing and delivery or collection with you there.</p>
+    <a class="pill wa full" id="checkout"></a>
+  </div>
+</aside>
+
+<!-- Product modal -->
+<div class="pm" id="pm"><div class="pmi" style="position:relative">
+  <div class="pg" id="pg"></div>
+  <div class="pd" id="pd"></div>
+</div></div>
+
+<div class="cov" id="cov" aria-hidden="true">
+  <button class="x lab" id="cclose">Close</button>
+  <div class="cstage"><div class="bcoin" id="bcoin">
+    <div class="edge"><i style="transform:translateZ(-6.0px)"></i><i style="transform:translateZ(-5.25px)"></i><i style="transform:translateZ(-4.5px)"></i><i style="transform:translateZ(-3.75px)"></i><i style="transform:translateZ(-3.0px)"></i><i style="transform:translateZ(-2.25px)"></i><i style="transform:translateZ(-1.5px)"></i><i style="transform:translateZ(-0.75px)"></i><i style="transform:translateZ(0.0px)"></i><i style="transform:translateZ(0.75px)"></i><i style="transform:translateZ(1.5px)"></i><i style="transform:translateZ(2.25px)"></i><i style="transform:translateZ(3.0px)"></i><i style="transform:translateZ(3.75px)"></i><i style="transform:translateZ(4.5px)"></i><i style="transform:translateZ(5.25px)"></i><i style="transform:translateZ(6.0px)"></i></div>
+    <div class="fc h"><svg viewBox="0 0 200 200"><defs>
+<radialGradient id="gh" cx="32%" cy="28%" r="80%"><stop offset="0" stop-color="#fff4cf"/><stop offset=".25" stop-color="#e9cd7c"/><stop offset=".55" stop-color="#c49a3e"/><stop offset=".85" stop-color="#8a6620"/><stop offset="1" stop-color="#5e4512"/></radialGradient>
+<linearGradient id="gbh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c2"/><stop offset=".5" stop-color="#a88330"/><stop offset="1" stop-color="#4c370c"/></linearGradient>
+<radialGradient id="sh" cx="34%" cy="28%" r="85%"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#e4e6e8"/><stop offset=".65" stop-color="#a9adb2"/><stop offset="1" stop-color="#5f6368"/></radialGradient>
+<linearGradient id="sbh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4d51"/><stop offset="1" stop-color="#f4f5f6"/></linearGradient>
+<filter id="eh" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation=".7" result="b"/>
+<feSpecularLighting in="b" surfaceScale="2.2" specularConstant="1" specularExponent="16" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="225" elevation="38"/></feSpecularLighting>
+<feComposite in="sp" in2="SourceAlpha" operator="in" result="spc"/>
+<feOffset in="SourceAlpha" dx=".9" dy=".9" result="o"/><feFlood flood-color="#000" flood-opacity=".45"/><feComposite in2="o" operator="in" result="sh"/>
+<feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/><feMergeNode in="spc"/></feMerge></filter>
+<path id="ph" d="M100,100 m-80.5,0 a80.5,80.5 0 1,1 161,0 a80.5,80.5 0 1,1 -161,0"/></defs>
+<circle cx="100" cy="100" r="100" fill="url(#gbh)"/>
+<circle cx="100" cy="100" r="97" fill="url(#gh)"/>
+<circle cx="100" cy="100" r="93.5" fill="none" stroke="rgba(70,50,10,.55)" stroke-width="1"/>
+<circle cx="100" cy="100" r="95.5" fill="none" stroke="rgba(255,240,200,.35)" stroke-width=".8" stroke-dasharray=".8 1.8"/>
+<g filter="url(#eh)"><text font-family="Stamp,sans-serif" font-weight="600" font-size="10.5" fill="#b8913a" letter-spacing="2.1"><textPath href="#ph">VVSKID JEWELLERS · HATTON GARDEN · LONDON · EST 2019 · </textPath></text></g>
+<circle cx="100" cy="100" r="68" fill="url(#sbh)"/>
+<circle cx="100" cy="100" r="66.5" fill="url(#sh)"/>
+<circle cx="100" cy="100" r="62" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".7"/>
+<g filter="url(#eh)" fill="#9a9ea3" stroke="#9a9ea3"><path d="M3.55,3.35L86.9,86.7L86.9,3.35M22.95,3.35L74,54.4L74,3.35M106.4,3.35L106.4,86.9L189.95,3.35M119.5,3.35L119.5,54.1L170.25,3.35" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(55.4 71.1) scale(0.46)"/><text x="100" y="140" text-anchor="middle" font-family="F,sans-serif" font-weight="800" font-size="10" letter-spacing="3" stroke="none">HEADS</text></g>
+<ellipse cx="72" cy="58" rx="46" ry="26" fill="rgba(255,255,255,.18)" transform="rotate(-35 72 58)"/>
+</svg><span class="glare"></span></div>
+    <div class="fc t"><svg viewBox="0 0 200 200"><defs>
+<radialGradient id="gt" cx="32%" cy="28%" r="80%"><stop offset="0" stop-color="#fff4cf"/><stop offset=".25" stop-color="#e9cd7c"/><stop offset=".55" stop-color="#c49a3e"/><stop offset=".85" stop-color="#8a6620"/><stop offset="1" stop-color="#5e4512"/></radialGradient>
+<linearGradient id="gbt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c2"/><stop offset=".5" stop-color="#a88330"/><stop offset="1" stop-color="#4c370c"/></linearGradient>
+<radialGradient id="st" cx="34%" cy="28%" r="85%"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#e4e6e8"/><stop offset=".65" stop-color="#a9adb2"/><stop offset="1" stop-color="#5f6368"/></radialGradient>
+<linearGradient id="sbt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4d51"/><stop offset="1" stop-color="#f4f5f6"/></linearGradient>
+<filter id="et" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation=".7" result="b"/>
+<feSpecularLighting in="b" surfaceScale="2.2" specularConstant="1" specularExponent="16" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="225" elevation="38"/></feSpecularLighting>
+<feComposite in="sp" in2="SourceAlpha" operator="in" result="spc"/>
+<feOffset in="SourceAlpha" dx=".9" dy=".9" result="o"/><feFlood flood-color="#000" flood-opacity=".45"/><feComposite in2="o" operator="in" result="sh"/>
+<feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/><feMergeNode in="spc"/></feMerge></filter>
+<path id="pt" d="M100,100 m-80.5,0 a80.5,80.5 0 1,1 161,0 a80.5,80.5 0 1,1 -161,0"/></defs>
+<circle cx="100" cy="100" r="100" fill="url(#gbt)"/>
+<circle cx="100" cy="100" r="97" fill="url(#gt)"/>
+<circle cx="100" cy="100" r="93.5" fill="none" stroke="rgba(70,50,10,.55)" stroke-width="1"/>
+<circle cx="100" cy="100" r="95.5" fill="none" stroke="rgba(255,240,200,.35)" stroke-width=".8" stroke-dasharray=".8 1.8"/>
+<g filter="url(#et)"><text font-family="Stamp,sans-serif" font-weight="600" font-size="10.5" fill="#b8913a" letter-spacing="2.1"><textPath href="#pt">©VVS KID · TWO POUNDS · DIAMONDS ARE FOREVER · </textPath></text></g>
+<circle cx="100" cy="100" r="68" fill="url(#sbt)"/>
+<circle cx="100" cy="100" r="66.5" fill="url(#st)"/>
+<circle cx="100" cy="100" r="62" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".7"/>
+<g filter="url(#et)" fill="#9a9ea3" stroke="#9a9ea3"><text x="100" y="68" text-anchor="middle" font-family="Script,serif" font-size="13" stroke="none">Diamonds are Forever</text><text x="100" y="118" text-anchor="middle" font-family="F,sans-serif" font-weight="800" font-size="44" stroke="none">£2</text><text x="100" y="140" text-anchor="middle" font-family="F,sans-serif" font-weight="800" font-size="10" letter-spacing="3" stroke="none">TAILS</text></g>
+<ellipse cx="72" cy="58" rx="46" ry="26" fill="rgba(255,255,255,.18)" transform="rotate(-35 72 58)"/>
+</svg><span class="glare"></span></div>
+  </div></div>
+  <div class="cshadow"></div>
+  <div class="cout"><div class="r" id="cr">Heads</div><div class="s">©VVS KID * EST 2019</div></div>
+  <button class="pill w again" id="again">Flip again</button>
+</div>
+<div class="toast" id="toast">Added to bag</div>
+
+<script>
+const WA='447392765858';
+const WAICON='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>';
+const waLink=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const WAMSG={dropoff:"Hi VVSKID, I'd like to request a personal drop-off.",service:"Hi VVSKID, I'd like to book a polish or service.",general:"Hi VVSKID, I'd like to find out more about your pieces.",custom:"Hi VVSKID, I'd like to talk about a custom piece.",visit:"Hi VVSKID, I'd like to book an appointment to visit the shop."};
+const WALAB={dropoff:'Request a drop-off',service:'Book a service',general:'Message us',custom:'Start your custom piece',visit:'Book an appointment'};
+
+const P=[
+ {id:'w1',cat:'watches',sub:'iced',tag:'Signature',name:'Fully Iced 41, Blue Arabic Dial',img:['dj-blue-arabic.jpg','dj-blue-arabic-2.jpg'],d:'Fully mosaic set case and bracelet with a pavé dial and blue Arabic numerals.',opt:{Bracelet:['Oyster','Jubilee'],Setting:['Mosaic','Pavé']},sp:[['Case','41mm'],['Dial','Pavé, blue Arabic numerals']]},
+ {id:'w2',cat:'watches',sub:'iced',tag:'New',name:'Fully Iced 41, Teal Marquise Dial',img:['dj-teal-marquise.jpg'],d:'Pavé dial with teal marquise hour markers. Fully set case and bracelet.',opt:{Bracelet:['Oyster','Jubilee']},sp:[['Case','41mm'],['Markers','Marquise cut, teal']]},
+ {id:'w3',cat:'watches',sub:'iced',tag:'',name:'Fully Iced 41, Violet Baguettes',img:['dj-violet.jpg'],d:'Violet baguette markers on a pavé dial, fully set case and bracelet.',opt:{Bracelet:['Oyster','Jubilee']},sp:[['Case','41mm'],['Markers','Baguette cut, violet']]},
+ {id:'w4',cat:'watches',sub:'iced',tag:'',name:'Fully Iced 41, Blue Roman Dial',img:['dj-blue-roman.jpg'],d:'Pavé dial with blue Roman numerals. Fully set case and Oyster bracelet.',opt:{Bracelet:['Oyster','Jubilee']},sp:[['Case','41mm'],['Dial','Pavé, blue Roman numerals']]},
+ {id:'w5',cat:'watches',sub:'iced',tag:'',name:'Fully Iced 41, Baguette Dial, Jubilee',img:['dj-jubilee-baguette.jpg'],d:'Baguette hour markers on a pavé dial with a fully set Jubilee bracelet.',opt:{Bracelet:['Jubilee','Oyster']},sp:[['Case','41mm'],['Markers','Baguette cut']]},
+ {id:'w6',cat:'watches',sub:'iced',tag:'',name:'Iced 41, Slate Diamond Dial',img:['dj-grey-diamond.jpg','square-dj-hand.jpg'],d:'Factory slate dial with diamond markers, set in a fully iced case and bracelet.',opt:{Bracelet:['Oyster','Jubilee']},sp:[['Case','41mm'],['Dial','Slate, diamond markers']]},
+ {id:'w7',cat:'watches',sub:'twotone',tag:'Two-tone',name:'Two-Tone Iced 41, Arabic Dial',img:['dj-twotone-arabic.jpg'],d:'Steel and rose gold, fully set, with a pavé dial and black Arabic numerals.',opt:{Bracelet:['Oyster']},sp:[['Case','41mm'],['Metal','Steel and rose gold']]},
+ {id:'w8',cat:'watches',sub:'twotone',tag:'',name:'Two-Tone 41, Chocolate Dial, Diamond Bezel',img:['dj-twotone-choc.jpg'],d:'Chocolate sunburst dial and Jubilee bracelet with a hand-set diamond bezel.',opt:{Bezel:['Diamond','Fluted']},sp:[['Case','41mm'],['Bezel','Round brilliant, claw set']]},
+ {id:'w9',cat:'watches',sub:'gold',tag:'Solid gold',name:'Rose Gold Day-Date 40, Baguette Dial',img:['daydate-rose.jpg','daydate-rose-wrist.jpg'],d:'Solid rose gold with a chocolate dial, baguette markers and the three-link bracelet.',opt:{Bezel:['Fluted','Diamond']},sp:[['Case','40mm'],['Metal','Rose gold']]},
+ {id:'w10',cat:'watches',sub:'gold',tag:'Solid gold',name:'Rose Gold Sky-Dweller, Chocolate Dial',img:['skydweller-rose.jpg'],d:'Rose gold dual time with a chocolate dial and fluted bezel.',opt:{Bracelet:['Oyster']},sp:[['Case','42mm'],['Metal','Rose gold']]},
+ {id:'w11',cat:'watches',sub:'classic',tag:'',name:'Steel 36, Blue Diamond Dial',img:['dj-blue-fluted.jpg'],d:'Blue sunburst dial with diamond markers, fluted bezel and Jubilee bracelet. Ready to wear or ice to order.',opt:{Option:['As shown','Iced to order']},sp:[['Case','36mm'],['Dial','Blue, diamond markers']]},
+ {id:'w12',cat:'watches',sub:'iced',tag:'',name:'Iced Square, Red Roman Dial',img:['square-red.jpg','square-pair.jpg'],d:'Square case with baguette and round stones throughout and a red Roman numeral dial.',opt:{Size:['Medium','Large']},sp:[['Case','Square'],['Stones','Baguette and round']]},
+ {id:'w13',cat:'watches',sub:'iced',tag:'',name:'Iced Square, Green Roman Dial',img:['square-green.jpg','square-pair.jpg'],d:'Square case, fully iced, with a green Roman numeral dial.',opt:{Size:['Medium','Large']},sp:[['Case','Square'],['Dial','Pavé, green Roman numerals']]},
+ {id:'w14',cat:'watches',sub:'iced',tag:'Signature',name:'Iced Octagon, Baguette Bezel',img:['octagon-pair.jpg','octagon-wrist.jpg'],d:'Octagonal case with a full baguette bezel and a fully set bracelet.',opt:{Metal:['Steel','Two-tone rose']},sp:[['Bezel','Baguette cut'],['Dial','Pavé, baguette markers']]},
+ {id:'w15',cat:'watches',sub:'twotone',tag:'Two-tone',name:'Iced Octagon, Rose Gold Two-Tone',img:['octagon-rose.jpg','octagon-pair.jpg'],d:'Rose gold bezel set with large round stones, rose pavé dial and a two-tone iced bracelet.',opt:{Bezel:['Large round','Baguette']},sp:[['Metal','Steel and rose gold'],['Bezel','Large round brilliant']]},
+ {id:'w16',cat:'watches',sub:'iced',tag:'',name:'Iced Octagon, Arabic Dial',img:['octagon-arabic.jpg'],d:'Fully mosaic set octagon with a pavé dial and black Arabic numerals.',opt:{Dial:['Black Arabic','Baguette markers']},sp:[['Dial','Pavé, Arabic numerals']]},
+ {id:'w17',cat:'watches',sub:'iced',tag:'Custom dial',name:'Octagon, Sunrise Custom Dial',img:['watch-octagon.jpg'],d:'Diamond set bezel, turquoise dial and yellow accents. A one-off custom colourway.',opt:{Dial:['Turquoise','Black','Blue']},sp:[['Bezel','Diamond set'],['Dial','Custom']]},
+ {id:'c1',cat:'chains',tag:'Best seller',name:'Iced Cuban Link and Pendant Set',img:['cuban-pendant-set.jpg','cuban-bust.jpg'],d:'Heavy iced Cuban link with a baguette pendant on a tennis chain. Buy as a set or separately.',opt:{Length:['18"','20"','22"'],Metal:['White gold','Yellow gold','Rose gold']},sp:[['Cuban','Fully set'],['Pendant','Baguette and round']]},
+ {id:'c2',cat:'chains',tag:'',name:'Iced Cuban Link, 18mm',img:['cuban-bust.jpg','cuban-gloves.jpg'],d:'Solid Cuban link, fully set with a diamond box clasp.',opt:{Length:['18"','20"','22"','24"'],Metal:['White gold','Yellow gold','Rose gold']},sp:[['Width','18mm'],['Clasp','Diamond box clasp']]},
+ {id:'c3',cat:'chains',tag:'New',name:'Rose Gold Tennis Chain, Pear Stations',img:['tennis-rose-tray.jpg','tennis-rose-held.jpg'],d:'Graduated round brilliants with pear cut stations, set in rose gold.',opt:{Length:['18"','20"','22"'],Metal:['Rose gold','White gold']},sp:[['Stones','Round and pear'],['Setting','Claw']]},
+ {id:'c4',cat:'chains',tag:'',name:'Mixed Cut Tennis Chain',img:['tennis-white-tray.jpg'],d:'Round, pear and marquise stones in one line. White gold.',opt:{Length:['18"','20"','22"'],Metal:['White gold','Rose gold']},sp:[['Stones','Round, pear, marquise']]},
+ {id:'c5',cat:'chains',tag:'',name:'Cuban and Tennis Stack',img:['chain-stack.jpg'],d:'A Cuban link layered with tennis chains.',opt:{Length:['18"','20"','22"']},sp:[['Pieces','3']]},
+ {id:'r1',cat:'rings',tag:'New',name:'Eternity Band Stack',img:['rings-stack.jpg','rings-close.jpg'],d:'Large round brilliant eternity bands in white and rose gold. Wear one or stack all three.',opt:{Metal:['White gold','Rose gold'],Size:['N','P','R','T','V']},sp:[['Stones','Round brilliant'],['Setting','Claw, all the way round']]},
+ {id:'b1',cat:'bracelets',tag:'',name:'Rose Gold Flower Link Bracelet',img:['daydate-rose-wrist.jpg'],d:'Open flower links set with round brilliants in rose gold.',opt:{Size:['S','M','L'],Metal:['Rose gold','White gold']},sp:[['Stones','Round brilliant']]},
+ {id:'b2',cat:'bracelets',tag:'',name:'Clover Link Bracelet',img:['clover-bracelet.jpg'],d:'Pear and marquise links with clover stations.',opt:{Size:['S','M','L'],Centre:['Green','White','Blue']},sp:[['Stones','Pear and marquise']]},
+ {id:'b3',cat:'bracelets',tag:'',name:'Iced Safety Pin Link Bracelet',img:['octagon-wrist.jpg'],d:'Oversized safety pin links, fully set. Shown stacked with a baguette tennis bracelet.',opt:{Size:['S','M','L']},sp:[['Stones','Round brilliant']]},
+ {id:'e1',cat:'eyewear',tag:'',name:'Diamond Rimless Frames, Wood',img:['frames-red.jpg','frames-clear.jpg'],d:'Rimless frames with diamond set hardware and wooden arms.',opt:{Arms:['Red wood','Brown wood','Blue'],Metal:['Gold','Silver']},sp:[['Hardware','Diamond set']]},
+ {id:'e2',cat:'eyewear',tag:'',name:'Diamond Rimless Frames, Clear',img:['frames-clear.jpg','frames-red.jpg'],d:'Clear lenses, diamond set hinges and bridge.',opt:{Lens:['Clear','Grey','Blue'],Metal:['Gold','Silver']},sp:[['Hardware','Diamond set']]},
+ {id:'e3',cat:'eyewear',tag:'New',name:'Iced Arm Rimless Frames',img:['frames-iced.jpg','frames-clear.jpg'],d:'Rimless frames with fully diamond set arms and hinges.',opt:{Lens:['Clear','Grey','Blue']},sp:[['Arms','Diamond set']]},
+ {id:'x1',cat:'custom',tag:'Custom',name:'VVSKID Custom Pendant',img:['custom-pendant.jpg'],d:'Your name or logo, cut and set by hand.',opt:{Metal:['White gold','Yellow gold','Rose gold'],Size:['Small','Medium','Large']},sp:[['Made','To order'],['Setting','Mosaic']]},
+];
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const arrow='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12 12 2M5 2h7v7"/></svg>';
+
+/* announcement + marquee */
+
+/* WhatsApp pills */
+document.querySelectorAll('[data-wa]').forEach(a=>{const k=a.dataset.wa;a.href=waLink(WAMSG[k]);a.target='_blank';a.rel='noopener';a.innerHTML=WAICON+`<span class="t">${a.dataset.short?'WhatsApp':WALAB[k]}</span>`;});
+
+/* sticky header */
+const nav=document.getElementById('nav');
+const fab=document.querySelector('.fab');const onS=()=>{nav.classList.toggle('solid',scrollY>40);fab.classList.toggle('hide',scrollY<240&&!location.hash.slice(1).replace('top',''));};addEventListener('scroll',onS,{passive:true});onS();
+
+/* mobile menu */
+const mm=document.getElementById('mmenu');
+document.getElementById('burger').onclick=()=>mm.classList.add('open');
+document.getElementById('mclose').onclick=()=>mm.classList.remove('open');
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mm.classList.remove('open')));
+
+/* hero slideshow */
+const slides=[...document.querySelectorAll('.slide')],bars=document.getElementById('bars'),hh=document.getElementById('hh'),htx=document.getElementById('htx');
+bars.innerHTML=slides.map(()=>'<div class="bar"><i></i></div>').join('');
+const barEls=[...bars.children];let cur=0,timer;
+function show(i){
+  slides[cur].classList.remove('on');cur=(i+slides.length)%slides.length;slides[cur].classList.add('on');
+  const [a,b]=slides[cur].dataset.h.split('|');
+  htx.classList.remove('in');
+  setTimeout(()=>{hh.innerHTML=`<span class="tt">${a}</span>`;requestAnimationFrame(()=>requestAnimationFrame(()=>htx.classList.add('in')));},350);
+  barEls.forEach((el,k)=>{el.classList.remove('on','done');void el.offsetWidth;if(k<cur)el.classList.add('done');if(k===cur)el.classList.add('on');});
+  clearTimeout(timer);timer=setTimeout(()=>show(cur+1),6000);
+}
+barEls.forEach((el,k)=>el.onclick=()=>show(k));
+show(0);
+
+/* product cards */
+const cardHTML=p=>`<div class="card" data-id="${p.id}" data-cat="${p.cat}"><div class="ph"><div class="im" style="background-image:url(img/${p.img[0]})"></div>${p.cat==='custom'?'<span class="tag lab">Made to order</span>':'<span class="tag lab stock"><i></i>In stock</span>'}<span class="quick">View piece</span></div><div class="meta"><div class="nm">${p.name}</div><div class="pr">Price on request</div></div></div>`;
+document.getElementById('rail').innerHTML=['w14','c1','w9','w12','r1','c3','w1','w15','w2'].map(i=>cardHTML(byId[i])).join('');
+const GRP={watches:p=>p.cat==='watches',jewellery:p=>['chains','rings','bracelets','custom'].includes(p.cat),eyewear:p=>p.cat==='eyewear'};
+Object.entries(GRP).forEach(([g,f])=>document.getElementById('g-'+g).innerHTML=P.filter(f).map(p=>cardHTML(p).replace('data-cat=','data-sub="'+(p.sub||p.cat)+'" data-cat=')).join(''));
+document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openP(c.dataset.id);});
+
+/* rail controls */
+const rail=document.getElementById('rail'),rprog=document.getElementById('rprog');
+const step=()=>rail.querySelector('.card').offsetWidth+14;
+document.getElementById('rprev').onclick=()=>rail.scrollBy({left:-step()*2,behavior:'smooth'});
+document.getElementById('rnext').onclick=()=>rail.scrollBy({left:step()*2,behavior:'smooth'});
+const rp=()=>{const m=rail.scrollWidth-rail.clientWidth;const f=m>0?rail.scrollLeft/m:0;const w=rail.clientWidth/rail.scrollWidth;rprog.style.width=(w*100)+'%';rprog.style.transform=`translateX(${f*(1/w-1)*100}%)`;};
+rail.addEventListener('scroll',rp,{passive:true});addEventListener('resize',rp);setTimeout(rp,100);
+
+/* filters */
+function filt(g,v){document.querySelectorAll(`.chip[data-g="${g}"]`).forEach(c=>c.classList.toggle('on',c.dataset.v===v));
+  document.querySelectorAll(`#g-${g} .card`).forEach(c=>c.classList.toggle('hide',!(v==='all'||c.dataset.sub===v)));}
+document.querySelectorAll('.chip[data-g]').forEach(c=>c.onclick=()=>filt(c.dataset.g,c.dataset.v));
+const ROUTE={iced:['watches','iced'],twotone:['watches','twotone'],gold:['watches','gold'],classic:['watches','classic'],watches:['watches','all'],jewellery:['jewellery','all'],chains:['jewellery','chains'],rings:['jewellery','rings'],bracelets:['jewellery','bracelets'],eyewear:['eyewear','all']};
+document.querySelectorAll('a[data-f]').forEach(a=>{const r=ROUTE[a.dataset.f];if(!r)return;a.href='#'+r[0];a.addEventListener('click',()=>filt(r[0],r[1]));});
+/* bag state */
+let bag=[];try{bag=JSON.parse(localStorage.getItem('vvsbag')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('vvsbag',JSON.stringify(bag))}catch(e){}};
+const scrim=document.getElementById('scrim'),bagEl=document.getElementById('bag'),pm=document.getElementById('pm');
+function renderBag(){
+  const n=bag.reduce((a,b)=>a+b.q,0);
+  document.getElementById('cnt').textContent=n;document.getElementById('cnt2').textContent=n;document.getElementById('sumn').textContent=n;
+  const box=document.getElementById('bagitems');
+  if(!bag.length){box.innerHTML='<div class="empty"><div class="lab">Your bag is empty</div><p style="margin-top:14px;font-size:14px;font-weight:300">Add pieces and send your order to us on WhatsApp.</p></div>';}
+  else box.innerHTML=bag.map((b,i)=>{const p=byId[b.id];return `<div class="li"><div class="th" style="background-image:url(img/${p.img[0]})"></div><div><div class="nm">${p.name}</div><div class="op">${Object.entries(b.o).map(([k,v])=>k+': '+v).join('<br>')}</div><div class="qty"><button data-q="${i}" data-d="-1">−</button><span>${b.q}</span><button data-q="${i}" data-d="1">+</button></div></div><button class="rm" data-rm="${i}">Remove</button></div>`}).join('');
+  const lines=bag.map((b,i)=>{const p=byId[b.id];return `${i+1}. ${p.name}${Object.keys(b.o).length?' ('+Object.values(b.o).join(', ')+')':''} x${b.q}`});
+  const msg="Hi VVSKID, I'd like to order:\n\n"+lines.join('\n')+"\n\nPlease confirm price and availability.";
+  const co=document.getElementById('checkout');co.href=bag.length?waLink(msg):'#';co.target='_blank';co.rel='noopener';co.innerHTML=WAICON+'<span>Complete order on WhatsApp</span>';co.style.opacity=bag.length?1:.45;co.style.pointerEvents=bag.length?'auto':'none';
+  save();
+}
+document.getElementById('bagitems').addEventListener('click',e=>{const q=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');
+  if(q){const b=bag[+q.dataset.q];b.q=Math.max(1,b.q+(+q.dataset.d));renderBag();}
+  if(r){bag.splice(+r.dataset.rm,1);renderBag();}});
+const openBag=()=>{bagEl.classList.add('on');scrim.classList.add('on');document.body.style.overflow='hidden';};
+const closeAll=()=>{bagEl.classList.remove('on');pm.classList.remove('on');scrim.classList.remove('on');document.body.style.overflow='';};
+document.getElementById('bagbtn').onclick=openBag;document.getElementById('bagclose').onclick=closeAll;scrim.onclick=closeAll;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();});
+
+/* product modal */
+let sel={},gi=0,cp=null;
+function openP(id){
+  cp=byId[id];sel={};Object.entries(cp.opt).forEach(([k,v])=>sel[k]=v[0]);gi=0;
+  document.getElementById('pg').innerHTML=cp.img.map((s,i)=>`<div class="im ${i?'':'on'}" style="background-image:url(img/${s})"></div>`).join('')+(cp.img.length>1?`<div class="dots">${cp.img.map((s,i)=>`<i data-g="${i}" class="${i?'':'on'}"></i>`).join('')}</div>`:'');
+  renderPD();pm.classList.add('on');scrim.classList.add('on');document.body.style.overflow='hidden';
+}
+function renderPD(){
+  const p=cp;const enq=`Hi VVSKID, I'm interested in the ${p.name} (${Object.values(sel).join(', ')}). Could you send me the price and availability?`;
+  document.getElementById('pd').innerHTML=`<button class="x lab mut" id="pmx">Close</button>
+  <div class="lab mut">${({watches:'Watches',chains:'Chains',bracelets:'Bracelets',rings:'Rings',eyewear:'Eyewear',custom:'Custom'})[p.cat]}</div>
+  <h3>${p.name}</h3><div class="pr">Price on request</div><p class="ds">${p.d}</p>
+  ${Object.entries(p.opt).map(([k,v])=>`<div class="opt"><span class="lab">${k}</span><div class="opts">${v.map(x=>`<button data-k="${k}" data-v="${x}" class="${sel[k]===x?'on':''}">${x}</button>`).join('')}</div></div>`).join('')}
+  <div class="acts"><button class="pill w full" id="addb">Add to bag</button><a class="pill wa full" href="${waLink(enq)}" target="_blank" rel="noopener">${WAICON}<span>Enquire on WhatsApp</span></a></div>
+  <div class="specs">${p.sp.map(s=>`<div><span>${s[0]}</span><span>${s[1]}</span></div>`).join('')}<div><span>Shipping</span><span>Worldwide, from London</span></div></div>`;
+  document.getElementById('pmx').onclick=closeAll;
+  document.getElementById('addb').onclick=()=>{const key=p.id+JSON.stringify(sel);const ex=bag.find(b=>b.k===key);if(ex)ex.q++;else bag.push({k:key,id:p.id,o:{...sel},q:1});renderBag();toast();pm.classList.remove('on');setTimeout(openBag,250);};
+}
+document.getElementById('pd').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){sel[b.dataset.k]=b.dataset.v;renderPD();}});
+document.getElementById('pg').addEventListener('click',e=>{const d=e.target.closest('[data-g]');if(d){gi=+d.dataset.g;document.querySelectorAll('#pg .im').forEach((el,i)=>el.classList.toggle('on',i===gi));document.querySelectorAll('#pg .dots i').forEach((el,i)=>el.classList.toggle('on',i===gi));}});
+pm.addEventListener('click',e=>{if(e.target===pm)closeAll();});
+const toastEl=document.getElementById('toast');function toast(){toastEl.classList.add('on');setTimeout(()=>toastEl.classList.remove('on'),1800);}
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const vio=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting){v.play&&v.play().catch(()=>{});}else v.pause();}),{threshold:.25});
+document.querySelectorAll('.reel video').forEach(v=>vio.observe(v));
+
+/* views */
+const VMAP={'':'home',top:'home',watches:'watches',jewellery:'jewellery',eyewear:'eyewear',services:'services',custom:'services',service:'services',craft:'craft',visit:'visit'};
+function route(){const h=location.hash.slice(1);const v=VMAP[h]||'home';
+  document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el.dataset.view!==v);
+  document.querySelectorAll(`[data-view="${v}"] .rv,[data-view="${v}"].rv`).forEach(e=>e.classList.add('in'));
+  mm.classList.remove('open');onS();
+  requestAnimationFrame(()=>{if(h==='custom'||h==='service'){const el=document.getElementById(h);scrollTo({top:el.getBoundingClientRect().top+scrollY-90,behavior:'instant'});}else scrollTo({top:0,behavior:'instant'});});
+  if(!VMAP[h]&&h){/* unknown hash: stay */}
+}
+addEventListener('hashchange',route);route();
+document.querySelectorAll('.dd .menu a,.dd>a').forEach(a=>a.addEventListener('click',()=>{const d=a.closest('.dd');d.classList.add('shut');document.activeElement.blur();setTimeout(()=>d.classList.remove('shut'),600);}));
+
+/* coin flip */
+{const ov=document.getElementById('cov'),bc=document.getElementById('bcoin'),cr=document.getElementById('cr');let rot=0,busy=false;
+function flip(){if(busy)return;busy=true;cr.classList.remove('on');
+ const a=new Uint32Array(1);crypto.getRandomValues(a);const heads=a[0]%2===0;
+ const spins=6+(a[0]>>>1)%4;const cur=((rot%360)+360)%360;rot=rot+spins*360+((heads?0:180)-cur);
+ bc.classList.add('spin');bc.style.transition='transform 2.2s cubic-bezier(.15,.6,.2,1)';bc.style.transform=`rotateX(${rot+14}deg) rotateY(${(a[0]%9)-4}deg)`;
+ bc.parentElement.animate([{transform:'translateY(0) scale(1)'},{transform:'translateY(-22vh) scale(1.08)'},{transform:'translateY(0) scale(1)'}],{duration:2200,easing:'cubic-bezier(.3,.7,.4,1)'});
+ setTimeout(()=>{bc.classList.remove('spin');cr.textContent=heads?'Heads':'Tails';cr.classList.add('on');busy=false;},2250);}
+document.getElementById('flipbtn').onclick=()=>{ov.classList.add('on');ov.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(flip,300);};
+document.getElementById('again').onclick=flip;bc.onclick=flip;
+const cl=()=>{ov.classList.remove('on');ov.setAttribute('aria-hidden','true');document.body.style.overflow='';};
+document.getElementById('cclose').onclick=cl;ov.addEventListener('click',e=>{if(e.target===ov)cl();});addEventListener('keydown',e=>{if(e.key==='Escape')cl();});}
+renderBag();
+</script>
+</body>
+</html>
