@@ -1,0 +1,46 @@
+{
+  "banner": [
+    {
+      "text": "New stock just landed"
+    },
+    {
+      "text": "Complimentary shipping"
+    },
+    {
+      "text": "Now taking international orders"
+    }
+  ],
+  "slides": [
+    {
+      "caption": "Fully diamond set Rolex Day-Date 41, Arabic dial",
+      "image": "vid/hero-wrist.jpg",
+      "video": "vid/hero-wrist.mp4",
+      "focus": 30
+    },
+    {
+      "caption": "Audemars Piguet diamond set with bracelets",
+      "image": "img/octagon-wrist.jpg",
+      "focus": 45
+    },
+    {
+      "caption": "Diamond set Cuban link and custom VVS pendant",
+      "image": "img/cuban-pendant-set.jpg",
+      "focus": 45
+    },
+    {
+      "caption": "Rose gold Day-Date and custom bracelet",
+      "image": "img/daydate-rose-wrist.jpg",
+      "focus": 50
+    },
+    {
+      "caption": "Cartier Santos and Rolex Day-Date diamond set",
+      "image": "img/square-dj-hand.jpg",
+      "focus": 45
+    },
+    {
+      "caption": "Custom made eternity bands",
+      "image": "img/rings-close.jpg",
+      "focus": 55
+    }
+  ]
+}

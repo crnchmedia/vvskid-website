@@ -833,44 +833,35 @@ footer.ft{border-top:1px solid var(--ln);padding:44px 40px 0;max-width:1440px;ma
 <div class="toast" id="toast">Added to bag</div>
 
 <script>
+(async()=>{
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clean=x=>String(x||'').trim().replace(/^\/+/,'');
+const [PJ,HJ]=await Promise.all(['products','home'].map(n=>fetch('content/'+n+'.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null)));
+/* content from the edit dashboard (content/home.json) */
+if(HJ){
+  const ban=(HJ.banner||[]).map(b=>b&&b.text).filter(Boolean);
+  if(ban.length)document.getElementById('annr').innerHTML=ban.map((t,i)=>`<span${i?'':' class="on"'}>${esc(t)}</span>`).join('');
+  const sl=(HJ.slides||[]).filter(x=>x&&x.image);
+  if(sl.length){const hero=document.querySelector('.hero');hero.querySelectorAll('.slide').forEach(x=>x.remove());
+    hero.insertAdjacentHTML('afterbegin',sl.map((x,i)=>{const im=esc(clean(x.image)),f=Math.max(0,Math.min(100,+x.focus||50));
+      return `<div class="slide${i?'':' on'}" data-h="${esc(esc(x.caption||''))}|"><div class="im" style="background-image:url(${im});background-position:center ${f}%"></div>${x.video?`<video class="im vid" src="${esc(clean(x.video))}" poster="${im}" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>`:''}</div>`;}).join(''));
+    document.getElementById('hh').innerHTML=`<span class="tt">${esc(sl[0].caption||'')}</span>`;}
+}
+
 const WA='447392765858';
 const WAICON='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>';
 const waLink=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 const WAMSG={dropoff:"Hi VVSKID, I'd like to request a personal drop-off.",service:"Hi VVSKID, I'd like to book a polish or service.",general:"Hi VVSKID, I'd like to find out more about your pieces.",custom:"Hi VVSKID, I'd like to talk about a custom piece.",eyewear:"Hi VVSKID, I'd like to create a custom pair of glasses.",visit:"Hi VVSKID, I'd like to book an appointment to visit the shop."};
 const WALAB={dropoff:'Request a drop-off',service:'Book a service',general:'Message us',custom:'Start your custom piece',eyewear:'Create your pair',visit:'Book an appointment'};
 
-const P=[
- {id:'w1',cat:'watches',sub:'iced',tag:'Signature',name:'Fully Diamond Set 41, Blue Arabic Dial',img:['dj-blue-arabic.jpg','dj-blue-arabic-2.jpg'],d:'Fully mosaic set case and bracelet with a pavé dial and blue Arabic numerals.',opt:{Bracelet:['Oyster','Jubilee'],Setting:['Mosaic','Pavé']},sp:[['Case','41mm'],['Dial','Pavé, blue Arabic numerals']]},
- {id:'w2',cat:'watches',sub:'iced',tag:'New',name:'Fully Diamond Set 41, Teal Marquise Dial',img:['dj-teal-marquise.jpg'],d:'Pavé dial with teal marquise hour markers. Fully set case and bracelet.',opt:{Bracelet:['Oyster','Jubilee']},sp:[['Case','41mm'],['Markers','Marquise cut, teal']]},
- {id:'w3',cat:'watches',sub:'iced',tag:'',name:'Fully Diamond Set 41, Violet Baguettes',img:['dj-violet.jpg'],d:'Violet baguette markers on a pavé dial, fully set case and bracelet.',opt:{Bracelet:['Oyster','Jubilee']},sp:[['Case','41mm'],['Markers','Baguette cut, violet']]},
- {id:'w4',cat:'watches',sub:'iced',tag:'',name:'Fully Diamond Set 41, Blue Roman Dial',img:['dj-blue-roman.jpg'],d:'Pavé dial with blue Roman numerals. Fully set case and Oyster bracelet.',opt:{Bracelet:['Oyster','Jubilee']},sp:[['Case','41mm'],['Dial','Pavé, blue Roman numerals']]},
- {id:'w5',cat:'watches',sub:'iced',tag:'',name:'Fully Diamond Set 41, Baguette Dial, Jubilee',img:['dj-jubilee-baguette.jpg'],d:'Baguette hour markers on a pavé dial with a fully set Jubilee bracelet.',opt:{Bracelet:['Jubilee','Oyster']},sp:[['Case','41mm'],['Markers','Baguette cut']]},
- {id:'w6',cat:'watches',sub:'iced',tag:'',name:'Diamond Set 41, Slate Diamond Dial',img:['dj-grey-diamond.jpg','square-dj-hand.jpg'],d:'Factory slate dial with diamond markers, set in a fully diamond set case and bracelet.',opt:{Bracelet:['Oyster','Jubilee']},sp:[['Case','41mm'],['Dial','Slate, diamond markers']]},
- {id:'w7',cat:'watches',sub:'twotone',tag:'Two-tone',name:'Two-Tone Diamond Set 41, Arabic Dial',img:['dj-twotone-arabic.jpg'],d:'Steel and rose gold, fully set, with a pavé dial and black Arabic numerals.',opt:{Bracelet:['Oyster']},sp:[['Case','41mm'],['Metal','Steel and rose gold']]},
- {id:'w8',cat:'watches',sub:'twotone',tag:'',name:'Two-Tone 41, Chocolate Dial, Diamond Bezel',img:['dj-twotone-choc.jpg'],d:'Chocolate sunburst dial and Jubilee bracelet with a hand-set diamond bezel.',opt:{Bezel:['Diamond','Fluted']},sp:[['Case','41mm'],['Bezel','Round brilliant, claw set']]},
- {id:'w9',cat:'watches',sub:'gold',tag:'Solid gold',name:'Rose Gold Day-Date 40, Baguette Dial',img:['daydate-rose.jpg','daydate-rose-wrist.jpg'],d:'Solid rose gold with a chocolate dial, baguette markers and the three-link bracelet.',opt:{Bezel:['Fluted','Diamond']},sp:[['Case','40mm'],['Metal','Rose gold']]},
- {id:'w10',cat:'watches',sub:'gold',tag:'Solid gold',name:'Rose Gold Sky-Dweller, Chocolate Dial',img:['skydweller-rose.jpg'],d:'Rose gold dual time with a chocolate dial and fluted bezel.',opt:{Bracelet:['Oyster']},sp:[['Case','42mm'],['Metal','Rose gold']]},
- {id:'w11',cat:'watches',sub:'classic',tag:'',name:'Steel 36, Blue Diamond Dial',img:['dj-blue-fluted.jpg'],d:'Blue sunburst dial with diamond markers, fluted bezel and Jubilee bracelet. Ready to wear or ice to order.',opt:{Option:['As shown','Diamond set to order']},sp:[['Case','36mm'],['Dial','Blue, diamond markers']]},
- {id:'w12',cat:'watches',sub:'iced',tag:'',name:'Diamond Set Square, Red Roman Dial',img:['square-red.jpg','square-pair.jpg'],d:'Square case with baguette and round stones throughout and a red Roman numeral dial.',opt:{Size:['Medium','Large']},sp:[['Case','Square'],['Stones','Baguette and round']]},
- {id:'w13',cat:'watches',sub:'iced',tag:'',name:'Diamond Set Square, Green Roman Dial',img:['square-green.jpg','square-pair.jpg'],d:'Square case, fully diamond set, with a green Roman numeral dial.',opt:{Size:['Medium','Large']},sp:[['Case','Square'],['Dial','Pavé, green Roman numerals']]},
- {id:'w14',cat:'watches',sub:'iced',tag:'Signature',name:'Diamond Set Octagon, Baguette Bezel',img:['octagon-pair.jpg','octagon-wrist.jpg'],d:'Octagonal case with a full baguette bezel and a fully set bracelet.',opt:{Metal:['Steel','Two-tone rose']},sp:[['Bezel','Baguette cut'],['Dial','Pavé, baguette markers']]},
- {id:'w15',cat:'watches',sub:'twotone',tag:'Two-tone',name:'Diamond Set Octagon, Rose Gold Two-Tone',img:['octagon-rose.jpg','octagon-pair.jpg'],d:'Rose gold bezel set with large round stones, rose pavé dial and a two-tone diamond set bracelet.',opt:{Bezel:['Large round','Baguette']},sp:[['Metal','Steel and rose gold'],['Bezel','Large round brilliant']]},
- {id:'w16',cat:'watches',sub:'iced',tag:'',name:'Diamond Set Octagon, Arabic Dial',img:['octagon-arabic.jpg'],d:'Fully mosaic set octagon with a pavé dial and black Arabic numerals.',opt:{Dial:['Black Arabic','Baguette markers']},sp:[['Dial','Pavé, Arabic numerals']]},
- {id:'w17',cat:'watches',sub:'iced',tag:'Custom dial',name:'Octagon, Sunrise Custom Dial',img:['watch-octagon.jpg'],d:'Diamond set bezel, turquoise dial and yellow accents. A one-off custom colourway.',opt:{Dial:['Turquoise','Black','Blue']},sp:[['Bezel','Diamond set'],['Dial','Custom']]},
- {id:'c1',cat:'chains',tag:'Best seller',name:'Diamond Set Cuban Link and Pendant Set',img:['cuban-pendant-set.jpg','cuban-bust.jpg'],d:'Heavy diamond set Cuban link with a baguette pendant on a tennis chain. Buy as a set or separately.',opt:{Length:['18"','20"','22"'],Metal:['White gold','Yellow gold','Rose gold']},sp:[['Cuban','Fully set'],['Pendant','Baguette and round']]},
- {id:'c2',cat:'chains',tag:'',name:'Diamond Set Cuban Link, 18mm',img:['cuban-bust.jpg','cuban-gloves.jpg'],d:'Solid Cuban link, fully set with a diamond box clasp.',opt:{Length:['18"','20"','22"','24"'],Metal:['White gold','Yellow gold','Rose gold']},sp:[['Width','18mm'],['Clasp','Diamond box clasp']]},
- {id:'c3',cat:'chains',tag:'New',name:'Rose Gold Tennis Chain, Pear Stations',img:['tennis-rose-tray.jpg','tennis-rose-held.jpg'],d:'Graduated round brilliants with pear cut stations, set in rose gold.',opt:{Length:['18"','20"','22"'],Metal:['Rose gold','White gold']},sp:[['Stones','Round and pear'],['Setting','Claw']]},
- {id:'c4',cat:'chains',tag:'',name:'Mixed Cut Tennis Chain',img:['tennis-white-tray.jpg'],d:'Round, pear and marquise stones in one line. White gold.',opt:{Length:['18"','20"','22"'],Metal:['White gold','Rose gold']},sp:[['Stones','Round, pear, marquise']]},
- {id:'c5',cat:'chains',tag:'',name:'Cuban and Tennis Stack',img:['chain-stack.jpg'],d:'A Cuban link layered with tennis chains.',opt:{Length:['18"','20"','22"']},sp:[['Pieces','3']]},
- {id:'r1',cat:'rings',tag:'New',name:'Eternity Band Stack',img:['rings-stack.jpg','rings-close.jpg'],d:'Large round brilliant eternity bands in white and rose gold. Wear one or stack all three.',opt:{Metal:['White gold','Rose gold'],Size:['N','P','R','T','V']},sp:[['Stones','Round brilliant'],['Setting','Claw, all the way round']]},
- {id:'b1',cat:'bracelets',tag:'',name:'Rose Gold Flower Link Bracelet',img:['daydate-rose-wrist.jpg'],d:'Open flower links set with round brilliants in rose gold.',opt:{Size:['S','M','L'],Metal:['Rose gold','White gold']},sp:[['Stones','Round brilliant']]},
- {id:'b2',cat:'bracelets',tag:'',name:'Clover Link Bracelet',img:['clover-bracelet.jpg'],d:'Pear and marquise links with clover stations.',opt:{Size:['S','M','L'],Centre:['Green','White','Blue']},sp:[['Stones','Pear and marquise']]},
- {id:'b3',cat:'bracelets',tag:'',name:'Diamond Set Safety Pin Link Bracelet',img:['octagon-wrist.jpg'],d:'Oversized safety pin links, fully set. Shown stacked with a baguette tennis bracelet.',opt:{Size:['S','M','L']},sp:[['Stones','Round brilliant']]},
- {id:'e1',cat:'eyewear',tag:'',name:'Diamond Rimless Frames, Wood',img:['frames-red.jpg','frames-clear.jpg'],d:'Rimless frames with diamond set hardware and wooden arms.',opt:{Arms:['Red wood','Brown wood','Blue'],Metal:['Gold','Silver']},sp:[['Hardware','Diamond set']]},
- {id:'e2',cat:'eyewear',tag:'',name:'Diamond Rimless Frames, Clear',img:['frames-clear.jpg','frames-red.jpg'],d:'Clear lenses, diamond set hinges and bridge.',opt:{Lens:['Clear','Grey','Blue'],Metal:['Gold','Silver']},sp:[['Hardware','Diamond set']]},
- {id:'e3',cat:'eyewear',tag:'New',name:'Diamond Set Arm Rimless Frames',img:['frames-iced.jpg','frames-clear.jpg'],d:'Rimless frames with fully diamond set arms and hinges.',opt:{Lens:['Clear','Grey','Blue']},sp:[['Arms','Diamond set']]},
- {id:'x1',cat:'custom',tag:'Custom',name:'VVSKID Custom Pendant',img:['custom-vvs-pendant.jpg','custom-pendant.jpg'],d:'Your vision, brought to reality. Designed with you and set to order.',opt:{Metal:['White gold','Yellow gold','Rose gold'],Size:['Small','Medium','Large']},sp:[['Made','To order'],['Setting','Mosaic']]},
-];
+const slug=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'item';
+const seen={};
+const P=(PJ||[]).map(p=>({id:p.id||slug(p.name),cat:p.category,sub:p.style||undefined,tag:p.tag||'',name:p.name||'',
+  img:(p.images||[]).filter(Boolean).map(x=>clean(x).replace(/^img\//,'')),d:p.description||'',
+  opt:Object.fromEntries((p.options||[]).filter(o=>o&&o.label&&o.choices&&o.choices.length).map(o=>[o.label,o.choices])),
+  sp:(p.specs||[]).filter(x=>x&&x.label).map(x=>[x.label,x.value||''])}))
+ .filter(p=>p.name&&p.cat&&p.img.length)
+ .map(p=>{let i=p.id,n=2;while(seen[i])i=p.id+'-'+n++;seen[i]=1;p.id=i;return p;});
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const arrow='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12 12 2M5 2h7v7"/></svg>';
 
@@ -954,7 +945,7 @@ document.querySelectorAll('.chip[data-g]').forEach(c=>c.onclick=()=>filt(c.datas
 const ROUTE={iced:['watches','iced'],twotone:['watches','twotone'],gold:['watches','gold'],classic:['watches','classic'],watches:['watches','all'],jewellery:['jewellery','all'],chains:['jewellery','chains'],rings:['jewellery','rings'],bracelets:['jewellery','bracelets'],eyewear:['eyewear','all']};
 document.querySelectorAll('a[data-f]').forEach(a=>{const r=ROUTE[a.dataset.f];if(!r)return;a.href='#'+r[0];a.addEventListener('click',()=>filt(r[0],r[1]));});
 /* bag state */
-let bag=[];try{bag=JSON.parse(localStorage.getItem('vvsbag')||'[]')}catch(e){}
+let bag=[];try{bag=JSON.parse(localStorage.getItem('vvsbag')||'[]').filter(b=>b&&byId[b.id])}catch(e){}
 const save=()=>{try{localStorage.setItem('vvsbag',JSON.stringify(bag))}catch(e){}};
 const scrim=document.getElementById('scrim'),bagEl=document.getElementById('bag'),pm=document.getElementById('pm');
 function renderBag(){
@@ -1068,6 +1059,7 @@ document.getElementById('again').onclick=flip;bc.onclick=flip;
 const cl=()=>{ov.classList.remove('on');ov.setAttribute('aria-hidden','true');document.body.style.overflow='';};
 document.getElementById('cclose').onclick=cl;ov.addEventListener('click',e=>{if(e.target===ov)cl();});addEventListener('keydown',e=>{if(e.key==='Escape')cl();});}
 renderBag();
+})();
 </script>
 </body>
 </html>

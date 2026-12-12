@@ -1,0 +1,964 @@
+[
+  {
+    "id": "w1",
+    "name": "Fully Diamond Set 41, Blue Arabic Dial",
+    "category": "watches",
+    "style": "iced",
+    "tag": "Signature",
+    "description": "Fully mosaic set case and bracelet with a pavé dial and blue Arabic numerals.",
+    "images": [
+      "img/dj-blue-arabic.jpg",
+      "img/dj-blue-arabic-2.jpg"
+    ],
+    "options": [
+      {
+        "label": "Bracelet",
+        "choices": [
+          "Oyster",
+          "Jubilee"
+        ]
+      },
+      {
+        "label": "Setting",
+        "choices": [
+          "Mosaic",
+          "Pavé"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Case",
+        "value": "41mm"
+      },
+      {
+        "label": "Dial",
+        "value": "Pavé, blue Arabic numerals"
+      }
+    ]
+  },
+  {
+    "id": "w2",
+    "name": "Fully Diamond Set 41, Teal Marquise Dial",
+    "category": "watches",
+    "style": "iced",
+    "tag": "New",
+    "description": "Pavé dial with teal marquise hour markers. Fully set case and bracelet.",
+    "images": [
+      "img/dj-teal-marquise.jpg"
+    ],
+    "options": [
+      {
+        "label": "Bracelet",
+        "choices": [
+          "Oyster",
+          "Jubilee"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Case",
+        "value": "41mm"
+      },
+      {
+        "label": "Markers",
+        "value": "Marquise cut, teal"
+      }
+    ]
+  },
+  {
+    "id": "w3",
+    "name": "Fully Diamond Set 41, Violet Baguettes",
+    "category": "watches",
+    "style": "iced",
+    "tag": "",
+    "description": "Violet baguette markers on a pavé dial, fully set case and bracelet.",
+    "images": [
+      "img/dj-violet.jpg"
+    ],
+    "options": [
+      {
+        "label": "Bracelet",
+        "choices": [
+          "Oyster",
+          "Jubilee"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Case",
+        "value": "41mm"
+      },
+      {
+        "label": "Markers",
+        "value": "Baguette cut, violet"
+      }
+    ]
+  },
+  {
+    "id": "w4",
+    "name": "Fully Diamond Set 41, Blue Roman Dial",
+    "category": "watches",
+    "style": "iced",
+    "tag": "",
+    "description": "Pavé dial with blue Roman numerals. Fully set case and Oyster bracelet.",
+    "images": [
+      "img/dj-blue-roman.jpg"
+    ],
+    "options": [
+      {
+        "label": "Bracelet",
+        "choices": [
+          "Oyster",
+          "Jubilee"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Case",
+        "value": "41mm"
+      },
+      {
+        "label": "Dial",
+        "value": "Pavé, blue Roman numerals"
+      }
+    ]
+  },
+  {
+    "id": "w5",
+    "name": "Fully Diamond Set 41, Baguette Dial, Jubilee",
+    "category": "watches",
+    "style": "iced",
+    "tag": "",
+    "description": "Baguette hour markers on a pavé dial with a fully set Jubilee bracelet.",
+    "images": [
+      "img/dj-jubilee-baguette.jpg"
+    ],
+    "options": [
+      {
+        "label": "Bracelet",
+        "choices": [
+          "Jubilee",
+          "Oyster"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Case",
+        "value": "41mm"
+      },
+      {
+        "label": "Markers",
+        "value": "Baguette cut"
+      }
+    ]
+  },
+  {
+    "id": "w6",
+    "name": "Diamond Set 41, Slate Diamond Dial",
+    "category": "watches",
+    "style": "iced",
+    "tag": "",
+    "description": "Factory slate dial with diamond markers, set in a fully diamond set case and bracelet.",
+    "images": [
+      "img/dj-grey-diamond.jpg",
+      "img/square-dj-hand.jpg"
+    ],
+    "options": [
+      {
+        "label": "Bracelet",
+        "choices": [
+          "Oyster",
+          "Jubilee"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Case",
+        "value": "41mm"
+      },
+      {
+        "label": "Dial",
+        "value": "Slate, diamond markers"
+      }
+    ]
+  },
+  {
+    "id": "w7",
+    "name": "Two-Tone Diamond Set 41, Arabic Dial",
+    "category": "watches",
+    "style": "twotone",
+    "tag": "Two-tone",
+    "description": "Steel and rose gold, fully set, with a pavé dial and black Arabic numerals.",
+    "images": [
+      "img/dj-twotone-arabic.jpg"
+    ],
+    "options": [
+      {
+        "label": "Bracelet",
+        "choices": [
+          "Oyster"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Case",
+        "value": "41mm"
+      },
+      {
+        "label": "Metal",
+        "value": "Steel and rose gold"
+      }
+    ]
+  },
+  {
+    "id": "w8",
+    "name": "Two-Tone 41, Chocolate Dial, Diamond Bezel",
+    "category": "watches",
+    "style": "twotone",
+    "tag": "",
+    "description": "Chocolate sunburst dial and Jubilee bracelet with a hand-set diamond bezel.",
+    "images": [
+      "img/dj-twotone-choc.jpg"
+    ],
+    "options": [
+      {
+        "label": "Bezel",
+        "choices": [
+          "Diamond",
+          "Fluted"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Case",
+        "value": "41mm"
+      },
+      {
+        "label": "Bezel",
+        "value": "Round brilliant, claw set"
+      }
+    ]
+  },
+  {
+    "id": "w9",
+    "name": "Rose Gold Day-Date 40, Baguette Dial",
+    "category": "watches",
+    "style": "gold",
+    "tag": "Solid gold",
+    "description": "Solid rose gold with a chocolate dial, baguette markers and the three-link bracelet.",
+    "images": [
+      "img/daydate-rose.jpg",
+      "img/daydate-rose-wrist.jpg"
+    ],
+    "options": [
+      {
+        "label": "Bezel",
+        "choices": [
+          "Fluted",
+          "Diamond"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Case",
+        "value": "40mm"
+      },
+      {
+        "label": "Metal",
+        "value": "Rose gold"
+      }
+    ]
+  },
+  {
+    "id": "w10",
+    "name": "Rose Gold Sky-Dweller, Chocolate Dial",
+    "category": "watches",
+    "style": "gold",
+    "tag": "Solid gold",
+    "description": "Rose gold dual time with a chocolate dial and fluted bezel.",
+    "images": [
+      "img/skydweller-rose.jpg"
+    ],
+    "options": [
+      {
+        "label": "Bracelet",
+        "choices": [
+          "Oyster"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Case",
+        "value": "42mm"
+      },
+      {
+        "label": "Metal",
+        "value": "Rose gold"
+      }
+    ]
+  },
+  {
+    "id": "w11",
+    "name": "Steel 36, Blue Diamond Dial",
+    "category": "watches",
+    "style": "classic",
+    "tag": "",
+    "description": "Blue sunburst dial with diamond markers, fluted bezel and Jubilee bracelet. Ready to wear or ice to order.",
+    "images": [
+      "img/dj-blue-fluted.jpg"
+    ],
+    "options": [
+      {
+        "label": "Option",
+        "choices": [
+          "As shown",
+          "Diamond set to order"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Case",
+        "value": "36mm"
+      },
+      {
+        "label": "Dial",
+        "value": "Blue, diamond markers"
+      }
+    ]
+  },
+  {
+    "id": "w12",
+    "name": "Diamond Set Square, Red Roman Dial",
+    "category": "watches",
+    "style": "iced",
+    "tag": "",
+    "description": "Square case with baguette and round stones throughout and a red Roman numeral dial.",
+    "images": [
+      "img/square-red.jpg",
+      "img/square-pair.jpg"
+    ],
+    "options": [
+      {
+        "label": "Size",
+        "choices": [
+          "Medium",
+          "Large"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Case",
+        "value": "Square"
+      },
+      {
+        "label": "Stones",
+        "value": "Baguette and round"
+      }
+    ]
+  },
+  {
+    "id": "w13",
+    "name": "Diamond Set Square, Green Roman Dial",
+    "category": "watches",
+    "style": "iced",
+    "tag": "",
+    "description": "Square case, fully diamond set, with a green Roman numeral dial.",
+    "images": [
+      "img/square-green.jpg",
+      "img/square-pair.jpg"
+    ],
+    "options": [
+      {
+        "label": "Size",
+        "choices": [
+          "Medium",
+          "Large"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Case",
+        "value": "Square"
+      },
+      {
+        "label": "Dial",
+        "value": "Pavé, green Roman numerals"
+      }
+    ]
+  },
+  {
+    "id": "w14",
+    "name": "Diamond Set Octagon, Baguette Bezel",
+    "category": "watches",
+    "style": "iced",
+    "tag": "Signature",
+    "description": "Octagonal case with a full baguette bezel and a fully set bracelet.",
+    "images": [
+      "img/octagon-pair.jpg",
+      "img/octagon-wrist.jpg"
+    ],
+    "options": [
+      {
+        "label": "Metal",
+        "choices": [
+          "Steel",
+          "Two-tone rose"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Bezel",
+        "value": "Baguette cut"
+      },
+      {
+        "label": "Dial",
+        "value": "Pavé, baguette markers"
+      }
+    ]
+  },
+  {
+    "id": "w15",
+    "name": "Diamond Set Octagon, Rose Gold Two-Tone",
+    "category": "watches",
+    "style": "twotone",
+    "tag": "Two-tone",
+    "description": "Rose gold bezel set with large round stones, rose pavé dial and a two-tone diamond set bracelet.",
+    "images": [
+      "img/octagon-rose.jpg",
+      "img/octagon-pair.jpg"
+    ],
+    "options": [
+      {
+        "label": "Bezel",
+        "choices": [
+          "Large round",
+          "Baguette"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Metal",
+        "value": "Steel and rose gold"
+      },
+      {
+        "label": "Bezel",
+        "value": "Large round brilliant"
+      }
+    ]
+  },
+  {
+    "id": "w16",
+    "name": "Diamond Set Octagon, Arabic Dial",
+    "category": "watches",
+    "style": "iced",
+    "tag": "",
+    "description": "Fully mosaic set octagon with a pavé dial and black Arabic numerals.",
+    "images": [
+      "img/octagon-arabic.jpg"
+    ],
+    "options": [
+      {
+        "label": "Dial",
+        "choices": [
+          "Black Arabic",
+          "Baguette markers"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Dial",
+        "value": "Pavé, Arabic numerals"
+      }
+    ]
+  },
+  {
+    "id": "w17",
+    "name": "Octagon, Sunrise Custom Dial",
+    "category": "watches",
+    "style": "iced",
+    "tag": "Custom dial",
+    "description": "Diamond set bezel, turquoise dial and yellow accents. A one-off custom colourway.",
+    "images": [
+      "img/watch-octagon.jpg"
+    ],
+    "options": [
+      {
+        "label": "Dial",
+        "choices": [
+          "Turquoise",
+          "Black",
+          "Blue"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Bezel",
+        "value": "Diamond set"
+      },
+      {
+        "label": "Dial",
+        "value": "Custom"
+      }
+    ]
+  },
+  {
+    "id": "c1",
+    "name": "Diamond Set Cuban Link and Pendant Set",
+    "category": "chains",
+    "tag": "Best seller",
+    "description": "Heavy diamond set Cuban link with a baguette pendant on a tennis chain. Buy as a set or separately.",
+    "images": [
+      "img/cuban-pendant-set.jpg",
+      "img/cuban-bust.jpg"
+    ],
+    "options": [
+      {
+        "label": "Length",
+        "choices": [
+          "18\"",
+          "20\"",
+          "22\""
+        ]
+      },
+      {
+        "label": "Metal",
+        "choices": [
+          "White gold",
+          "Yellow gold",
+          "Rose gold"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Cuban",
+        "value": "Fully set"
+      },
+      {
+        "label": "Pendant",
+        "value": "Baguette and round"
+      }
+    ]
+  },
+  {
+    "id": "c2",
+    "name": "Diamond Set Cuban Link, 18mm",
+    "category": "chains",
+    "tag": "",
+    "description": "Solid Cuban link, fully set with a diamond box clasp.",
+    "images": [
+      "img/cuban-bust.jpg",
+      "img/cuban-gloves.jpg"
+    ],
+    "options": [
+      {
+        "label": "Length",
+        "choices": [
+          "18\"",
+          "20\"",
+          "22\"",
+          "24\""
+        ]
+      },
+      {
+        "label": "Metal",
+        "choices": [
+          "White gold",
+          "Yellow gold",
+          "Rose gold"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Width",
+        "value": "18mm"
+      },
+      {
+        "label": "Clasp",
+        "value": "Diamond box clasp"
+      }
+    ]
+  },
+  {
+    "id": "c3",
+    "name": "Rose Gold Tennis Chain, Pear Stations",
+    "category": "chains",
+    "tag": "New",
+    "description": "Graduated round brilliants with pear cut stations, set in rose gold.",
+    "images": [
+      "img/tennis-rose-tray.jpg",
+      "img/tennis-rose-held.jpg"
+    ],
+    "options": [
+      {
+        "label": "Length",
+        "choices": [
+          "18\"",
+          "20\"",
+          "22\""
+        ]
+      },
+      {
+        "label": "Metal",
+        "choices": [
+          "Rose gold",
+          "White gold"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Stones",
+        "value": "Round and pear"
+      },
+      {
+        "label": "Setting",
+        "value": "Claw"
+      }
+    ]
+  },
+  {
+    "id": "c4",
+    "name": "Mixed Cut Tennis Chain",
+    "category": "chains",
+    "tag": "",
+    "description": "Round, pear and marquise stones in one line. White gold.",
+    "images": [
+      "img/tennis-white-tray.jpg"
+    ],
+    "options": [
+      {
+        "label": "Length",
+        "choices": [
+          "18\"",
+          "20\"",
+          "22\""
+        ]
+      },
+      {
+        "label": "Metal",
+        "choices": [
+          "White gold",
+          "Rose gold"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Stones",
+        "value": "Round, pear, marquise"
+      }
+    ]
+  },
+  {
+    "id": "c5",
+    "name": "Cuban and Tennis Stack",
+    "category": "chains",
+    "tag": "",
+    "description": "A Cuban link layered with tennis chains.",
+    "images": [
+      "img/chain-stack.jpg"
+    ],
+    "options": [
+      {
+        "label": "Length",
+        "choices": [
+          "18\"",
+          "20\"",
+          "22\""
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Pieces",
+        "value": "3"
+      }
+    ]
+  },
+  {
+    "id": "r1",
+    "name": "Eternity Band Stack",
+    "category": "rings",
+    "tag": "New",
+    "description": "Large round brilliant eternity bands in white and rose gold. Wear one or stack all three.",
+    "images": [
+      "img/rings-stack.jpg",
+      "img/rings-close.jpg"
+    ],
+    "options": [
+      {
+        "label": "Metal",
+        "choices": [
+          "White gold",
+          "Rose gold"
+        ]
+      },
+      {
+        "label": "Size",
+        "choices": [
+          "N",
+          "P",
+          "R",
+          "T",
+          "V"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Stones",
+        "value": "Round brilliant"
+      },
+      {
+        "label": "Setting",
+        "value": "Claw, all the way round"
+      }
+    ]
+  },
+  {
+    "id": "b1",
+    "name": "Rose Gold Flower Link Bracelet",
+    "category": "bracelets",
+    "tag": "",
+    "description": "Open flower links set with round brilliants in rose gold.",
+    "images": [
+      "img/daydate-rose-wrist.jpg"
+    ],
+    "options": [
+      {
+        "label": "Size",
+        "choices": [
+          "S",
+          "M",
+          "L"
+        ]
+      },
+      {
+        "label": "Metal",
+        "choices": [
+          "Rose gold",
+          "White gold"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Stones",
+        "value": "Round brilliant"
+      }
+    ]
+  },
+  {
+    "id": "b2",
+    "name": "Clover Link Bracelet",
+    "category": "bracelets",
+    "tag": "",
+    "description": "Pear and marquise links with clover stations.",
+    "images": [
+      "img/clover-bracelet.jpg"
+    ],
+    "options": [
+      {
+        "label": "Size",
+        "choices": [
+          "S",
+          "M",
+          "L"
+        ]
+      },
+      {
+        "label": "Centre",
+        "choices": [
+          "Green",
+          "White",
+          "Blue"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Stones",
+        "value": "Pear and marquise"
+      }
+    ]
+  },
+  {
+    "id": "b3",
+    "name": "Diamond Set Safety Pin Link Bracelet",
+    "category": "bracelets",
+    "tag": "",
+    "description": "Oversized safety pin links, fully set. Shown stacked with a baguette tennis bracelet.",
+    "images": [
+      "img/octagon-wrist.jpg"
+    ],
+    "options": [
+      {
+        "label": "Size",
+        "choices": [
+          "S",
+          "M",
+          "L"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Stones",
+        "value": "Round brilliant"
+      }
+    ]
+  },
+  {
+    "id": "e1",
+    "name": "Diamond Rimless Frames, Wood",
+    "category": "eyewear",
+    "tag": "",
+    "description": "Rimless frames with diamond set hardware and wooden arms.",
+    "images": [
+      "img/frames-red.jpg",
+      "img/frames-clear.jpg"
+    ],
+    "options": [
+      {
+        "label": "Arms",
+        "choices": [
+          "Red wood",
+          "Brown wood",
+          "Blue"
+        ]
+      },
+      {
+        "label": "Metal",
+        "choices": [
+          "Gold",
+          "Silver"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Hardware",
+        "value": "Diamond set"
+      }
+    ]
+  },
+  {
+    "id": "e2",
+    "name": "Diamond Rimless Frames, Clear",
+    "category": "eyewear",
+    "tag": "",
+    "description": "Clear lenses, diamond set hinges and bridge.",
+    "images": [
+      "img/frames-clear.jpg",
+      "img/frames-red.jpg"
+    ],
+    "options": [
+      {
+        "label": "Lens",
+        "choices": [
+          "Clear",
+          "Grey",
+          "Blue"
+        ]
+      },
+      {
+        "label": "Metal",
+        "choices": [
+          "Gold",
+          "Silver"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Hardware",
+        "value": "Diamond set"
+      }
+    ]
+  },
+  {
+    "id": "e3",
+    "name": "Diamond Set Arm Rimless Frames",
+    "category": "eyewear",
+    "tag": "New",
+    "description": "Rimless frames with fully diamond set arms and hinges.",
+    "images": [
+      "img/frames-iced.jpg",
+      "img/frames-clear.jpg"
+    ],
+    "options": [
+      {
+        "label": "Lens",
+        "choices": [
+          "Clear",
+          "Grey",
+          "Blue"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Arms",
+        "value": "Diamond set"
+      }
+    ]
+  },
+  {
+    "id": "x1",
+    "name": "VVSKID Custom Pendant",
+    "category": "custom",
+    "tag": "Custom",
+    "description": "Your vision, brought to reality. Designed with you and set to order.",
+    "images": [
+      "img/custom-vvs-pendant.jpg",
+      "img/custom-pendant.jpg"
+    ],
+    "options": [
+      {
+        "label": "Metal",
+        "choices": [
+          "White gold",
+          "Yellow gold",
+          "Rose gold"
+        ]
+      },
+      {
+        "label": "Size",
+        "choices": [
+          "Small",
+          "Medium",
+          "Large"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Made",
+        "value": "To order"
+      },
+      {
+        "label": "Setting",
+        "value": "Mosaic"
+      }
+    ]
+  }
+]
