@@ -101,6 +101,7 @@ const mediaPath = (v) => {
 };
 const CATS = ['watches', 'chains', 'rings', 'bracelets', 'eyewear', 'custom'];
 const STYLES = ['iced', 'twotone', 'gold', 'classic'];
+const THUMB_KEYS = ['watches', 'chains', 'rings', 'bracelets', 'eyewear', 'custom', 'service', 'svc-custom', 'svc-service'];
 
 function cleanHome(h) {
   if (!h || typeof h !== 'object') throw new Error('Homepage content missing');
@@ -117,7 +118,15 @@ function cleanHome(h) {
     .filter((s) => s.image)
     .slice(0, 20);
   if (!slides.length) throw new Error('Keep at least one hero slide');
-  return { banner, slides };
+  const thumbs = {};
+  for (const k of THUMB_KEYS) {
+    const t = h.thumbs && h.thumbs[k];
+    const img = mediaPath(t && t.image);
+    if (!img || img.endsWith('.mp4')) continue;
+    const f = Number(t.focus);
+    thumbs[k] = { image: img, focus: Number.isFinite(f) ? Math.max(0, Math.min(100, Math.round(f))) : 50 };
+  }
+  return { banner, slides, thumbs };
 }
 
 function cleanProducts(list) {

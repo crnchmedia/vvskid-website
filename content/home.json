@@ -42,5 +42,43 @@
       "image": "img/rings-close.jpg",
       "focus": 55
     }
-  ]
+  ],
+  "thumbs": {
+    "watches": {
+      "image": "img/square-pair.jpg",
+      "focus": 40
+    },
+    "chains": {
+      "image": "img/cuban-pendant-set.jpg",
+      "focus": 50
+    },
+    "rings": {
+      "image": "img/rings-stack.jpg",
+      "focus": 45
+    },
+    "bracelets": {
+      "image": "img/daydate-rose-wrist.jpg",
+      "focus": 40
+    },
+    "eyewear": {
+      "image": "img/frames-red.jpg",
+      "focus": 50
+    },
+    "custom": {
+      "image": "img/custom-pendant.jpg",
+      "focus": 30
+    },
+    "service": {
+      "image": "img/dj-blue-fluted.jpg",
+      "focus": 45
+    },
+    "svc-custom": {
+      "image": "img/custom-vvs-pendant.jpg",
+      "focus": 40
+    },
+    "svc-service": {
+      "image": "img/dj-blue-fluted.jpg",
+      "focus": 45
+    }
+  }
 }

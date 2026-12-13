@@ -34,6 +34,12 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 
 .tick{display:flex;align-items:center;gap:12px;background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px}
 .tick input{width:22px;height:22px;min-width:22px;padding:0;accent-color:#fff;cursor:pointer}
+.thg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.th{background:var(--p2);border:1px solid var(--ln);border-radius:16px;padding:12px}
+.th .tp{aspect-ratio:4/3;border-radius:10px;background:#222 center/cover;position:relative;overflow:hidden}
+.th .tp .nm{position:absolute;left:10px;bottom:10px;background:#000;color:#fff;font-weight:700;font-size:13px;text-transform:uppercase;padding:5px 9px;border-radius:6px}
+.th .row{display:flex;align-items:center;gap:10px;margin-top:12px}
+.th input[type=range]{flex:1}
 /* help */
 .q{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#1d2a4d;color:#b9c8ff;font-size:12px;font-weight:700;letter-spacing:0;margin-left:8px;vertical-align:middle;flex:none}
 .q:hover,.q.on{background:var(--blue);color:#fff}
@@ -204,6 +210,14 @@ input[type=range]{padding:0;height:4px;border:0;background:#333;accent-color:#ff
         <div id="slides"></div>
         <button class="pill sm" id="addslide">+ Add slide</button>
       </div>
+      <div class="ed" style="margin-top:24px">
+        <h2 class="lr" style="margin-bottom:22px">Category photos<button class="q" data-q="thumbs" type="button">?</button></h2><div class="help" data-h="thumbs"></div>
+        <div class="thg" id="thumbs-cat"></div>
+      </div>
+      <div class="ed" style="margin-top:24px">
+        <h2 class="lr" style="margin-bottom:22px">Services photos<button class="q" data-q="svcthumbs" type="button">?</button></h2><div class="help" data-h="svcthumbs"></div>
+        <div class="thg" id="thumbs-svc"></div>
+      </div>
     </div>
   </main>
 </section>
@@ -245,6 +259,8 @@ const HELP = {
   options: 'Choices the customer picks before messaging you on WhatsApp. Left box is the name (e.g. <b>Bracelet</b>), right box is the choices separated by commas (e.g. <b>Oyster, Jubilee</b>). The first choice is picked by default. Leave empty if there are no choices.',
   specs: 'The facts shown under "Details" on the product page. Left box is the detail (e.g. <b>Case</b>), right box is the value (e.g. <b>41mm</b>).',
   newin: 'Ticked pieces appear in the <b>New In</b> row on the homepage (up to 12, in the order of your product list). New products are ticked automatically. Untick older pieces to make room.',
+  thumbs: 'The photo for each category. It shows on the big tile in <b>The Collection</b> and on the small round button in the bar under the slideshow. Tap <b>Change photo</b>, then slide to choose which part stays in view.',
+  svcthumbs: 'The photos at the top of the <b>Custom Pieces</b> and <b>Polish and Service</b> boxes on the Services page.',
   arrange: '<b>Move up / Move down</b> changes where the piece sits on the website. <b>Duplicate</b> makes a copy so you can add a similar piece quickly. <b>Delete</b> removes it from the website once you publish.',
   banner: 'The short messages that rotate in the thin bar at the very top of the website, e.g. <b>Christmas orders now open</b>. Keep each one short. Use the arrows to change the order.',
   slides: 'The big photos at the top of the homepage, shown in this order. Each one needs a photo and a short caption. You can also add a video (MP4, max 10MB, ideally about 5MB and under 15 seconds). The photo shows while the video loads.',
@@ -493,8 +509,19 @@ $('#ped').addEventListener('click', async e => {
 });
 
 /* ---------- homepage ---------- */
+const THUMBS = [['watches','Watches'],['chains','Chains'],['rings','Rings'],['bracelets','Bracelets'],['eyewear','Eyewear'],['custom','Custom'],['service','Polish & Service']];
+const SVCTHUMBS = [['svc-custom','Custom Pieces'],['svc-service','Polish and Service']];
+function thumbCards(list){
+  const t = D.home.thumbs || (D.home.thumbs = {});
+  return list.map(([k,label])=>{ const v=t[k]||{}; const f=v.focus??50;
+    return `<div class="th"><div class="tp" style="background-image:url('${esc(src(v.image))}');background-position:center ${f}%"><span class="nm">${esc(label)}</span></div>
+      <div class="row"><button class="pill sm" data-ta="${k}">Change photo</button></div>
+      <div class="row"><span class="lab">Position</span><input type="range" min="0" max="100" value="${f}" data-tf="${k}" aria-label="Photo position for ${esc(label)}"></div></div>`; }).join('');
+}
 function renderHome(){
   const h = D.home;
+  $('#thumbs-cat').innerHTML = thumbCards(THUMBS);
+  $('#thumbs-svc').innerHTML = thumbCards(SVCTHUMBS);
   $('#banner').innerHTML = h.banner.map((b,i)=>`<div class="bn"><input data-b="${i}" value="${esc(b.text)}" placeholder="e.g. Complimentary shipping"><button class="ib" data-ba="up" data-n="${i}" ${i?'':'disabled'}>↑</button><button class="ib" data-ba="down" data-n="${i}" ${i<h.banner.length-1?'':'disabled'}>↓</button><button class="ib x" data-ba="x" data-n="${i}">✕</button></div>`).join('');
   $('#slides').innerHTML = h.slides.map((s,i)=>`
     <div class="slide">
@@ -519,6 +546,7 @@ function renderHome(){
 }
 $('#v-home').addEventListener('input', e => {
   const t=e.target, h=D.home;
+  if(t.dataset.tf){ const v=(h.thumbs[t.dataset.tf] ||= {}); v.focus=+t.value; t.closest('.th').querySelector('.tp').style.backgroundPosition=`center ${v.focus}%`; mark(); return; }
   if(t.dataset.b!=null) h.banner[+t.dataset.b].text=t.value;
   if(t.dataset.sl!=null){ const s=h.slides[+t.dataset.sl];
     if(t.dataset.f==='focus'){ s.focus=+t.value; t.closest('.slide').querySelector('.prev').style.backgroundPosition=`center ${s.focus}%`; }
@@ -527,6 +555,8 @@ $('#v-home').addEventListener('input', e => {
 });
 $('#v-home').addEventListener('click', async e => {
   const h=D.home, mv=(arr,i,j)=>{const [x]=arr.splice(i,1);arr.splice(j,0,x);};
+  const tb=e.target.closest('[data-ta]');
+  if(tb){ const [im]=await addImages(false); if(!im) return; const v=(h.thumbs[tb.dataset.ta] ||= {focus:50}); v.image=im; renderHome(); mark(); return; }
   const b=e.target.closest('[data-ba],[data-sa],#addban,#addslide'); if(!b) return;
   const n=+b.dataset.n;
   if(b.id==='addban'){ h.banner.push({text:''}); renderHome(); mark(); const ins=$('#banner').querySelectorAll('input'); ins[ins.length-1].focus(); return; }
