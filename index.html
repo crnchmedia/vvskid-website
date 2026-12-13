@@ -875,7 +875,7 @@ const WALAB={dropoff:'Request a drop-off',service:'Book a service',general:'Mess
 
 const slug=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'item';
 const seen={};
-const P=(PJ||[]).map(p=>({id:p.id||slug(p.name),cat:p.category,sub:p.style||undefined,tag:p.tag||'',name:p.name||'',
+const P=(PJ||[]).map(p=>({id:p.id||slug(p.name),newin:!!p.newin,cat:p.category,sub:p.style||undefined,tag:p.tag||'',name:p.name||'',
   img:(p.images||[]).filter(Boolean).map(x=>clean(x).replace(/^img\//,'')),d:p.description||'',
   opt:Object.fromEntries((p.options||[]).filter(o=>o&&o.label&&o.choices&&o.choices.length).map(o=>[o.label,o.choices])),
   sp:(p.specs||[]).filter(x=>x&&x.label).map(x=>[x.label,x.value||''])}))
@@ -941,7 +941,7 @@ show(0);kick();
 
 /* product cards */
 const cardHTML=p=>`<div class="card" data-id="${p.id}" data-cat="${p.cat}"><div class="ph"><div class="im" style="background-image:url(img/${p.img[0]})"></div>${p.cat==='custom'?'<span class="tag lab">Made to order</span>':'<span class="tag lab stock"><i></i>In stock</span>'}<span class="quick">View piece</span></div><div class="meta"><div class="nm">${p.name}</div><div class="pr">Price on request</div></div></div>`;
-document.getElementById('rail').innerHTML=['w14','c1','w9','w12','r1','c3','w1','w15','w2'].map(i=>cardHTML(byId[i])).join('');
+{const ni=P.filter(p=>p.newin);document.getElementById('rail').innerHTML=(ni.length?ni:P).slice(0,12).map(cardHTML).join('');}
 const GRP={watches:p=>p.cat==='watches',jewellery:p=>['chains','rings','bracelets','custom'].includes(p.cat),eyewear:p=>p.cat==='eyewear'};
 Object.entries(GRP).forEach(([g,f])=>document.getElementById('g-'+g).innerHTML=P.filter(f).map(p=>cardHTML(p).replace('data-cat=','data-sub="'+(p.sub||p.cat)+'" data-cat=')).join(''));
 document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openP(c.dataset.id);});

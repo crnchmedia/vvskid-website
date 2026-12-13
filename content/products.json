@@ -9,7 +9,8 @@
       "img/img-4049-mxl5c1os3bs.jpg"
     ],
     "options": [],
-    "specs": []
+    "specs": [],
+    "newin": true
   },
   {
     "id": "w1",
@@ -47,7 +48,8 @@
         "label": "Dial",
         "value": "Pavé, blue Arabic numerals"
       }
-    ]
+    ],
+    "newin": true
   },
   {
     "id": "w2",
@@ -77,7 +79,8 @@
         "label": "Markers",
         "value": "Marquise cut, teal"
       }
-    ]
+    ],
+    "newin": true
   },
   {
     "id": "w3",
@@ -107,7 +110,8 @@
         "label": "Markers",
         "value": "Baguette cut, violet"
       }
-    ]
+    ],
+    "newin": false
   },
   {
     "id": "w4",
@@ -137,7 +141,8 @@
         "label": "Dial",
         "value": "Pavé, blue Roman numerals"
       }
-    ]
+    ],
+    "newin": false
   },
   {
     "id": "w5",
@@ -167,7 +172,8 @@
         "label": "Markers",
         "value": "Baguette cut"
       }
-    ]
+    ],
+    "newin": false
   },
   {
     "id": "w6",
@@ -198,7 +204,8 @@
         "label": "Dial",
         "value": "Slate, diamond markers"
       }
-    ]
+    ],
+    "newin": false
   },
   {
     "id": "w7",
@@ -227,7 +234,8 @@
         "label": "Metal",
         "value": "Steel and rose gold"
       }
-    ]
+    ],
+    "newin": false
   },
   {
     "id": "w8",
@@ -257,7 +265,8 @@
         "label": "Bezel",
         "value": "Round brilliant, claw set"
       }
-    ]
+    ],
+    "newin": false
   },
   {
     "id": "w9",
@@ -288,7 +297,8 @@
         "label": "Metal",
         "value": "Rose gold"
       }
-    ]
+    ],
+    "newin": true
   },
   {
     "id": "w10",
@@ -317,7 +327,8 @@
         "label": "Metal",
         "value": "Rose gold"
       }
-    ]
+    ],
+    "newin": false
   },
   {
     "id": "w11",
@@ -347,7 +358,8 @@
         "label": "Dial",
         "value": "Blue, diamond markers"
       }
-    ]
+    ],
+    "newin": false
   },
   {
     "id": "w12",
@@ -378,7 +390,8 @@
         "label": "Stones",
         "value": "Baguette and round"
       }
-    ]
+    ],
+    "newin": true
   },
   {
     "id": "w13",
@@ -409,7 +422,8 @@
         "label": "Dial",
         "value": "Pavé, green Roman numerals"
       }
-    ]
+    ],
+    "newin": false
   },
   {
     "id": "w14",
@@ -440,7 +454,8 @@
         "label": "Dial",
         "value": "Pavé, baguette markers"
       }
-    ]
+    ],
+    "newin": true
   },
   {
     "id": "w15",
@@ -471,7 +486,8 @@
         "label": "Bezel",
         "value": "Large round brilliant"
       }
-    ]
+    ],
+    "newin": true
   },
   {
     "id": "w16",
@@ -497,7 +513,8 @@
         "label": "Dial",
         "value": "Pavé, Arabic numerals"
       }
-    ]
+    ],
+    "newin": false
   },
   {
     "id": "w17",
@@ -528,7 +545,8 @@
         "label": "Dial",
         "value": "Custom"
       }
-    ]
+    ],
+    "newin": false
   },
   {
     "id": "c1",
@@ -567,7 +585,8 @@
         "label": "Pendant",
         "value": "Baguette and round"
       }
-    ]
+    ],
+    "newin": true
   },
   {
     "id": "c2",
@@ -607,7 +626,8 @@
         "label": "Clasp",
         "value": "Diamond box clasp"
       }
-    ]
+    ],
+    "newin": false
   },
   {
     "id": "c3",
@@ -645,7 +665,8 @@
         "label": "Setting",
         "value": "Claw"
       }
-    ]
+    ],
+    "newin": true
   },
   {
     "id": "c4",
@@ -678,7 +699,8 @@
         "label": "Stones",
         "value": "Round, pear, marquise"
       }
-    ]
+    ],
+    "newin": false
   },
   {
     "id": "c5",
@@ -704,7 +726,8 @@
         "label": "Pieces",
         "value": "3"
       }
-    ]
+    ],
+    "newin": false
   },
   {
     "id": "r1",
@@ -744,7 +767,8 @@
         "label": "Setting",
         "value": "Claw, all the way round"
       }
-    ]
+    ],
+    "newin": true
   },
   {
     "id": "b1",
@@ -777,7 +801,8 @@
         "label": "Stones",
         "value": "Round brilliant"
       }
-    ]
+    ],
+    "newin": false
   },
   {
     "id": "b2",
@@ -811,7 +836,8 @@
         "label": "Stones",
         "value": "Pear and marquise"
       }
-    ]
+    ],
+    "newin": false
   },
   {
     "id": "b3",
@@ -837,7 +863,8 @@
         "label": "Stones",
         "value": "Round brilliant"
       }
-    ]
+    ],
+    "newin": false
   },
   {
     "id": "e1",
@@ -871,7 +898,8 @@
         "label": "Hardware",
         "value": "Diamond set"
       }
-    ]
+    ],
+    "newin": false
   },
   {
     "id": "e2",
@@ -905,7 +933,8 @@
         "label": "Hardware",
         "value": "Diamond set"
       }
-    ]
+    ],
+    "newin": false
   },
   {
     "id": "e3",
@@ -932,7 +961,8 @@
         "label": "Arms",
         "value": "Diamond set"
       }
-    ]
+    ],
+    "newin": false
   },
   {
     "id": "x1",
@@ -971,6 +1001,7 @@
         "label": "Setting",
         "value": "Mosaic"
       }
-    ]
+    ],
+    "newin": false
   }
 ]

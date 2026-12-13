@@ -32,6 +32,8 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .f>.lab{display:block;margin-bottom:8px}
 .hint{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.4}
 
+.tick{display:flex;align-items:center;gap:12px;background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px}
+.tick input{width:22px;height:22px;min-width:22px;padding:0;accent-color:#fff;cursor:pointer}
 /* help */
 .q{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#1d2a4d;color:#b9c8ff;font-size:12px;font-weight:700;letter-spacing:0;margin-left:8px;vertical-align:middle;flex:none}
 .q:hover,.q.on{background:var(--blue);color:#fff}
@@ -242,6 +244,7 @@ const HELP = {
   photos: 'Up to <b>12 photos</b> per product. Tap <b>Add photos</b> to upload from your phone or computer. The first photo is the main one on the card. Use the arrows to change the order and ✕ to remove one. Big photos are made smaller automatically so the site stays fast.',
   options: 'Choices the customer picks before messaging you on WhatsApp. Left box is the name (e.g. <b>Bracelet</b>), right box is the choices separated by commas (e.g. <b>Oyster, Jubilee</b>). The first choice is picked by default. Leave empty if there are no choices.',
   specs: 'The facts shown under "Details" on the product page. Left box is the detail (e.g. <b>Case</b>), right box is the value (e.g. <b>41mm</b>).',
+  newin: 'Ticked pieces appear in the <b>New In</b> row on the homepage (up to 12, in the order of your product list). New products are ticked automatically. Untick older pieces to make room.',
   arrange: '<b>Move up / Move down</b> changes where the piece sits on the website. <b>Duplicate</b> makes a copy so you can add a similar piece quickly. <b>Delete</b> removes it from the website once you publish.',
   banner: 'The short messages that rotate in the thin bar at the very top of the website, e.g. <b>Christmas orders now open</b>. Keep each one short. Use the arrows to change the order.',
   slides: 'The big photos at the top of the homepage, shown in this order. Each one needs a photo and a short caption. You can also add a video (MP4, max 10MB, ideally about 5MB and under 15 seconds). The photo shows while the video loads.',
@@ -398,7 +401,7 @@ function renderList(){
   Object.keys(CATS).forEach(cat=>{
     const rows = D.products.map((p,i)=>[p,i]).filter(([p])=>p.category===cat && (!q || (p.name+' '+p.description+' '+p.tag).toLowerCase().includes(q)));
     if(!rows.length) return;
-    html += `<div class="grp lab">${CATS[cat]} · ${rows.length}</div>` + rows.map(([p,i])=>`<button class="it${i===sel?' on':''}" data-i="${i}"><span class="th" style="background-image:url('${esc(src(p.images[0]))}')"></span><span><div class="nm">${esc(p.name||'Untitled product')}</div><div class="ct">${(()=>{const k=p.category==='watches'&&p.style?STYLES[p.style]:CATS[p.category];return (p.tag&&p.tag.toLowerCase()!==k.toLowerCase()?esc(p.tag)+' · ':'')+k;})()}</div></span></button>`).join('');
+    html += `<div class="grp lab">${CATS[cat]} · ${rows.length}</div>` + rows.map(([p,i])=>`<button class="it${i===sel?' on':''}" data-i="${i}"><span class="th" style="background-image:url('${esc(src(p.images[0]))}')"></span><span><div class="nm">${esc(p.name||'Untitled product')}</div><div class="ct">${p.newin?'New In · ':''}${(()=>{const k=p.category==='watches'&&p.style?STYLES[p.style]:CATS[p.category];return (p.tag&&p.tag.toLowerCase()!==k.toLowerCase()?esc(p.tag)+' · ':'')+k;})()}</div></span></button>`).join('');
   });
   $('#plist').innerHTML = html || '<div class="empty">No products found.</div>';
 }
@@ -410,7 +413,7 @@ function newId(cat){
   while(used.has(pre+n)) n++; return pre+n;
 }
 $('#newp').onclick = () => {
-  D.products.unshift({id:newId('watches'),name:'',category:'watches',style:'iced',tag:'New',description:'',images:[],options:[],specs:[]});
+  D.products.unshift({id:newId('watches'),name:'',category:'watches',style:'iced',tag:'New',newin:true,description:'',images:[],options:[],specs:[]});
   sel=0; $('#q').value=''; renderList(); renderEd(); mark(); $('#v-products').classList.add('editing'); scrollTo(0,0);
   setTimeout(()=>$('#ped [data-k=name]')?.focus(),50);
 };
@@ -426,6 +429,7 @@ function renderEd(){
       <div class="f"><span class="lr"><span class="lab">Category</span>${q('category')}</span>${hb('category')}<select data-k="category">${Object.entries(CATS).map(([v,l])=>`<option value="${v}"${p.category===v?' selected':''}>${l}</option>`).join('')}</select></div>
       ${p.category==='watches'?`<div class="f"><span class="lr"><span class="lab">Watch style</span>${q('style')}</span>${hb('style')}<select data-k="style">${Object.entries(STYLES).map(([v,l])=>`<option value="${v}"${p.style===v?' selected':''}>${l}</option>`).join('')}</select></div>`:'<div></div>'}
     </div>
+    <div class="f"><span class="lr"><span class="lab">Homepage</span>${q('newin')}</span>${hb('newin')}<label class="tick"><input type="checkbox" data-k="newin" ${p.newin?'checked':''}><span>Show in <b>New In</b> on the homepage</span></label></div>
     <div class="f"><span class="lr"><span class="lab">Label on the card</span>${q('tag')}</span>${hb('tag')}<input data-k="tag" value="${esc(p.tag)}" list="tags" placeholder="Optional, e.g. New"><datalist id="tags"><option>New</option><option>Signature</option><option>Best seller</option><option>Two-tone</option><option>Solid gold</option><option>Custom</option><option>Sold</option></datalist><div class="hint">Leave blank for no label.</div></div>
     <div class="f"><span class="lr"><span class="lab">Description</span>${q('description')}</span>${hb('description')}<textarea data-k="description" placeholder="One or two short sentences.">${esc(p.description)}</textarea></div>
 
@@ -457,6 +461,7 @@ function renderEd(){
 }
 $('#ped').addEventListener('input', e => {
   const p = D.products[sel]; if(!p) return; const t=e.target;
+  if(t.dataset.k==='newin'){ p.newin=t.checked; renderList(); mark(); return; }
   if(t.dataset.k){ p[t.dataset.k]=t.value;
     if(t.dataset.k==='category'){ if(t.value==='watches'){p.style=p.style||'iced';} else delete p.style; renderEd(); }
     if(t.dataset.k==='name') $('#ped h2').textContent = t.value || 'New product';
@@ -481,7 +486,7 @@ $('#ped').addEventListener('click', async e => {
   if(a==='spx') p.specs.splice(n,1);
   if(a==='up'){ mv(D.products,sel,sel-1); sel--; }
   if(a==='down'){ mv(D.products,sel,sel+1); sel++; }
-  if(a==='dup'){ const c=JSON.parse(JSON.stringify(p)); c.id=newId(c.category); c.name+=' (copy)'; D.products.splice(sel+1,0,c); sel++; }
+  if(a==='dup'){ const c=JSON.parse(JSON.stringify(p)); c.id=newId(c.category); c.newin=true; c.name+=' (copy)'; D.products.splice(sel+1,0,c); sel++; }
   if(a==='del'){ if(!confirm(`Delete “${p.name||'this product'}” from the website?`)) return; D.products.splice(sel,1); sel=-1; $('#v-products').classList.remove('editing'); }
   renderList(); renderEd(); mark();
   if(a==='optadd'||a==='spadd'){ const ins=$('#ped').querySelectorAll(a==='optadd'?'[data-o][data-f=label]':'[data-s][data-f=label]'); ins[ins.length-1]?.focus(); }

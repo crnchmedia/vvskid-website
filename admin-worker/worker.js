@@ -133,6 +133,7 @@ function cleanProducts(list) {
     o.category = CATS.includes(p.category) ? p.category : 'custom';
     if (o.category === 'watches' && STYLES.includes(p.style)) o.style = p.style;
     o.tag = str(p.tag, 30);
+    o.newin = p.newin === true;
     o.description = str(p.description, 1500);
     o.images = (Array.isArray(p.images) ? p.images : []).map(mediaPath).filter((x) => x && !x.endsWith('.mp4')).slice(0, 12);
     o.options = (Array.isArray(p.options) ? p.options : [])
