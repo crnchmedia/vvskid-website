@@ -1,5 +1,17 @@
 [
   {
+    "id": "w18",
+    "name": "TEST PRODUCT FROM ADMIN",
+    "category": "custom",
+    "tag": "New",
+    "description": "Custom",
+    "images": [
+      "img/img-4049-mxl5c1os3bs.jpg"
+    ],
+    "options": [],
+    "specs": []
+  },
+  {
     "id": "w1",
     "name": "Fully Diamond Set 41, Blue Arabic Dial",
     "category": "watches",
