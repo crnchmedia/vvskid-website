@@ -1,23 +1,11 @@
 [
   {
-    "id": "w18",
-    "name": "TEST PRODUCT FROM ADMIN",
-    "category": "custom",
-    "tag": "New",
-    "description": "Custom",
-    "images": [
-      "img/img-4049-mxl5c1os3bs.jpg"
-    ],
-    "options": [],
-    "specs": [],
-    "newin": true
-  },
-  {
     "id": "w1",
     "name": "Fully Diamond Set 41, Blue Arabic Dial",
     "category": "watches",
     "style": "iced",
     "tag": "Signature",
+    "newin": true,
     "description": "Fully mosaic set case and bracelet with a pavé dial and blue Arabic numerals.",
     "images": [
       "img/dj-blue-arabic.jpg",
@@ -48,8 +36,7 @@
         "label": "Dial",
         "value": "Pavé, blue Arabic numerals"
       }
-    ],
-    "newin": true
+    ]
   },
   {
     "id": "w2",
@@ -57,6 +44,7 @@
     "category": "watches",
     "style": "iced",
     "tag": "New",
+    "newin": true,
     "description": "Pavé dial with teal marquise hour markers. Fully set case and bracelet.",
     "images": [
       "img/dj-teal-marquise.jpg"
@@ -79,8 +67,7 @@
         "label": "Markers",
         "value": "Marquise cut, teal"
       }
-    ],
-    "newin": true
+    ]
   },
   {
     "id": "w3",
@@ -88,6 +75,7 @@
     "category": "watches",
     "style": "iced",
     "tag": "",
+    "newin": false,
     "description": "Violet baguette markers on a pavé dial, fully set case and bracelet.",
     "images": [
       "img/dj-violet.jpg"
@@ -110,8 +98,7 @@
         "label": "Markers",
         "value": "Baguette cut, violet"
       }
-    ],
-    "newin": false
+    ]
   },
   {
     "id": "w4",
@@ -119,6 +106,7 @@
     "category": "watches",
     "style": "iced",
     "tag": "",
+    "newin": false,
     "description": "Pavé dial with blue Roman numerals. Fully set case and Oyster bracelet.",
     "images": [
       "img/dj-blue-roman.jpg"
@@ -141,8 +129,7 @@
         "label": "Dial",
         "value": "Pavé, blue Roman numerals"
       }
-    ],
-    "newin": false
+    ]
   },
   {
     "id": "w5",
@@ -150,6 +137,7 @@
     "category": "watches",
     "style": "iced",
     "tag": "",
+    "newin": false,
     "description": "Baguette hour markers on a pavé dial with a fully set Jubilee bracelet.",
     "images": [
       "img/dj-jubilee-baguette.jpg"
@@ -172,8 +160,7 @@
         "label": "Markers",
         "value": "Baguette cut"
       }
-    ],
-    "newin": false
+    ]
   },
   {
     "id": "w6",
@@ -181,6 +168,7 @@
     "category": "watches",
     "style": "iced",
     "tag": "",
+    "newin": false,
     "description": "Factory slate dial with diamond markers, set in a fully diamond set case and bracelet.",
     "images": [
       "img/dj-grey-diamond.jpg",
@@ -204,8 +192,7 @@
         "label": "Dial",
         "value": "Slate, diamond markers"
       }
-    ],
-    "newin": false
+    ]
   },
   {
     "id": "w7",
@@ -213,6 +200,7 @@
     "category": "watches",
     "style": "twotone",
     "tag": "Two-tone",
+    "newin": false,
     "description": "Steel and rose gold, fully set, with a pavé dial and black Arabic numerals.",
     "images": [
       "img/dj-twotone-arabic.jpg"
@@ -234,8 +222,7 @@
         "label": "Metal",
         "value": "Steel and rose gold"
       }
-    ],
-    "newin": false
+    ]
   },
   {
     "id": "w8",
@@ -243,6 +230,7 @@
     "category": "watches",
     "style": "twotone",
     "tag": "",
+    "newin": false,
     "description": "Chocolate sunburst dial and Jubilee bracelet with a hand-set diamond bezel.",
     "images": [
       "img/dj-twotone-choc.jpg"
@@ -265,8 +253,7 @@
         "label": "Bezel",
         "value": "Round brilliant, claw set"
       }
-    ],
-    "newin": false
+    ]
   },
   {
     "id": "w9",
@@ -274,6 +261,7 @@
     "category": "watches",
     "style": "gold",
     "tag": "Solid gold",
+    "newin": true,
     "description": "Solid rose gold with a chocolate dial, baguette markers and the three-link bracelet.",
     "images": [
       "img/daydate-rose.jpg",
@@ -297,8 +285,7 @@
         "label": "Metal",
         "value": "Rose gold"
       }
-    ],
-    "newin": true
+    ]
   },
   {
     "id": "w10",
@@ -306,6 +293,7 @@
     "category": "watches",
     "style": "gold",
     "tag": "Solid gold",
+    "newin": false,
     "description": "Rose gold dual time with a chocolate dial and fluted bezel.",
     "images": [
       "img/skydweller-rose.jpg"
@@ -327,8 +315,7 @@
         "label": "Metal",
         "value": "Rose gold"
       }
-    ],
-    "newin": false
+    ]
   },
   {
     "id": "w11",
@@ -336,6 +323,7 @@
     "category": "watches",
     "style": "classic",
     "tag": "",
+    "newin": false,
     "description": "Blue sunburst dial with diamond markers, fluted bezel and Jubilee bracelet. Ready to wear or ice to order.",
     "images": [
       "img/dj-blue-fluted.jpg"
@@ -358,8 +346,7 @@
         "label": "Dial",
         "value": "Blue, diamond markers"
       }
-    ],
-    "newin": false
+    ]
   },
   {
     "id": "w12",
@@ -367,6 +354,7 @@
     "category": "watches",
     "style": "iced",
     "tag": "",
+    "newin": true,
     "description": "Square case with baguette and round stones throughout and a red Roman numeral dial.",
     "images": [
       "img/square-red.jpg",
@@ -390,8 +378,7 @@
         "label": "Stones",
         "value": "Baguette and round"
       }
-    ],
-    "newin": true
+    ]
   },
   {
     "id": "w13",
@@ -399,6 +386,7 @@
     "category": "watches",
     "style": "iced",
     "tag": "",
+    "newin": false,
     "description": "Square case, fully diamond set, with a green Roman numeral dial.",
     "images": [
       "img/square-green.jpg",
@@ -422,8 +410,7 @@
         "label": "Dial",
         "value": "Pavé, green Roman numerals"
       }
-    ],
-    "newin": false
+    ]
   },
   {
     "id": "w14",
@@ -431,6 +418,7 @@
     "category": "watches",
     "style": "iced",
     "tag": "Signature",
+    "newin": true,
     "description": "Octagonal case with a full baguette bezel and a fully set bracelet.",
     "images": [
       "img/octagon-pair.jpg",
@@ -454,8 +442,7 @@
         "label": "Dial",
         "value": "Pavé, baguette markers"
       }
-    ],
-    "newin": true
+    ]
   },
   {
     "id": "w15",
@@ -463,6 +450,7 @@
     "category": "watches",
     "style": "twotone",
     "tag": "Two-tone",
+    "newin": true,
     "description": "Rose gold bezel set with large round stones, rose pavé dial and a two-tone diamond set bracelet.",
     "images": [
       "img/octagon-rose.jpg",
@@ -486,8 +474,7 @@
         "label": "Bezel",
         "value": "Large round brilliant"
       }
-    ],
-    "newin": true
+    ]
   },
   {
     "id": "w16",
@@ -495,6 +482,7 @@
     "category": "watches",
     "style": "iced",
     "tag": "",
+    "newin": false,
     "description": "Fully mosaic set octagon with a pavé dial and black Arabic numerals.",
     "images": [
       "img/octagon-arabic.jpg"
@@ -513,8 +501,7 @@
         "label": "Dial",
         "value": "Pavé, Arabic numerals"
       }
-    ],
-    "newin": false
+    ]
   },
   {
     "id": "w17",
@@ -522,6 +509,7 @@
     "category": "watches",
     "style": "iced",
     "tag": "Custom dial",
+    "newin": false,
     "description": "Diamond set bezel, turquoise dial and yellow accents. A one-off custom colourway.",
     "images": [
       "img/watch-octagon.jpg"
@@ -545,14 +533,14 @@
         "label": "Dial",
         "value": "Custom"
       }
-    ],
-    "newin": false
+    ]
   },
   {
     "id": "c1",
     "name": "Diamond Set Cuban Link and Pendant Set",
     "category": "chains",
     "tag": "Best seller",
+    "newin": true,
     "description": "Heavy diamond set Cuban link with a baguette pendant on a tennis chain. Buy as a set or separately.",
     "images": [
       "img/cuban-pendant-set.jpg",
@@ -585,14 +573,14 @@
         "label": "Pendant",
         "value": "Baguette and round"
       }
-    ],
-    "newin": true
+    ]
   },
   {
     "id": "c2",
     "name": "Diamond Set Cuban Link, 18mm",
     "category": "chains",
     "tag": "",
+    "newin": false,
     "description": "Solid Cuban link, fully set with a diamond box clasp.",
     "images": [
       "img/cuban-bust.jpg",
@@ -626,14 +614,14 @@
         "label": "Clasp",
         "value": "Diamond box clasp"
       }
-    ],
-    "newin": false
+    ]
   },
   {
     "id": "c3",
     "name": "Rose Gold Tennis Chain, Pear Stations",
     "category": "chains",
     "tag": "New",
+    "newin": true,
     "description": "Graduated round brilliants with pear cut stations, set in rose gold.",
     "images": [
       "img/tennis-rose-tray.jpg",
@@ -665,14 +653,14 @@
         "label": "Setting",
         "value": "Claw"
       }
-    ],
-    "newin": true
+    ]
   },
   {
     "id": "c4",
     "name": "Mixed Cut Tennis Chain",
     "category": "chains",
     "tag": "",
+    "newin": false,
     "description": "Round, pear and marquise stones in one line. White gold.",
     "images": [
       "img/tennis-white-tray.jpg"
@@ -699,14 +687,14 @@
         "label": "Stones",
         "value": "Round, pear, marquise"
       }
-    ],
-    "newin": false
+    ]
   },
   {
     "id": "c5",
     "name": "Cuban and Tennis Stack",
     "category": "chains",
     "tag": "",
+    "newin": false,
     "description": "A Cuban link layered with tennis chains.",
     "images": [
       "img/chain-stack.jpg"
@@ -726,14 +714,14 @@
         "label": "Pieces",
         "value": "3"
       }
-    ],
-    "newin": false
+    ]
   },
   {
     "id": "r1",
     "name": "Eternity Band Stack",
     "category": "rings",
     "tag": "New",
+    "newin": true,
     "description": "Large round brilliant eternity bands in white and rose gold. Wear one or stack all three.",
     "images": [
       "img/rings-stack.jpg",
@@ -767,14 +755,14 @@
         "label": "Setting",
         "value": "Claw, all the way round"
       }
-    ],
-    "newin": true
+    ]
   },
   {
     "id": "b1",
     "name": "Rose Gold Flower Link Bracelet",
     "category": "bracelets",
     "tag": "",
+    "newin": false,
     "description": "Open flower links set with round brilliants in rose gold.",
     "images": [
       "img/daydate-rose-wrist.jpg"
@@ -801,14 +789,14 @@
         "label": "Stones",
         "value": "Round brilliant"
       }
-    ],
-    "newin": false
+    ]
   },
   {
     "id": "b2",
     "name": "Clover Link Bracelet",
     "category": "bracelets",
     "tag": "",
+    "newin": false,
     "description": "Pear and marquise links with clover stations.",
     "images": [
       "img/clover-bracelet.jpg"
@@ -836,14 +824,14 @@
         "label": "Stones",
         "value": "Pear and marquise"
       }
-    ],
-    "newin": false
+    ]
   },
   {
     "id": "b3",
     "name": "Diamond Set Safety Pin Link Bracelet",
     "category": "bracelets",
     "tag": "",
+    "newin": false,
     "description": "Oversized safety pin links, fully set. Shown stacked with a baguette tennis bracelet.",
     "images": [
       "img/octagon-wrist.jpg"
@@ -863,14 +851,14 @@
         "label": "Stones",
         "value": "Round brilliant"
       }
-    ],
-    "newin": false
+    ]
   },
   {
     "id": "e1",
     "name": "Diamond Rimless Frames, Wood",
     "category": "eyewear",
     "tag": "",
+    "newin": false,
     "description": "Rimless frames with diamond set hardware and wooden arms.",
     "images": [
       "img/frames-red.jpg",
@@ -898,14 +886,14 @@
         "label": "Hardware",
         "value": "Diamond set"
       }
-    ],
-    "newin": false
+    ]
   },
   {
     "id": "e2",
     "name": "Diamond Rimless Frames, Clear",
     "category": "eyewear",
     "tag": "",
+    "newin": false,
     "description": "Clear lenses, diamond set hinges and bridge.",
     "images": [
       "img/frames-clear.jpg",
@@ -933,14 +921,14 @@
         "label": "Hardware",
         "value": "Diamond set"
       }
-    ],
-    "newin": false
+    ]
   },
   {
     "id": "e3",
     "name": "Diamond Set Arm Rimless Frames",
     "category": "eyewear",
     "tag": "New",
+    "newin": false,
     "description": "Rimless frames with fully diamond set arms and hinges.",
     "images": [
       "img/frames-iced.jpg",
@@ -961,14 +949,14 @@
         "label": "Arms",
         "value": "Diamond set"
       }
-    ],
-    "newin": false
+    ]
   },
   {
     "id": "x1",
     "name": "VVSKID Custom Pendant",
     "category": "custom",
     "tag": "Custom",
+    "newin": false,
     "description": "Your vision, brought to reality. Designed with you and set to order.",
     "images": [
       "img/custom-vvs-pendant.jpg",
@@ -1001,7 +989,6 @@
         "label": "Setting",
         "value": "Mosaic"
       }
-    ],
-    "newin": false
+    ]
   }
 ]
