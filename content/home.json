@@ -80,5 +80,19 @@
       "image": "img/dj-blue-fluted.jpg",
       "focus": 47
     }
-  }
+  },
+  "hours": [
+    {
+      "days": "Monday – Friday",
+      "time": "10am – 6pm"
+    },
+    {
+      "days": "Saturday",
+      "time": "By appointment"
+    },
+    {
+      "days": "Sunday",
+      "time": "By appointment"
+    }
+  ]
 }

@@ -750,7 +750,7 @@ footer.ft{border-top:1px solid var(--ln);padding:44px 40px 0;max-width:1440px;ma
 </section>
 <section data-view="visit" id="visit" class="visit view">
   <div class="rv"><div class="stamp" style="margin-bottom:22px">©VVS KID * VISIT</div><div class="big">32 The Arcade,<br>Hatton Garden</div><p class="mut" style="margin-top:14px">London EC1N 8JR, United Kingdom</p></div>
-  <div class="rv"><h4 class="lab mut">Opening hours</h4><ul class="hrs"><li><span>Monday – Friday</span><span>10am – 6pm</span></li><li><span>Saturday</span><span>By appointment</span></li><li><span>Sunday</span><span>By appointment</span></li></ul></div>
+  <div class="rv"><h4 class="lab mut">Opening hours</h4><ul class="hrs" id="hrs-visit"><li><span>Monday – Friday</span><span>10am – 6pm</span></li><li><span>Saturday</span><span>By appointment</span></li><li><span>Sunday</span><span>By appointment</span></li></ul></div>
   <div class="rv"><h4 class="lab mut">Contact</h4><p><a href="tel:+447392765858">07392 765858</a><br><a href="mailto:info@vvskid.com">info@vvskid.com</a><br><a class="at" href="https://instagram.com/vvskidjewellers" target="_blank" rel="noopener">@vvskidjewellers</a></p><div style="margin-top:26px"><a class="pill wa" data-wa="visit"></a></div></div>
 </section>
 
@@ -759,7 +759,7 @@ footer.ft{border-top:1px solid var(--ln);padding:44px 40px 0;max-width:1440px;ma
     <div class="fbrand"><img class="fwm" src="img/vvs-kid-wordmark-white.svg" alt="VVSKID"><div class="fsc">Diamonds are Forever</div></div>
     <div class="fcols">
     <div><div class="lab mut">Visit</div><p>32 The Arcade<br>Hatton Garden, London</p></div>
-    <div><div class="lab mut">Opening hours</div><p>Mon – Fri &nbsp;10am – 6pm<br>Sat – Sun &nbsp;By appointment</p></div>
+    <div><div class="lab mut">Opening hours</div><p id="hrs-foot">Mon – Fri &nbsp;10am – 6pm<br>Sat – Sun &nbsp;By appointment</p></div>
     <div><div class="lab mut">Contact</div><p><a href="tel:+447392765858">07392 765858</a><br><a href="mailto:info@vvskid.com">info@vvskid.com</a><br><a class="at" href="https://instagram.com/vvskidjewellers" target="_blank" rel="noopener">@vvskidjewellers</a></p></div>
   </div>
   </div>
@@ -865,6 +865,9 @@ if(HJ){
     hero.insertAdjacentHTML('afterbegin',sl.map((x,i)=>{const im=esc(clean(x.image)),f=Math.max(0,Math.min(100,+x.focus||50));
       return `<div class="slide${i?'':' on'}" data-h="${esc(esc(x.caption||''))}|"><div class="im" style="background-image:url(${im});background-position:center ${f}%"></div>${x.video?`<video class="im vid" src="${esc(clean(x.video))}" poster="${im}" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>`:''}</div>`;}).join(''));
     document.getElementById('hh').innerHTML=`<span class="tt">${esc(sl[0].caption||'')}</span>`;}
+  const hr=(HJ.hours||[]).filter(x=>x&&x.days&&x.time);
+  if(hr.length){document.getElementById('hrs-visit').innerHTML=hr.map(x=>`<li><span>${esc(x.days)}</span><span>${esc(x.time)}</span></li>`).join('');
+    document.getElementById('hrs-foot').innerHTML=hr.map(x=>`${esc(x.days)} &nbsp;${esc(x.time)}`).join('<br>');}
   const th=HJ.thumbs||{};
   Object.entries(th).forEach(([k,v])=>{if(!v||!v.image)return;const f=Math.max(0,Math.min(100,+v.focus||50));
     document.querySelectorAll(`[data-th="${k}"]`).forEach(el=>{el.style.backgroundImage=`url("${clean(v.image).replace(/"/g,'')}")`;el.style.backgroundPosition=`center ${f}%`;});});
