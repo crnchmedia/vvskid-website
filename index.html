@@ -961,7 +961,7 @@ function setLead(g,v){const el=document.getElementById('lead-'+g);const t=LEADS[
 function filt(g,v){setLead(g,v);document.querySelectorAll(`.chip[data-g="${g}"]`).forEach(c=>c.classList.toggle('on',c.dataset.v===v));
   document.querySelectorAll(`#g-${g} .card`).forEach(c=>c.classList.toggle('hide',!(v==='all'||c.dataset.sub===v)));}
 document.querySelectorAll('.chip[data-g]').forEach(c=>c.onclick=()=>filt(c.dataset.g,c.dataset.v));
-const ROUTE={iced:['watches','iced'],twotone:['watches','twotone'],gold:['watches','gold'],classic:['watches','classic'],watches:['watches','all'],jewellery:['jewellery','all'],chains:['jewellery','chains'],rings:['jewellery','rings'],bracelets:['jewellery','bracelets'],eyewear:['eyewear','all']};
+const ROUTE={iced:['watches','iced'],twotone:['watches','twotone'],gold:['watches','gold'],classic:['watches','classic'],watches:['watches','all'],jewellery:['jewellery','all'],chains:['jewellery','chains'],rings:['jewellery','rings'],bracelets:['jewellery','bracelets'],custom:['jewellery','custom'],eyewear:['eyewear','all']};
 document.querySelectorAll('a[data-f]').forEach(a=>{const r=ROUTE[a.dataset.f];if(!r)return;a.href='#'+r[0];a.addEventListener('click',()=>filt(r[0],r[1]));});
 /* bag state */
 let bag=[];try{bag=JSON.parse(localStorage.getItem('vvsbag')||'[]').filter(b=>b&&byId[b.id])}catch(e){}
