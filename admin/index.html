@@ -181,7 +181,7 @@ input[type=range]{padding:0;height:4px;border:0;background:#333;accent-color:#ff
 <section id="app" class="hide">
   <header>
     <img src="../img/vvs-kid-wordmark-white.svg" alt="VVSKID">
-    <nav class="tabs"><button class="tab on" data-tab="products">Products</button><button class="tab" data-tab="home">Homepage</button></nav>
+    <nav class="tabs"><button class="tab on" data-tab="products">Products</button><button class="tab" data-tab="home">Homepage</button><button class="tab" data-tab="thumbs">Thumbnails</button></nav>
     <div class="sp"></div>
     <span id="status">All changes live</span>
     <span id="pubwrap"><button class="pill w" id="pub" disabled>Publish changes</button></span>
@@ -197,6 +197,17 @@ input[type=range]{padding:0;height:4px;border:0;background:#333;accent-color:#ff
       </aside>
       <div class="ed" id="ped"><div class="empty">Pick a product to edit, or add a new one.</div></div>
     </div>
+    <div id="v-thumbs" class="hide">
+      <p class="hint" style="font-size:15px;margin:0 0 18px">The photos for each category and the Services page. Tap <b style="color:#fff">Change photo</b>, slide <b style="color:#fff">Position</b> to choose what stays in view, then <b style="color:#fff">Publish changes</b>.</p>
+      <div class="ed">
+        <h2 class="lr" style="margin-bottom:22px">Category photos<button class="q" data-q="thumbs" type="button">?</button></h2><div class="help" data-h="thumbs"></div>
+        <div class="thg" id="thumbs-cat"></div>
+      </div>
+      <div class="ed" style="margin-top:24px">
+        <h2 class="lr" style="margin-bottom:22px">Services photos<button class="q" data-q="svcthumbs" type="button">?</button></h2><div class="help" data-h="svcthumbs"></div>
+        <div class="thg" id="thumbs-svc"></div>
+      </div>
+    </div>
     <div id="v-home" class="hide">
       <div class="ed" style="margin-bottom:24px">
         <h2 class="lr" style="margin-bottom:22px">Top banner<button class="q" data-q="banner" type="button">?</button></h2><div class="help" data-h="banner"></div>
@@ -210,14 +221,7 @@ input[type=range]{padding:0;height:4px;border:0;background:#333;accent-color:#ff
         <div id="slides"></div>
         <button class="pill sm" id="addslide">+ Add slide</button>
       </div>
-      <div class="ed" style="margin-top:24px">
-        <h2 class="lr" style="margin-bottom:22px">Category photos<button class="q" data-q="thumbs" type="button">?</button></h2><div class="help" data-h="thumbs"></div>
-        <div class="thg" id="thumbs-cat"></div>
-      </div>
-      <div class="ed" style="margin-top:24px">
-        <h2 class="lr" style="margin-bottom:22px">Services photos<button class="q" data-q="svcthumbs" type="button">?</button></h2><div class="help" data-h="svcthumbs"></div>
-        <div class="thg" id="thumbs-svc"></div>
-      </div>
+
     </div>
   </main>
 </section>
@@ -229,7 +233,7 @@ input[type=range]{padding:0;height:4px;border:0;background:#333;accent-color:#ff
   <h3>How your dashboard works</h3>
   <p class="hint" style="font-size:14px">Four steps. You can open this again any time with the <b style="color:#fff">? Help</b> button.</p>
   <ol>
-    <li><span><b>Pick what to change.</b> Use <b>Products</b> for your pieces, or <b>Homepage</b> for the big slideshow and the top banner.</span></li>
+    <li><span><b>Pick what to change.</b> Use <b>Products</b> for your pieces, <b>Homepage</b> for the big slideshow and the top banner, or <b>Thumbnails</b> for the category and Services photos.</span></li>
     <li><span><b>Make your changes.</b> Tap a product to edit it, or <b>+ New</b> to add one. Tap any blue <b style="color:#b9c8ff">?</b> for a quick explanation.</span></li>
     <li><span><b>Press Publish changes.</b> Nothing goes on the website until you do, so you can't break anything by trying things out.</span></li>
     <li><span><b>Check the website.</b> Changes show within a minute or two. Refresh the page if you don't see them yet.</span></li>
@@ -362,6 +366,7 @@ document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
   $('#v-products').classList.toggle('hide', t.dataset.tab!=='products');
   $('#v-home').classList.toggle('hide', t.dataset.tab!=='home');
+  $('#v-thumbs').classList.toggle('hide', t.dataset.tab!=='thumbs');
   scrollTo(0,0);
 });
 $('#mb').onclick = e => { e.stopPropagation(); $('#dd').classList.toggle('hide'); };
@@ -546,7 +551,6 @@ function renderHome(){
 }
 $('#v-home').addEventListener('input', e => {
   const t=e.target, h=D.home;
-  if(t.dataset.tf){ const v=(h.thumbs[t.dataset.tf] ||= {}); v.focus=+t.value; t.closest('.th').querySelector('.tp').style.backgroundPosition=`center ${v.focus}%`; mark(); return; }
   if(t.dataset.b!=null) h.banner[+t.dataset.b].text=t.value;
   if(t.dataset.sl!=null){ const s=h.slides[+t.dataset.sl];
     if(t.dataset.f==='focus'){ s.focus=+t.value; t.closest('.slide').querySelector('.prev').style.backgroundPosition=`center ${s.focus}%`; }
@@ -555,8 +559,6 @@ $('#v-home').addEventListener('input', e => {
 });
 $('#v-home').addEventListener('click', async e => {
   const h=D.home, mv=(arr,i,j)=>{const [x]=arr.splice(i,1);arr.splice(j,0,x);};
-  const tb=e.target.closest('[data-ta]');
-  if(tb){ const [im]=await addImages(false); if(!im) return; const v=(h.thumbs[tb.dataset.ta] ||= {focus:50}); v.image=im; renderHome(); mark(); return; }
   const b=e.target.closest('[data-ba],[data-sa],#addban,#addslide'); if(!b) return;
   const n=+b.dataset.n;
   if(b.id==='addban'){ h.banner.push({text:''}); renderHome(); mark(); const ins=$('#banner').querySelectorAll('input'); ins[ins.length-1].focus(); return; }
@@ -573,6 +575,15 @@ $('#v-home').addEventListener('click', async e => {
     if(a==='x'){ if(h.slides.length<2) return toast('Keep at least one slide.',true); if(!confirm('Delete this slide?')) return; h.slides.splice(n,1); }
   }
   renderHome(); mark();
+});
+
+$('#v-thumbs').addEventListener('input', e => {
+  const t=e.target; if(!t.dataset.tf) return; const h=D.home;
+  const v=(h.thumbs[t.dataset.tf] ||= {}); v.focus=+t.value; t.closest('.th').querySelector('.tp').style.backgroundPosition=`center ${v.focus}%`; mark();
+});
+$('#v-thumbs').addEventListener('click', async e => {
+  const tb=e.target.closest('[data-ta]'); if(!tb) return; const h=D.home;
+  const [im]=await addImages(false); if(!im) return; const v=(h.thumbs[tb.dataset.ta] ||= {focus:50}); v.image=im; renderHome(); mark();
 });
 
 /* ---------- publish ---------- */
