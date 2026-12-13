@@ -40,6 +40,9 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .th .tp .nm{position:absolute;left:10px;bottom:10px;background:#000;color:#fff;font-weight:700;font-size:13px;text-transform:uppercase;padding:5px 9px;border-radius:6px}
 .th .row{display:flex;align-items:center;gap:10px;margin-top:12px}
 .th input[type=range]{flex:1}
+.hr{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:8px;align-items:center}
+.hr .hb{display:flex;gap:6px}
+@media(max-width:860px){.hr{grid-template-columns:1fr;background:var(--p2);border:1px solid var(--ln);border-radius:14px;padding:10px}.hr input{background:var(--bg)}.hr .hb{justify-content:flex-end}}
 /* help */
 .q{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#1d2a4d;color:#b9c8ff;font-size:12px;font-weight:700;letter-spacing:0;margin-left:8px;vertical-align:middle;flex:none}
 .q:hover,.q.on{background:var(--blue);color:#fff}
@@ -139,7 +142,7 @@ input[type=range]{padding:0;height:4px;border:0;background:#333;accent-color:#ff
 @media(max-width:860px){
  header{flex-wrap:wrap;padding:10px 14px}
  .tabs{order:3;width:100%;margin:0}
- .tab{flex:1}
+ .tab{flex:1;padding:0 4px;font-size:10.5px;letter-spacing:.06em}
  main{padding:16px 14px 160px}
  .pg{grid-template-columns:1fr}
  .list{position:static;max-height:none}
@@ -181,7 +184,7 @@ input[type=range]{padding:0;height:4px;border:0;background:#333;accent-color:#ff
 <section id="app" class="hide">
   <header>
     <img src="../img/vvs-kid-wordmark-white.svg" alt="VVSKID">
-    <nav class="tabs"><button class="tab on" data-tab="products">Products</button><button class="tab" data-tab="home">Homepage</button><button class="tab" data-tab="thumbs">Thumbnails</button></nav>
+    <nav class="tabs"><button class="tab on" data-tab="products">Products</button><button class="tab" data-tab="home">Homepage</button><button class="tab" data-tab="thumbs">Thumbnails</button><button class="tab" data-tab="info">Shop info</button></nav>
     <div class="sp"></div>
     <span id="status">All changes live</span>
     <span id="pubwrap"><button class="pill w" id="pub" disabled>Publish changes</button></span>
@@ -208,6 +211,29 @@ input[type=range]{padding:0;height:4px;border:0;background:#333;accent-color:#ff
         <div class="thg" id="thumbs-svc"></div>
       </div>
     </div>
+    <div id="v-info" class="hide">
+      <p class="hint" style="font-size:15px;margin:0 0 18px">Your shop details. They update everywhere on the website at once. Change what you need, then <b style="color:#fff">Publish changes</b>.</p>
+      <div class="ed" style="margin-bottom:24px">
+        <h2 class="lr" style="margin-bottom:22px">Opening hours<button class="q" data-q="hours" type="button">?</button></h2><div class="help" data-h="hours"></div>
+        <div id="hours"></div>
+        <button class="addrow" id="addhr">+ Add line</button>
+      </div>
+      <div class="ed" style="margin-bottom:24px">
+        <h2 class="lr" style="margin-bottom:22px">Contact<button class="q" data-q="contact" type="button">?</button></h2><div class="help" data-h="contact"></div>
+        <div class="f"><span class="lr"><span class="lab">WhatsApp number</span></span><input data-i="whatsapp" inputmode="tel" placeholder="e.g. 07392 765858"><div class="hint">Every WhatsApp button and order on the site goes to this number.</div></div>
+        <div class="f"><span class="lab" style="display:block;margin-bottom:8px">Phone number</span><input data-i="phone" inputmode="tel" placeholder="e.g. 07392 765858"><div class="hint">Shown on the Visit page and in the footer.</div></div>
+        <div class="f"><span class="lab" style="display:block;margin-bottom:8px">Email</span><input data-i="email" type="email" inputmode="email" placeholder="e.g. info@vvskid.com"></div>
+      </div>
+      <div class="ed">
+        <h2 class="lr" style="margin-bottom:22px">Social media<button class="q" data-q="socials" type="button">?</button></h2><div class="help" data-h="socials"></div>
+        <div class="row2">
+          <div class="f"><span class="lab" style="display:block;margin-bottom:8px">Instagram</span><input data-i="instagram" placeholder="username, without @"></div>
+          <div class="f"><span class="lab" style="display:block;margin-bottom:8px">Snapchat</span><input data-i="snapchat" placeholder="username"></div>
+          <div class="f"><span class="lab" style="display:block;margin-bottom:8px">TikTok</span><input data-i="tiktok" placeholder="username"></div>
+          <div class="f"><span class="lab" style="display:block;margin-bottom:8px">X (Twitter)</span><input data-i="x" placeholder="username"></div>
+        </div>
+      </div>
+    </div>
     <div id="v-home" class="hide">
       <div class="ed" style="margin-bottom:24px">
         <h2 class="lr" style="margin-bottom:22px">Top banner<button class="q" data-q="banner" type="button">?</button></h2><div class="help" data-h="banner"></div>
@@ -215,6 +241,7 @@ input[type=range]{padding:0;height:4px;border:0;background:#333;accent-color:#ff
         <div id="banner"></div>
         <button class="addrow" id="addban">+ Add message</button>
       </div>
+
       <div class="ed">
         <h2 class="lr" style="margin-bottom:22px">Hero slideshow<button class="q" data-q="slides" type="button">?</button></h2><div class="help" data-h="slides"></div>
         <p class="hint" style="margin:-12px 0 18px">The big photos at the top of the homepage, in this order. Keep captions short and plain. Say “diamond set”, never “iced”.</p>
@@ -233,7 +260,7 @@ input[type=range]{padding:0;height:4px;border:0;background:#333;accent-color:#ff
   <h3>How your dashboard works</h3>
   <p class="hint" style="font-size:14px">Four steps. You can open this again any time with the <b style="color:#fff">? Help</b> button.</p>
   <ol>
-    <li><span><b>Pick what to change.</b> Use <b>Products</b> for your pieces, <b>Homepage</b> for the big slideshow and the top banner, or <b>Thumbnails</b> for the category and Services photos.</span></li>
+    <li><span><b>Pick what to change.</b> Use <b>Products</b> for your pieces, <b>Homepage</b> for the big slideshow and the top banner, <b>Thumbnails</b> for the category and Services photos, or <b>Shop info</b> for opening hours, WhatsApp, phone, email and socials.</span></li>
     <li><span><b>Make your changes.</b> Tap a product to edit it, or <b>+ New</b> to add one. Tap any blue <b style="color:#b9c8ff">?</b> for a quick explanation.</span></li>
     <li><span><b>Press Publish changes.</b> Nothing goes on the website until you do, so you can't break anything by trying things out.</span></li>
     <li><span><b>Check the website.</b> Changes show within a minute or two. Refresh the page if you don't see them yet.</span></li>
@@ -265,6 +292,9 @@ const HELP = {
   newin: 'Ticked pieces appear in the <b>New In</b> row on the homepage (up to 12, in the order of your product list). New products are ticked automatically. Untick older pieces to make room.',
   thumbs: 'The photo for each category. It shows on the big tile in <b>The Collection</b> and on the small round button in the bar under the slideshow. Tap <b>Change photo</b>, then slide to choose which part stays in view.',
   svcthumbs: 'The photos at the top of the <b>Custom Pieces</b> and <b>Polish and Service</b> boxes on the Services page.',
+  contact: 'The <b>WhatsApp number</b> is where every WhatsApp button and bag order goes, so double-check it. A UK mobile like 07392 765858 is fine. The <b>phone</b> and <b>email</b> show on the Visit page and in the footer.',
+  socials: 'Just the username, e.g. <b>vvskidjewellers</b>. The website builds the links. Leave one blank to hide that icon.',
+  hours: 'Shown on the <b>Visit</b> page and in the website footer. Left box is the day or days (e.g. <b>Monday – Friday</b>), right box is the time (e.g. <b>10am – 6pm</b> or <b>By appointment</b>). For a one-off like Christmas, add a line such as <b>24 December</b> / <b>Closed</b>, and remove it afterwards.',
   arrange: '<b>Move up / Move down</b> changes where the piece sits on the website. <b>Duplicate</b> makes a copy so you can add a similar piece quickly. <b>Delete</b> removes it from the website once you publish.',
   banner: 'The short messages that rotate in the thin bar at the very top of the website, e.g. <b>Christmas orders now open</b>. Keep each one short. Use the arrows to change the order.',
   slides: 'The big photos at the top of the homepage, shown in this order. Each one needs a photo and a short caption. You can also add a video (MP4, max 10MB, ideally about 5MB and under 15 seconds). The photo shows while the video loads.',
@@ -367,6 +397,7 @@ document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
   $('#v-products').classList.toggle('hide', t.dataset.tab!=='products');
   $('#v-home').classList.toggle('hide', t.dataset.tab!=='home');
   $('#v-thumbs').classList.toggle('hide', t.dataset.tab!=='thumbs');
+  $('#v-info').classList.toggle('hide', t.dataset.tab!=='info');
   scrollTo(0,0);
 });
 $('#mb').onclick = e => { e.stopPropagation(); $('#dd').classList.toggle('hide'); };
@@ -525,6 +556,10 @@ function thumbCards(list){
 }
 function renderHome(){
   const h = D.home;
+  if(!h.hours) h.hours=[];
+  if(!h.info) h.info={};
+  document.querySelectorAll('#v-info [data-i]').forEach(el=>{ el.value = h.info[el.dataset.i] || ''; });
+  $('#hours').innerHTML = h.hours.map((x,i)=>`<div class="hr"><input data-hr="${i}" data-f="days" value="${esc(x.days)}" placeholder="e.g. Monday – Friday"><input data-hr="${i}" data-f="time" value="${esc(x.time)}" placeholder="e.g. 10am – 6pm"><span class="hb"><button class="ib" data-ha="up" data-n="${i}" ${i?'':'disabled'} aria-label="Move up">↑</button><button class="ib" data-ha="down" data-n="${i}" ${i<h.hours.length-1?'':'disabled'} aria-label="Move down">↓</button><button class="ib x" data-ha="x" data-n="${i}" aria-label="Remove">✕</button></span></div>`).join('');
   $('#thumbs-cat').innerHTML = thumbCards(THUMBS);
   $('#thumbs-svc').innerHTML = thumbCards(SVCTHUMBS);
   $('#banner').innerHTML = h.banner.map((b,i)=>`<div class="bn"><input data-b="${i}" value="${esc(b.text)}" placeholder="e.g. Complimentary shipping"><button class="ib" data-ba="up" data-n="${i}" ${i?'':'disabled'}>↑</button><button class="ib" data-ba="down" data-n="${i}" ${i<h.banner.length-1?'':'disabled'}>↓</button><button class="ib x" data-ba="x" data-n="${i}">✕</button></div>`).join('');
@@ -586,6 +621,21 @@ $('#v-thumbs').addEventListener('click', async e => {
   const [im]=await addImages(false); if(!im) return; const v=(h.thumbs[tb.dataset.ta] ||= {focus:50}); v.image=im; renderHome(); mark();
 });
 
+$('#v-info').addEventListener('input', e => {
+  const t=e.target, h=D.home;
+  if(t.dataset.hr!=null) h.hours[+t.dataset.hr][t.dataset.f]=t.value;
+  if(t.dataset.i) h.info[t.dataset.i]=t.value.trim();
+  mark();
+});
+$('#v-info').addEventListener('click', e => {
+  const h=D.home, mv=(arr,i,j)=>{const [x]=arr.splice(i,1);arr.splice(j,0,x);};
+  const hb=e.target.closest('[data-ha],#addhr'); if(!hb) return;
+  if(hb.id==='addhr'){ h.hours.push({days:'',time:''}); renderHome(); mark(); const ins=$('#hours').querySelectorAll('[data-f=days]'); ins[ins.length-1].focus(); return; }
+  const n=+hb.dataset.n, a=hb.dataset.ha;
+  if(a==='up')mv(h.hours,n,n-1); if(a==='down')mv(h.hours,n,n+1); if(a==='x')h.hours.splice(n,1);
+  renderHome(); mark();
+});
+
 /* ---------- publish ---------- */
 function check(){
   for(const p of D.products){
@@ -594,6 +644,8 @@ function check(){
     if(!p.description.trim()) return `“${p.name}” needs a description.`;
   }
   if(D.home.slides.some(s=>!s.caption.trim())) return 'Every hero slide needs a caption.';
+  if(String((D.home.info||{}).whatsapp||'').replace(/\D/g,'').length<10) return 'Please enter a full WhatsApp number in Shop info, e.g. 07392 765858.';
+  if((D.home.hours||[]).some(x=>!String(x.days||'').trim()||!String(x.time||'').trim())) return 'Each opening hours line needs both the days and the time.';
   return '';
 }
 $('#pub').onclick = async () => {

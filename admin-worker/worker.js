@@ -126,7 +126,20 @@ function cleanHome(h) {
     const f = Number(t.focus);
     thumbs[k] = { image: img, focus: Number.isFinite(f) ? Math.max(0, Math.min(100, Math.round(f))) : 50 };
   }
-  return { banner, slides, thumbs };
+  const hours = (Array.isArray(h.hours) ? h.hours : [])
+    .map((x) => ({ days: str(x && x.days, 40), time: str(x && x.time, 40) }))
+    .filter((x) => x.days && x.time)
+    .slice(0, 10);
+  const i = h.info && typeof h.info === 'object' ? h.info : {};
+  const handle = (v) => str(v, 120).replace(/^https?:\/\/[^/]+\/(add\/)?@?/i, '').replace(/^@/, '').replace(/[^A-Za-z0-9._-]/g, '').slice(0, 40);
+  const info = {
+    whatsapp: str(i.whatsapp, 30).replace(/[^0-9+ ]/g, ''),
+    phone: str(i.phone, 30).replace(/[^0-9+ ()-]/g, ''),
+    email: /^[^\s@<>"]+@[^\s@<>"]+\.[A-Za-z]{2,}$/.test(str(i.email, 120)) ? str(i.email, 120) : '',
+    instagram: handle(i.instagram), snapchat: handle(i.snapchat), tiktok: handle(i.tiktok), x: handle(i.x),
+  };
+  if (info.whatsapp.replace(/\D/g, '').length < 10) throw new Error('Please enter a full WhatsApp number, e.g. 07392 765858');
+  return { banner, slides, thumbs, hours, info };
 }
 
 function cleanProducts(list) {

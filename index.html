@@ -873,7 +873,16 @@ if(HJ){
     document.querySelectorAll(`[data-th="${k}"]`).forEach(el=>{el.style.backgroundImage=`url("${clean(v.image).replace(/"/g,'')}")`;el.style.backgroundPosition=`center ${f}%`;});});
 }
 
-const WA='447392765858';
+const WA=(()=>{let n=String((HJ&&HJ.info&&HJ.info.whatsapp)||'').replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('0'))n='44'+n.slice(1);return n.length>=10?n:'447392765858';})();
+/* shop details from the dashboard (content/home.json → info) */
+{const I=(HJ&&HJ.info)||{};
+ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>a.href='https://wa.me/'+WA);
+ if(I.phone){const t='+'+String(I.phone).replace(/\D/g,'').replace(/^0/,'44');document.querySelectorAll('a[href^="tel:"]').forEach(a=>{a.href='tel:'+t;a.textContent=I.phone;});}
+ if(I.email)document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href='mailto:'+I.email;a.textContent=I.email;});
+ const S={instagram:['instagram.com','https://instagram.com/'],snapchat:['snapchat.com','https://www.snapchat.com/add/'],tiktok:['tiktok.com','https://www.tiktok.com/@'],x:['x.com','https://x.com/']};
+ Object.entries(S).forEach(([k,[dom,base]])=>{if(!(k in I))return;const u=String(I[k]||'').replace(/^@/,'');
+   document.querySelectorAll(`a[href*="${dom}"]`).forEach(a=>{if(!u){a.style.display='none';return;}a.href=base+u;if(a.textContent.trim().startsWith('@'))a.textContent='@'+u;});});
+}
 const WAICON='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>';
 const waLink=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 const WAMSG={dropoff:"Hi VVSKID, I'd like to request a personal drop-off.",service:"Hi VVSKID, I'd like to book a polish or service.",general:"Hi VVSKID, I'd like to find out more about your pieces.",custom:"Hi VVSKID, I'd like to talk about a custom piece.",eyewear:"Hi VVSKID, I'd like to create a custom pair of glasses.",visit:"Hi VVSKID, I'd like to book an appointment to visit the shop."};
