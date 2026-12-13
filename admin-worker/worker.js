@@ -5,6 +5,7 @@
 //   ADMIN_USERS    {"owner@gmail.com":"their-password","adam@crnchmedia.com":"your-password"}
 //   SESSION_SECRET any long random string
 //   GITHUB_TOKEN   fine-grained token, only repo crnchmedia/vvskid-website, Contents: Read and write
+//   TURNSTILE_SECRET  secret key of the Turnstile widget for vvskid.com (human check on sign-in)
 // Optional plain variables:
 //   REPO           default crnchmedia/vvskid-website
 //   BRANCH         default main
@@ -149,8 +150,22 @@ function cleanProducts(list) {
 }
 
 // ---- handlers ----
+async function humanCheck(env, req, token) {
+  if (!env.TURNSTILE_SECRET) return true; // human check not switched on
+  if (!token) return false;
+  const body = new FormData();
+  body.append('secret', env.TURNSTILE_SECRET);
+  body.append('response', String(token));
+  const ip = req.headers.get('CF-Connecting-IP');
+  if (ip) body.append('remoteip', ip);
+  const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
+  const j = await r.json().catch(() => ({}));
+  return j.success === true;
+}
+
 async function login(req, env) {
-  const { email, password } = await req.json().catch(() => ({}));
+  const { email, password, human } = await req.json().catch(() => ({}));
+  if (!(await humanCheck(env, req, human))) return { status: 400, body: { error: 'Please complete the "verify you are human" check and try again.' } };
   const e = String(email || '').trim().toLowerCase();
   const u = users(env);
   const ok = e in u && same(await digest(password || ''), await digest(u[e]));

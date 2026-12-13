@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050505">
 <meta name="robots" content="noindex,nofollow">
 <title>VVSKID Dashboard</title>
 <link rel="icon" href="data:,">
@@ -13,7 +14,7 @@
 @font-face{font-family:Funnel;src:url(../fonts/funnel-display-latin-800-normal.woff2) format('woff2');font-weight:800}
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#050505;--p:#0f0f0f;--p2:#161616;--ln:#262626;--mut:#8a8a8a;--tx:#f4f4f4;--blue:#2f5bd3;--red:#e5484d}
-html,body{background:var(--bg);color:var(--tx);font-family:Funnel,system-ui,sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
+html,body{overflow-x:hidden;max-width:100%;touch-action:manipulation;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--tx);font-family:Funnel,system-ui,sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0}
 .hide{display:none!important}
@@ -23,13 +24,31 @@ button{cursor:pointer;background:none;border:0}
 .pill.w:disabled{background:#333;border-color:#333;color:#777;cursor:default}
 .pill.sm{height:32px;padding:0 13px;font-size:11px}
 .pill.del{color:var(--red);border-color:#3a1c1d}
-input,select,textarea{width:100%;background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 13px;outline:none}
+input,select,textarea{font-size:16px;width:100%;min-width:0;background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:11px 13px;outline:none}
 input:focus,select:focus,textarea:focus{border-color:#555}
 textarea{min-height:110px;resize:vertical;line-height:1.5}
 select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23999' stroke-width='1.5'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
-label.f{display:block;margin-bottom:18px}
-label.f>.lab{display:block;margin-bottom:8px}
+.f{display:block;margin-bottom:18px}
+.f>.lab{display:block;margin-bottom:8px}
 .hint{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.4}
+
+/* help */
+.q{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#1d2a4d;color:#b9c8ff;font-size:12px;font-weight:700;letter-spacing:0;margin-left:8px;vertical-align:middle;flex:none}
+.q:hover,.q.on{background:var(--blue);color:#fff}
+.help{display:none;background:#0f1628;border:1px solid #23345e;color:#d6def5;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;margin:0 0 12px;text-transform:none;letter-spacing:0;font-weight:400}
+.help.on{display:block}
+.help b{color:#fff;font-weight:600}
+.lr{display:flex;align-items:center;margin-bottom:8px}
+.lr .lab{margin:0}
+#guide{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:45;display:flex;align-items:center;justify-content:center;padding:18px}
+#guide .box{background:var(--p);border:1px solid var(--ln);border-radius:22px;max-width:520px;width:100%;max-height:calc(100vh - 36px);overflow:auto;padding:26px}
+#guide h3{font-size:24px;font-weight:700;margin-bottom:6px}
+#guide ol{list-style:none;counter-reset:g;margin:20px 0 22px}
+#guide li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;gap:12px;margin-bottom:16px;font-size:15px;line-height:1.5;color:#ddd}
+#guide li::before{content:counter(g);width:30px;height:30px;border-radius:50%;background:#fff;color:#000;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+#guide li b{color:#fff}
+#mstat{display:none}
+.ts{display:flex;justify-content:center;min-height:70px;margin:4px 0 12px}
 
 /* login */
 #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
@@ -113,7 +132,7 @@ input[type=range]{padding:0;height:4px;border:0;background:#333;accent-color:#ff
  header{flex-wrap:wrap;padding:10px 14px}
  .tabs{order:3;width:100%;margin:0}
  .tab{flex:1}
- main{padding:16px 14px 110px}
+ main{padding:16px 14px 160px}
  .pg{grid-template-columns:1fr}
  .list{position:static;max-height:none}
  .pg.editing .list{display:none}
@@ -126,6 +145,13 @@ input[type=range]{padding:0;height:4px;border:0;background:#333;accent-color:#ff
  #pubwrap{position:fixed;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:30}
  #pub{width:100%;height:50px}
  #status{display:none}
+ #mstat{display:block;position:fixed;left:14px;right:14px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 58px);z-index:30;text-align:center;font-size:12px;color:#fff;background:#1d2a4d;border-radius:99px;padding:7px 10px}
+ #mstat.hide{display:none}
+ .ib{width:36px;height:36px}
+ .pic .ctl .ib{width:32px;height:32px}
+ .rw,.rw.two{grid-template-columns:1fr;gap:6px;background:var(--p2);border:1px solid var(--ln);border-radius:14px;padding:10px;margin-bottom:10px}
+ .rw .ib.x{justify-self:end}
+ .rw input{background:var(--bg)}
 }
 </style>
 </head>
@@ -135,10 +161,12 @@ input[type=range]{padding:0;height:4px;border:0;background:#333;accent-color:#ff
   <form id="lf" autocomplete="on">
     <img src="../img/vvs-kid-wordmark-white.svg" alt="VVSKID">
     <div class="lab sub">Dashboard</div>
-    <label class="f"><span class="lab">Email</span><input type="email" name="email" id="le" autocomplete="username" required></label>
-    <label class="f"><span class="lab">Password</span><input type="password" name="password" id="lp" autocomplete="current-password" required></label>
+    <div class="f"><span class="lab">Email</span><input type="email" name="email" id="le" autocomplete="username" required></div>
+    <div class="f"><span class="lab">Password</span><input type="password" name="password" id="lp" autocomplete="current-password" required></div>
+    <div class="ts" id="tsbox"></div>
     <div class="err" id="lerr"></div>
     <button class="pill w" style="width:100%;height:48px" id="lb">Sign in</button>
+    <p class="hint" style="text-align:center;margin-top:18px">Forgotten your password? Message Adam at CRNCH Media.</p>
   </form>
 </section>
 
@@ -149,6 +177,7 @@ input[type=range]{padding:0;height:4px;border:0;background:#333;accent-color:#ff
     <div class="sp"></div>
     <span id="status">All changes live</span>
     <span id="pubwrap"><button class="pill w" id="pub" disabled>Publish changes</button></span>
+    <button class="pill sm" id="helpb" style="height:40px">? Help</button>
     <div class="menu"><button class="ib" id="mb" aria-label="Menu" style="width:40px;height:40px;border:1px solid var(--ln);background:none">⋯</button>
       <div class="dd hide" id="dd"><div class="who" id="who"></div><a href="/" target="_blank" rel="noopener">View website ↗</a><button id="discard">Discard unpublished changes</button><button id="out">Sign out</button></div></div>
   </header>
@@ -162,13 +191,13 @@ input[type=range]{padding:0;height:4px;border:0;background:#333;accent-color:#ff
     </div>
     <div id="v-home" class="hide">
       <div class="ed" style="margin-bottom:24px">
-        <h2>Top banner</h2>
+        <h2 class="lr" style="margin-bottom:22px">Top banner<button class="q" data-q="banner" type="button">?</button></h2><div class="help" data-h="banner"></div>
         <p class="hint" style="margin:-12px 0 18px">The short messages that rotate in the bar at the very top of the site.</p>
         <div id="banner"></div>
         <button class="addrow" id="addban">+ Add message</button>
       </div>
       <div class="ed">
-        <h2>Hero slideshow</h2>
+        <h2 class="lr" style="margin-bottom:22px">Hero slideshow<button class="q" data-q="slides" type="button">?</button></h2><div class="help" data-h="slides"></div>
         <p class="hint" style="margin:-12px 0 18px">The big photos at the top of the homepage, in this order. Keep captions short and plain. Say “diamond set”, never “iced”.</p>
         <div id="slides"></div>
         <button class="pill sm" id="addslide">+ Add slide</button>
@@ -179,6 +208,18 @@ input[type=range]{padding:0;height:4px;border:0;background:#333;accent-color:#ff
 
 <input type="file" id="fimg" accept="image/*" multiple class="hide">
 <input type="file" id="fvid" accept="video/mp4" class="hide">
+<div id="mstat" class="hide">You have changes that aren't live yet. Tap Publish when ready.</div>
+<div id="guide" class="hide"><div class="box">
+  <h3>How your dashboard works</h3>
+  <p class="hint" style="font-size:14px">Four steps. You can open this again any time with the <b style="color:#fff">? Help</b> button.</p>
+  <ol>
+    <li><span><b>Pick what to change.</b> Use <b>Products</b> for your pieces, or <b>Homepage</b> for the big slideshow and the top banner.</span></li>
+    <li><span><b>Make your changes.</b> Tap a product to edit it, or <b>+ New</b> to add one. Tap any blue <b style="color:#b9c8ff">?</b> for a quick explanation.</span></li>
+    <li><span><b>Press Publish changes.</b> Nothing goes on the website until you do, so you can't break anything by trying things out.</span></li>
+    <li><span><b>Check the website.</b> Changes show within a minute or two. Refresh the page if you don't see them yet.</span></li>
+  </ol>
+  <button class="pill w" style="width:100%;height:48px" id="gok">Got it</button>
+</div></div>
 <div id="busy" class="hide"><div class="spin"></div><div class="lab" id="busyt">Publishing</div></div>
 <div id="toast"></div>
 
@@ -186,7 +227,38 @@ input[type=range]{padding:0;height:4px;border:0;background:#333;accent-color:#ff
 /* Paste the worker address here once it's set up, e.g. https://vvskid-admin.yourname.workers.dev */
 const API = window.VVS_API || 'https://vvskid-admin.adam-407.workers.dev';
 
+/* Cloudflare "verify you're human" site key (public, safe to be here) */
+const TS_KEY = 'VVS_TS' in window ? window.VVS_TS : '0x4AAAAAAGs7W8VG3AlCvVp1';
+
 const $ = s => document.querySelector(s);
+
+/* ---------- help text: tap any blue ? to see these ---------- */
+const HELP = {
+  name: 'The name customers see on the card and product page. Keep it clear and factual, e.g. <b>Fully Diamond Set 41, Blue Arabic Dial</b>.',
+  category: 'Which section of the website the piece shows up in: Watches, Chains, Rings, Bracelets, Eyewear or Custom.',
+  style: 'Watches only. Decides which filter it appears under on the Watches page: Fully diamond set, Two-tone, Solid gold or Classic.',
+  tag: 'A small label on the product card, like <b>New</b>, <b>Signature</b>, <b>Best seller</b> or <b>Sold</b>. Leave it blank for no label.',
+  description: 'One or two short sentences about the piece. Straight to the point. Say <b>diamond set</b>, never "iced".',
+  photos: 'Tap <b>Add photos</b> to upload from your phone or computer. The first photo is the main one on the card. Use the arrows to change the order and ✕ to remove one. Big photos are made smaller automatically so the site stays fast.',
+  options: 'Choices the customer picks before messaging you on WhatsApp. Left box is the name (e.g. <b>Bracelet</b>), right box is the choices separated by commas (e.g. <b>Oyster, Jubilee</b>). The first choice is picked by default. Leave empty if there are no choices.',
+  specs: 'The facts shown under "Details" on the product page. Left box is the detail (e.g. <b>Case</b>), right box is the value (e.g. <b>41mm</b>).',
+  arrange: '<b>Move up / Move down</b> changes where the piece sits on the website. <b>Duplicate</b> makes a copy so you can add a similar piece quickly. <b>Delete</b> removes it from the website once you publish.',
+  banner: 'The short messages that rotate in the thin bar at the very top of the website, e.g. <b>Christmas orders now open</b>. Keep each one short. Use the arrows to change the order.',
+  slides: 'The big photos at the top of the homepage, shown in this order. Each one needs a photo and a short caption. You can also add a video (MP4, ideally under 10MB). The photo shows while the video loads.',
+  caption: 'The words shown over the photo. Keep it short and plain, e.g. <b>Rose gold Day-Date and custom bracelet</b>.',
+  focus: 'On phones the photo gets cropped. Slide left to keep the <b>top</b> of the photo in view, right to keep the <b>bottom</b>. The preview shows what it will look like.',
+};
+const q = k => `<button class="q" type="button" data-q="${k}" aria-label="What is this?">?</button>`;
+const hb = k => `<div class="help" data-h="${k}">${HELP[k]}</div>`;
+document.addEventListener('click', e => {
+  const b = e.target.closest('.q'); if(!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const scope = b.closest('.f') || b.closest('.sec') || b.closest('.ed') || document;
+  const box = scope.querySelector(`.help[data-h="${b.dataset.q}"]`);
+  if(!box) return;
+  if(!box.innerHTML) box.innerHTML = HELP[b.dataset.q];
+  const on = !box.classList.contains('on'); box.classList.toggle('on', on); b.classList.toggle('on', on);
+}, true);
 const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const CATS = {watches:'Watches',chains:'Chains',rings:'Rings',bracelets:'Bracelets',eyewear:'Eyewear',custom:'Custom'};
 const STYLES = {iced:'Fully diamond set',twotone:'Two-tone',gold:'Solid gold',classic:'Classic'};
@@ -212,10 +284,15 @@ async function api(path, opts={}){
 $('#lf').onsubmit = async e => {
   e.preventDefault(); $('#lerr').textContent=''; $('#lb').disabled=true; $('#lb').textContent='Signing in…';
   try{
-    const r = await api('/login',{method:'POST',body:JSON.stringify({email:$('#le').value,password:$('#lp').value})});
+    let human = '';
+    if (TS_KEY) {
+      human = window.turnstile ? turnstile.getResponse(tsId) : '';
+      if (!human) { $('#lerr').textContent = 'Please complete the "verify you are human" check above.'; $('#lb').disabled=false; $('#lb').textContent='Sign in'; return; }
+    }
+    const r = await api('/login',{method:'POST',body:JSON.stringify({email:$('#le').value,password:$('#lp').value,human})});
     token = r.token; localStorage.setItem('vvsadm', token); localStorage.setItem('vvsadm_e', r.email);
     await start();
-  }catch(err){ $('#lerr').textContent = err.message; }
+  }catch(err){ $('#lerr').textContent = err.message; if(TS_KEY && window.turnstile) turnstile.reset(tsId); }
   $('#lb').disabled=false; $('#lb').textContent='Sign in';
 };
 function signOut(expired){
@@ -239,6 +316,7 @@ async function start(){
     $('#who').textContent = 'Signed in as ' + (localStorage.getItem('vvsadm_e')||'');
     $('#login').classList.add('hide'); $('#app').classList.remove('hide');
     renderList(); renderHome(); sel=-1; renderEd(); mark();
+    try{ if(!localStorage.getItem('vvsadm_guide')) showGuide(); }catch(e){}
   }catch(err){ toast(err.message,true); }
   busy(false);
 }
@@ -250,9 +328,15 @@ function mark(){
   $('#pub').disabled = !d;
   $('#status').textContent = d ? 'Unpublished changes' : 'All changes live';
   $('#status').classList.toggle('dirty', d);
+  $('#mstat').classList.toggle('hide', !d);
   try{ if(d) localStorage.setItem('vvsadm_draft', JSON.stringify({version, D, hasUploads:Object.keys(pending).length>0})); else localStorage.removeItem('vvsadm_draft'); }catch(e){}
 }
 addEventListener('beforeunload', e => { if(dirty()){ e.preventDefault(); e.returnValue=''; } });
+
+/* guide */
+const showGuide = () => $('#guide').classList.remove('hide');
+$('#helpb').onclick = showGuide;
+$('#gok').onclick = () => { $('#guide').classList.add('hide'); try{localStorage.setItem('vvsadm_guide','1')}catch(e){} };
 
 /* tabs + menu */
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
@@ -337,32 +421,33 @@ function renderEd(){
   ed.innerHTML = `
     <button class="pill sm back" data-a="back">← All products</button>
     <h2>${esc(p.name||'New product')}</h2>
-    <label class="f"><span class="lab">Product name</span><input data-k="name" value="${esc(p.name)}" placeholder="e.g. Fully Diamond Set 41, Blue Arabic Dial"></label>
+    <div class="f"><span class="lr"><span class="lab">Product name</span>${q('name')}</span>${hb('name')}<input data-k="name" value="${esc(p.name)}" placeholder="e.g. Fully Diamond Set 41, Blue Arabic Dial"></div>
     <div class="row2">
-      <label class="f"><span class="lab">Category</span><select data-k="category">${Object.entries(CATS).map(([v,l])=>`<option value="${v}"${p.category===v?' selected':''}>${l}</option>`).join('')}</select></label>
-      ${p.category==='watches'?`<label class="f"><span class="lab">Watch style</span><select data-k="style">${Object.entries(STYLES).map(([v,l])=>`<option value="${v}"${p.style===v?' selected':''}>${l}</option>`).join('')}</select></label>`:'<div></div>'}
+      <div class="f"><span class="lr"><span class="lab">Category</span>${q('category')}</span>${hb('category')}<select data-k="category">${Object.entries(CATS).map(([v,l])=>`<option value="${v}"${p.category===v?' selected':''}>${l}</option>`).join('')}</select></div>
+      ${p.category==='watches'?`<div class="f"><span class="lr"><span class="lab">Watch style</span>${q('style')}</span>${hb('style')}<select data-k="style">${Object.entries(STYLES).map(([v,l])=>`<option value="${v}"${p.style===v?' selected':''}>${l}</option>`).join('')}</select></div>`:'<div></div>'}
     </div>
-    <label class="f"><span class="lab">Label on the card</span><input data-k="tag" value="${esc(p.tag)}" list="tags" placeholder="Optional, e.g. New"><datalist id="tags"><option>New</option><option>Signature</option><option>Best seller</option><option>Two-tone</option><option>Solid gold</option><option>Custom</option><option>Sold</option></datalist><div class="hint">Leave blank for no label.</div></label>
-    <label class="f"><span class="lab">Description</span><textarea data-k="description" placeholder="One or two short sentences.">${esc(p.description)}</textarea></label>
+    <div class="f"><span class="lr"><span class="lab">Label on the card</span>${q('tag')}</span>${hb('tag')}<input data-k="tag" value="${esc(p.tag)}" list="tags" placeholder="Optional, e.g. New"><datalist id="tags"><option>New</option><option>Signature</option><option>Best seller</option><option>Two-tone</option><option>Solid gold</option><option>Custom</option><option>Sold</option></datalist><div class="hint">Leave blank for no label.</div></div>
+    <div class="f"><span class="lr"><span class="lab">Description</span>${q('description')}</span>${hb('description')}<textarea data-k="description" placeholder="One or two short sentences.">${esc(p.description)}</textarea></div>
 
-    <div class="sec"><span class="lab">Photos</span>
+    <div class="sec"><span class="lr"><span class="lab">Photos</span>${q('photos')}</span>${hb('photos')}
       <div class="pics">${p.images.map((im,i)=>`<div class="pic" style="background-image:url('${esc(src(im))}')">${i?'':'<span class="main">Main</span>'}<div class="ctl"><span><button class="ib" data-a="imgl" data-n="${i}" ${i?'':'disabled'} aria-label="Move left">←</button> <button class="ib" data-a="imgr" data-n="${i}" ${i<p.images.length-1?'':'disabled'} aria-label="Move right">→</button></span><button class="ib x" data-a="imgx" data-n="${i}" aria-label="Remove">✕</button></div></div>`).join('')}
         <button class="add" data-a="imgadd"><b>+</b>Add photos</button></div>
       <div class="hint">The first photo is the main one. Use the arrows to reorder.</div>
     </div>
 
-    <div class="sec"><span class="lab">Options the customer picks</span>
+    <div class="sec"><span class="lr"><span class="lab">Options the customer picks</span>${q('options')}</span>${hb('options')}
       ${p.options.map((o,i)=>`<div class="rw"><input data-o="${i}" data-f="label" value="${esc(o.label)}" placeholder="e.g. Bracelet"><input data-o="${i}" data-f="choices" value="${esc(o.choices.join(', '))}" placeholder="e.g. Oyster, Jubilee"><button class="ib x" data-a="optx" data-n="${i}" aria-label="Remove">✕</button></div>`).join('')}
       <button class="addrow" data-a="optadd">+ Add option</button>
       <div class="hint">Separate choices with commas. The first choice is selected by default.</div>
     </div>
 
-    <div class="sec"><span class="lab">Details</span>
+    <div class="sec"><span class="lr"><span class="lab">Details</span>${q('specs')}</span>${hb('specs')}
       ${p.specs.map((s,i)=>`<div class="rw two"><input data-s="${i}" data-f="label" value="${esc(s.label)}" placeholder="e.g. Case"><input data-s="${i}" data-f="value" value="${esc(s.value)}" placeholder="e.g. 41mm"><button class="ib x" data-a="spx" data-n="${i}" aria-label="Remove">✕</button></div>`).join('')}
       <button class="addrow" data-a="spadd">+ Add detail</button>
     </div>
 
-    <div class="foot">
+    <div class="lr" style="margin-top:26px"><span class="lab">Arrange</span>${q('arrange')}</div>${hb('arrange')}
+    <div class="foot" style="margin-top:8px">
       <button class="pill sm" data-a="up" ${sel?'':'disabled'}>↑ Move up</button>
       <button class="pill sm" data-a="down" ${sel<D.products.length-1?'':'disabled'}>↓ Move down</button>
       <button class="pill sm" data-a="dup">Duplicate</button>
@@ -411,8 +496,8 @@ function renderHome(){
       <div class="prev" style="background-image:url('${esc(src(s.image))}');background-position:center ${s.focus??50}%">${s.video?'<span class="vd">Video</span>':''}<div class="cap">${esc(s.caption)}</div></div>
       <div>
         <div class="lab" style="margin-bottom:14px">Slide ${i+1}</div>
-        <label class="f"><span class="lab">Caption</span><input data-sl="${i}" data-f="caption" value="${esc(s.caption)}"></label>
-        <label class="f"><span class="lab">Photo position</span><input type="range" min="0" max="100" data-sl="${i}" data-f="focus" value="${s.focus??50}"><div class="hint">Slide to choose which part of the photo stays in view.</div></label>
+        <div class="f"><span class="lr"><span class="lab">Caption</span>${q('caption')}</span>${hb('caption')}<input data-sl="${i}" data-f="caption" value="${esc(s.caption)}"></div>
+        <div class="f"><span class="lr"><span class="lab">Photo position</span>${q('focus')}</span>${hb('focus')}<input type="range" min="0" max="100" data-sl="${i}" data-f="focus" value="${s.focus??50}"><div class="hint">Slide to choose which part of the photo stays in view.</div></div>
         <div class="acts">
           <button class="pill sm" data-sa="img" data-n="${i}">Change photo</button>
           <button class="pill sm" data-sa="vid" data-n="${i}">${s.video?'Change video':'Add video'}</button>
@@ -479,6 +564,11 @@ $('#pub').onclick = async () => {
   }catch(err){ toast(err.message,true); }
   busy(false);
 };
+
+let tsId = null;
+window.tsReady = () => { if(TS_KEY) tsId = turnstile.render('#tsbox', {sitekey: TS_KEY, theme: 'dark'}); };
+if (TS_KEY) { const s=document.createElement('script'); s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=tsReady&render=explicit'; s.async=true; document.head.appendChild(s); }
+else $('#tsbox').remove();
 
 if(token) start();
 </script>
