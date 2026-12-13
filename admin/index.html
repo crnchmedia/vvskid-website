@@ -239,12 +239,12 @@ const HELP = {
   style: 'Watches only. Decides which filter it appears under on the Watches page: Fully diamond set, Two-tone, Solid gold or Classic.',
   tag: 'A small label on the product card, like <b>New</b>, <b>Signature</b>, <b>Best seller</b> or <b>Sold</b>. Leave it blank for no label.',
   description: 'One or two short sentences about the piece. Straight to the point. Say <b>diamond set</b>, never "iced".',
-  photos: 'Tap <b>Add photos</b> to upload from your phone or computer. The first photo is the main one on the card. Use the arrows to change the order and ✕ to remove one. Big photos are made smaller automatically so the site stays fast.',
+  photos: 'Up to <b>12 photos</b> per product. Tap <b>Add photos</b> to upload from your phone or computer. The first photo is the main one on the card. Use the arrows to change the order and ✕ to remove one. Big photos are made smaller automatically so the site stays fast.',
   options: 'Choices the customer picks before messaging you on WhatsApp. Left box is the name (e.g. <b>Bracelet</b>), right box is the choices separated by commas (e.g. <b>Oyster, Jubilee</b>). The first choice is picked by default. Leave empty if there are no choices.',
   specs: 'The facts shown under "Details" on the product page. Left box is the detail (e.g. <b>Case</b>), right box is the value (e.g. <b>41mm</b>).',
   arrange: '<b>Move up / Move down</b> changes where the piece sits on the website. <b>Duplicate</b> makes a copy so you can add a similar piece quickly. <b>Delete</b> removes it from the website once you publish.',
   banner: 'The short messages that rotate in the thin bar at the very top of the website, e.g. <b>Christmas orders now open</b>. Keep each one short. Use the arrows to change the order.',
-  slides: 'The big photos at the top of the homepage, shown in this order. Each one needs a photo and a short caption. You can also add a video (MP4, ideally under 10MB). The photo shows while the video loads.',
+  slides: 'The big photos at the top of the homepage, shown in this order. Each one needs a photo and a short caption. You can also add a video (MP4, max 10MB, ideally about 5MB and under 15 seconds). The photo shows while the video loads.',
   caption: 'The words shown over the photo. Keep it short and plain, e.g. <b>Rose gold Day-Date and custom bracelet</b>.',
   focus: 'On phones the photo gets cropped. Slide left to keep the <b>top</b> of the photo in view, right to keep the <b>bottom</b>. The preview shows what it will look like.',
 };
@@ -383,7 +383,7 @@ async function addImages(multiple){
 async function addVideo(){
   const [f] = await pickFiles($('#fvid'));
   if(!f) return '';
-  if(f.size > 25*1024*1024){ toast('That video is over 25MB. Export a shorter or smaller version (under 10MB is best).',true); return ''; }
+  if(f.size > 10*1024*1024){ toast('That video is over 10MB. Export a shorter or smaller version (5MB, 1080p, under 15 seconds is ideal).',true); return ''; }
   if(!/mp4$/i.test(f.type) && !/\.mp4$/i.test(f.name)){ toast('Videos need to be MP4.',true); return ''; }
   busy(true,'Preparing video');
   const path = 'vid/' + slugify(f.name) + '-' + stamp() + '.mp4';
@@ -471,7 +471,7 @@ $('#ped').addEventListener('click', async e => {
   const p = D.products[sel], n = +b.dataset.n, a = b.dataset.a;
   const mv = (arr,i,j) => { const [x]=arr.splice(i,1); arr.splice(j,0,x); };
   if(a==='back'){ $('#v-products').classList.remove('editing'); sel=-1; renderList(); return; }
-  if(a==='imgadd'){ const got = await addImages(true); if(!got.length) return; p.images.push(...got); }
+  if(a==='imgadd'){ const got = await addImages(true); if(!got.length) return; p.images.push(...got); if(p.images.length>12){ p.images=p.images.slice(0,12); toast('Max 12 photos per product. Extra photos were left out.',true);} }
   if(a==='imgl') mv(p.images,n,n-1);
   if(a==='imgr') mv(p.images,n,n+1);
   if(a==='imgx'){ if(!confirm('Remove this photo from the product?')) return; p.images.splice(n,1); }
