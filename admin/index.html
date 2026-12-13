@@ -220,8 +220,7 @@ input[type=range]{padding:0;height:4px;border:0;background:#333;accent-color:#ff
       </div>
       <div class="ed" style="margin-bottom:24px">
         <h2 class="lr" style="margin-bottom:22px">Contact<button class="q" data-q="contact" type="button">?</button></h2><div class="help" data-h="contact"></div>
-        <div class="f"><span class="lr"><span class="lab">WhatsApp number</span></span><input data-i="whatsapp" inputmode="tel" placeholder="e.g. 07392 765858"><div class="hint">Every WhatsApp button and order on the site goes to this number.</div></div>
-        <div class="f"><span class="lab" style="display:block;margin-bottom:8px">Phone number</span><input data-i="phone" inputmode="tel" placeholder="e.g. 07392 765858"><div class="hint">Shown on the Visit page and in the footer.</div></div>
+        <div class="f"><span class="lr"><span class="lab">WhatsApp number</span></span><input data-i="whatsapp" inputmode="tel" placeholder="e.g. 07123 456789"><div class="hint">Every WhatsApp button and order goes here. Kept private: it never appears on the website, and customers only reach it after a quick human check.</div></div>
         <div class="f"><span class="lab" style="display:block;margin-bottom:8px">Email</span><input data-i="email" type="email" inputmode="email" placeholder="e.g. info@vvskid.com"></div>
       </div>
       <div class="ed">
@@ -260,7 +259,7 @@ input[type=range]{padding:0;height:4px;border:0;background:#333;accent-color:#ff
   <h3>How your dashboard works</h3>
   <p class="hint" style="font-size:14px">Four steps. You can open this again any time with the <b style="color:#fff">? Help</b> button.</p>
   <ol>
-    <li><span><b>Pick what to change.</b> Use <b>Products</b> for your pieces, <b>Homepage</b> for the big slideshow and the top banner, <b>Thumbnails</b> for the category and Services photos, or <b>Shop info</b> for opening hours, WhatsApp, phone, email and socials.</span></li>
+    <li><span><b>Pick what to change.</b> Use <b>Products</b> for your pieces, <b>Homepage</b> for the big slideshow and the top banner, <b>Thumbnails</b> for the category and Services photos, or <b>Shop info</b> for opening hours, WhatsApp, email and socials.</span></li>
     <li><span><b>Make your changes.</b> Tap a product to edit it, or <b>+ New</b> to add one. Tap any blue <b style="color:#b9c8ff">?</b> for a quick explanation.</span></li>
     <li><span><b>Press Publish changes.</b> Nothing goes on the website until you do, so you can't break anything by trying things out.</span></li>
     <li><span><b>Check the website.</b> Changes show within a minute or two. Refresh the page if you don't see them yet.</span></li>
@@ -292,7 +291,7 @@ const HELP = {
   newin: 'Ticked pieces appear in the <b>New In</b> row on the homepage (up to 12, in the order of your product list). New products are ticked automatically. Untick older pieces to make room.',
   thumbs: 'The photo for each category. It shows on the big tile in <b>The Collection</b> and on the small round button in the bar under the slideshow. Tap <b>Change photo</b>, then slide to choose which part stays in view.',
   svcthumbs: 'The photos at the top of the <b>Custom Pieces</b> and <b>Polish and Service</b> boxes on the Services page.',
-  contact: 'The <b>WhatsApp number</b> is where every WhatsApp button and bag order goes, so double-check it. A UK mobile like 07392 765858 is fine. The <b>phone</b> and <b>email</b> show on the Visit page and in the footer.',
+  contact: 'The <b>WhatsApp number</b> is where every WhatsApp button and bag order goes, so double-check it. A UK mobile like 07123 456789 is fine. To protect you from spam and hackers it is stored privately: it never shows on the website, and customers pass a quick human check before WhatsApp opens. The <b>email</b> shows on the Visit page and in the footer.',
   socials: 'Just the username, e.g. <b>vvskidjewellers</b>. The website builds the links. Leave one blank to hide that icon.',
   hours: 'Shown on the <b>Visit</b> page and in the website footer. Left box is the day or days (e.g. <b>Monday – Friday</b>), right box is the time (e.g. <b>10am – 6pm</b> or <b>By appointment</b>). For a one-off like Christmas, add a line such as <b>24 December</b> / <b>Closed</b>, and remove it afterwards.',
   arrange: '<b>Move up / Move down</b> changes where the piece sits on the website. <b>Duplicate</b> makes a copy so you can add a similar piece quickly. <b>Delete</b> removes it from the website once you publish.',
@@ -644,7 +643,7 @@ function check(){
     if(!p.description.trim()) return `“${p.name}” needs a description.`;
   }
   if(D.home.slides.some(s=>!s.caption.trim())) return 'Every hero slide needs a caption.';
-  if(String((D.home.info||{}).whatsapp||'').replace(/\D/g,'').length<10) return 'Please enter a full WhatsApp number in Shop info, e.g. 07392 765858.';
+  if(String((D.home.info||{}).whatsapp||'').replace(/\D/g,'').length<10) return 'Please enter a full WhatsApp number in Shop info, e.g. 07123 456789.';
   if((D.home.hours||[]).some(x=>!String(x.days||'').trim()||!String(x.time||'').trim())) return 'Each opening hours line needs both the days and the time.';
   return '';
 }

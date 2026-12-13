@@ -93,6 +93,45 @@ const decodeB64Utf8 = (b64) => {
   return new TextDecoder().decode(bytes);
 };
 
+// ---- WhatsApp number: stored encrypted in content/private.json, never shown in the site's files ----
+async function waKey(env) {
+  const raw = await crypto.subtle.digest('SHA-256', enc.encode(env.SESSION_SECRET + '|wa'));
+  return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
+}
+async function sealWa(env, num) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await waKey(env), enc.encode(num)));
+  const all = new Uint8Array(12 + ct.length); all.set(iv); all.set(ct, 12);
+  let s = ''; for (const b of all) s += String.fromCharCode(b);
+  return btoa(s);
+}
+async function openWa(env, sealed) {
+  try {
+    const bin = atob(sealed); const all = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) all[i] = bin.charCodeAt(i);
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: all.slice(0, 12) }, await waKey(env), all.slice(12));
+    return new TextDecoder().decode(pt);
+  } catch { return ''; }
+}
+async function readWa(env) {
+  const g = gh(env);
+  try {
+    const f = await g(`/contents/content/private.json?ref=${env.BRANCH || 'main'}`);
+    const j = JSON.parse(decodeB64Utf8(f.content));
+    return j.wa ? await openWa(env, j.wa) : '';
+  } catch { return ''; }
+}
+let waCache = { n: '', at: 0 };
+const waIntl = (n) => { let d = String(n || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); else if (d.startsWith('0')) d = '44' + d.slice(1); return d; };
+
+async function waReveal(req, env) {
+  const { human } = await req.json().catch(() => ({}));
+  if (!env.TURNSTILE_SECRET || !(await humanCheck(env, req, human))) return { status: 400, body: { error: 'Please complete the check and try again.' } };
+  if (!waCache.n || Date.now() - waCache.at > 300000) waCache = { n: waIntl(await readWa(env)), at: Date.now() };
+  if (waCache.n.length < 10) return { status: 503, body: { error: 'WhatsApp is not available right now. Please try again shortly.' } };
+  return { body: { n: waCache.n } };
+}
+
 // ---- content clean-up so a bad save can never break the site ----
 const str = (v, max = 400) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const mediaPath = (v) => {
@@ -134,11 +173,10 @@ function cleanHome(h) {
   const handle = (v) => str(v, 120).replace(/^https?:\/\/[^/]+\/(add\/)?@?/i, '').replace(/^@/, '').replace(/[^A-Za-z0-9._-]/g, '').slice(0, 40);
   const info = {
     whatsapp: str(i.whatsapp, 30).replace(/[^0-9+ ]/g, ''),
-    phone: str(i.phone, 30).replace(/[^0-9+ ()-]/g, ''),
     email: /^[^\s@<>"]+@[^\s@<>"]+\.[A-Za-z]{2,}$/.test(str(i.email, 120)) ? str(i.email, 120) : '',
     instagram: handle(i.instagram), snapchat: handle(i.snapchat), tiktok: handle(i.tiktok), x: handle(i.x),
   };
-  if (info.whatsapp.replace(/\D/g, '').length < 10) throw new Error('Please enter a full WhatsApp number, e.g. 07392 765858');
+  if (info.whatsapp.replace(/\D/g, '').length < 10) throw new Error('Please enter a full WhatsApp number, e.g. 07123 456789');
   return { banner, slides, thumbs, hours, info };
 }
 
@@ -207,9 +245,12 @@ async function load(env) {
     g(`/contents/content/products.json?ref=${branch}`),
     g(`/git/ref/heads/${branch}`),
   ]);
+  const homeJ = JSON.parse(decodeB64Utf8(home.content));
+  homeJ.info = { ...(homeJ.info || {}), whatsapp: (await readWa(env)) || (homeJ.info && homeJ.info.whatsapp) || '' };
+  delete homeJ.info.phone;
   return {
     body: {
-      home: JSON.parse(decodeB64Utf8(home.content)),
+      home: homeJ,
       products: JSON.parse(decodeB64Utf8(products.content)),
       version: ref.object.sha,
     },
@@ -220,7 +261,13 @@ async function save(req, env, email) {
   const data = await req.json().catch(() => null);
   if (!data) return { status: 400, body: { error: 'Nothing to save' } };
   const files = [];
-  if (data.home) files.push({ path: 'content/home.json', text: JSON.stringify(cleanHome(data.home), null, 2) + '\n' });
+  if (data.home) {
+    const ch = cleanHome(data.home);
+    const wa = ch.info.whatsapp; delete ch.info.whatsapp;
+    files.push({ path: 'content/home.json', text: JSON.stringify(ch, null, 2) + '\n' });
+    files.push({ path: 'content/private.json', text: JSON.stringify({ note: 'Encrypted. Only the dashboard worker can read this.', wa: await sealWa(env, wa) }, null, 2) + '\n' });
+    waCache = { n: waIntl(wa), at: Date.now() };
+  }
   if (data.products) files.push({ path: 'content/products.json', text: JSON.stringify(cleanProducts(data.products), null, 2) + '\n' });
   const uploads = (Array.isArray(data.uploads) ? data.uploads : []).slice(0, 40).map((u) => {
     const path = mediaPath(u && u.path);
@@ -238,7 +285,7 @@ async function save(req, env, email) {
     // someone else published in the meantime: only block if they touched the same content files
     const cmp = await g(`/compare/${data.version}...${head}`);
     const touched = new Set((cmp.files || []).map((f) => f.filename));
-    if (files.some((f) => touched.has(f.path)))
+    if (files.some((f) => f.path !== 'content/private.json' && touched.has(f.path)))
       return { status: 409, body: { error: 'The site was updated somewhere else since you opened the dashboard. Reload to get the latest, then make your change again.' } };
   }
   const commit = await g(`/git/commits/${head}`);
@@ -288,6 +335,7 @@ export default {
     const path = new URL(req.url).pathname.replace(/\/+$/, '');
     try {
       if (path === '/login' && req.method === 'POST') return reply(await login(req, env));
+      if (path === '/wa' && req.method === 'POST') return reply(await waReveal(req, env));
       const email = await checkToken(env, req);
       if (!email) return reply({ status: 401, body: { error: 'Please sign in again' } });
       if (path === '/content' && req.method === 'GET') return reply(await load(env));

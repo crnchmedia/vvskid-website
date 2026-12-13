@@ -70,6 +70,15 @@ header.nav.solid{background:rgba(8,8,8,.82);border-color:rgba(255,255,255,.16)}
 .bagbtn{display:flex;align-items:center;position:relative}
 .bagbtn svg{width:19px;height:19px}
 #wishbtn,#favb,#pfav,#wish{display:none!important}
+.wgate{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.86);display:none;align-items:center;justify-content:center;padding:20px}
+.wgate.on{display:flex}
+.wgb{position:relative;background:#0F0F0F;border:1px solid #2A2A2A;border-radius:18px;max-width:400px;width:100%;padding:30px 26px 26px;text-align:center}
+.wgb h3{font-size:26px;font-weight:800;text-transform:uppercase;margin:10px 0 8px}
+.wgb .wgp{color:#BDBDBD;font-size:14px;line-height:1.5;margin-bottom:18px}
+.wgx{position:absolute;right:14px;top:12px;background:none;border:0;color:#999;font-size:18px;cursor:pointer;padding:6px}
+.wgts{display:flex;justify-content:center;min-height:68px}
+.wgerr{color:#ff6b6b;font-size:13px;min-height:18px;margin-top:8px}
+.wgo{margin-top:6px}
 #wishbtn .cnt{background:#fff;color:#000}
 .cnt{position:absolute;right:-9px;top:-7px;min-width:16px;height:16px;border-radius:8px;background:var(--bl);color:#fff;font-size:9px;font-weight:700;display:grid;place-items:center;padding:0 4px;letter-spacing:0}
 .burger{display:none;width:22px;height:10px;border-top:1.5px solid #fff;border-bottom:1.5px solid #fff}
@@ -751,7 +760,7 @@ footer.ft{border-top:1px solid var(--ln);padding:44px 40px 0;max-width:1440px;ma
 <section data-view="visit" id="visit" class="visit view">
   <div class="rv"><div class="stamp" style="margin-bottom:22px">©VVS KID * VISIT</div><div class="big">32 The Arcade,<br>Hatton Garden</div><p class="mut" style="margin-top:14px">London EC1N 8JR, United Kingdom</p></div>
   <div class="rv"><h4 class="lab mut">Opening hours</h4><ul class="hrs" id="hrs-visit"><li><span>Monday – Friday</span><span>10am – 6pm</span></li><li><span>Saturday</span><span>By appointment</span></li><li><span>Sunday</span><span>By appointment</span></li></ul></div>
-  <div class="rv"><h4 class="lab mut">Contact</h4><p><a href="tel:+447392765858">07392 765858</a><br><a href="mailto:info@vvskid.com">info@vvskid.com</a><br><a class="at" href="https://instagram.com/vvskidjewellers" target="_blank" rel="noopener">@vvskidjewellers</a></p><div style="margin-top:26px"><a class="pill wa" data-wa="visit"></a></div></div>
+  <div class="rv"><h4 class="lab mut">Contact</h4><p><a href="mailto:info@vvskid.com">info@vvskid.com</a><br><a class="at" href="https://instagram.com/vvskidjewellers" target="_blank" rel="noopener">@vvskidjewellers</a></p><div style="margin-top:26px"><a class="pill wa" data-wa="visit"></a></div></div>
 </section>
 
 <footer class="ft">
@@ -760,10 +769,10 @@ footer.ft{border-top:1px solid var(--ln);padding:44px 40px 0;max-width:1440px;ma
     <div class="fcols">
     <div><div class="lab mut">Visit</div><p>32 The Arcade<br>Hatton Garden, London</p></div>
     <div><div class="lab mut">Opening hours</div><p id="hrs-foot">Mon – Fri &nbsp;10am – 6pm<br>Sat – Sun &nbsp;By appointment</p></div>
-    <div><div class="lab mut">Contact</div><p><a href="tel:+447392765858">07392 765858</a><br><a href="mailto:info@vvskid.com">info@vvskid.com</a><br><a class="at" href="https://instagram.com/vvskidjewellers" target="_blank" rel="noopener">@vvskidjewellers</a></p></div>
+    <div><div class="lab mut">Contact</div><p><a href="mailto:info@vvskid.com">info@vvskid.com</a><br><a class="at" href="https://instagram.com/vvskidjewellers" target="_blank" rel="noopener">@vvskidjewellers</a></p></div>
   </div>
   </div>
-  <div class="fmid"><nav class="flinks lab"><a href="#watches" data-f="watches">Watches</a><a href="#jewellery" data-f="jewellery">Jewellery</a><a href="#eyewear" data-f="eyewear">Eyewear</a><a href="#services">Services</a><a href="#craft">The Craft</a><a href="#visit">Visit</a></nav><div class="fsoc"><a href="https://instagram.com/vvskidjewellers" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></a><a href="https://www.snapchat.com/add/vvskidjewellers" target="_blank" rel="noopener" aria-label="Snapchat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3c3 0 5 2.2 5 5.2v2.2l1.8-.5c.6 0 .8.7.3 1-.9.5-2 .8-2.2 1.3.4 1.6 2 3.2 3.6 3.6.3.1.3.5 0 .7-.8.4-1.8.4-2.1.8-.2.4-.1 1-.5 1.2-.6.3-1.5-.2-2.5 0-1.1.3-1.8 1.5-3.4 1.5s-2.3-1.2-3.4-1.5c-1-.2-1.9.3-2.5 0-.4-.2-.3-.8-.5-1.2-.3-.4-1.3-.4-2.1-.8-.3-.2-.3-.6 0-.7 1.6-.4 3.2-2 3.6-3.6-.2-.5-1.3-.8-2.2-1.3-.5-.3-.3-1 .3-1l1.8.5V8.2C7 5.2 9 3 12 3Z"/></svg></a><a href="https://www.tiktok.com/@vvskidjewellers" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.3 2.6 2 4.5 5 4.8"/></svg></a><a href="https://x.com/vvskidjewellers" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l16 16M20 4 4 20"/></svg></a><a href="https://wa.me/447392765858" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg></a></div></div>
+  <div class="fmid"><nav class="flinks lab"><a href="#watches" data-f="watches">Watches</a><a href="#jewellery" data-f="jewellery">Jewellery</a><a href="#eyewear" data-f="eyewear">Eyewear</a><a href="#services">Services</a><a href="#craft">The Craft</a><a href="#visit">Visit</a></nav><div class="fsoc"><a href="https://instagram.com/vvskidjewellers" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></a><a href="https://www.snapchat.com/add/vvskidjewellers" target="_blank" rel="noopener" aria-label="Snapchat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3c3 0 5 2.2 5 5.2v2.2l1.8-.5c.6 0 .8.7.3 1-.9.5-2 .8-2.2 1.3.4 1.6 2 3.2 3.6 3.6.3.1.3.5 0 .7-.8.4-1.8.4-2.1.8-.2.4-.1 1-.5 1.2-.6.3-1.5-.2-2.5 0-1.1.3-1.8 1.5-3.4 1.5s-2.3-1.2-3.4-1.5c-1-.2-1.9.3-2.5 0-.4-.2-.3-.8-.5-1.2-.3-.4-1.3-.4-2.1-.8-.3-.2-.3-.6 0-.7 1.6-.4 3.2-2 3.6-3.6-.2-.5-1.3-.8-2.2-1.3-.5-.3-.3-1 .3-1l1.8.5V8.2C7 5.2 9 3 12 3Z"/></svg></a><a href="https://www.tiktok.com/@vvskidjewellers" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.3 2.6 2 4.5 5 4.8"/></svg></a><a href="https://x.com/vvskidjewellers" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l16 16M20 4 4 20"/></svg></a><a href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg></a></div></div>
   <div class="fbar"><span class="stamp">©VVS KID * EST 2019</span><span class="lab mut">No affiliation to any brands advertised</span><a class="pill sm" href="/admin/" rel="nofollow" style="border:1px solid rgba(255,255,255,.28)">Admin login</a><button class="fcoin lab" id="flipbtn"><span class="mini"></span>Flip a coin</button></div>
 </footer>
 
@@ -873,18 +882,37 @@ if(HJ){
     document.querySelectorAll(`[data-th="${k}"]`).forEach(el=>{el.style.backgroundImage=`url("${clean(v.image).replace(/"/g,'')}")`;el.style.backgroundPosition=`center ${f}%`;});});
 }
 
-const WA=(()=>{let n=String((HJ&&HJ.info&&HJ.info.whatsapp)||'').replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('0'))n='44'+n.slice(1);return n.length>=10?n:'447392765858';})();
+/* WhatsApp: the number is never in the page. It is fetched only after the visitor passes a human check. */
+const WA_API=window.VVS_API||'https://vvskid-admin.adam-407.workers.dev', WA_TS='0x4AAAAAAGs7W8VG3AlCvVp1';
 /* shop details from the dashboard (content/home.json → info) */
 {const I=(HJ&&HJ.info)||{};
- document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>a.href='https://wa.me/'+WA);
- if(I.phone){const t='+'+String(I.phone).replace(/\D/g,'').replace(/^0/,'44');document.querySelectorAll('a[href^="tel:"]').forEach(a=>{a.href='tel:'+t;a.textContent=I.phone;});}
  if(I.email)document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href='mailto:'+I.email;a.textContent=I.email;});
  const S={instagram:['instagram.com','https://instagram.com/'],snapchat:['snapchat.com','https://www.snapchat.com/add/'],tiktok:['tiktok.com','https://www.tiktok.com/@'],x:['x.com','https://x.com/']};
  Object.entries(S).forEach(([k,[dom,base]])=>{if(!(k in I))return;const u=String(I[k]||'').replace(/^@/,'');
    document.querySelectorAll(`a[href*="${dom}"]`).forEach(a=>{if(!u){a.style.display='none';return;}a.href=base+u;if(a.textContent.trim().startsWith('@'))a.textContent='@'+u;});});
 }
 const WAICON='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>';
-const waLink=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const waLink=t=>'https://wa.me/?text='+encodeURIComponent(t);
+let waNum='';try{waNum=sessionStorage.getItem('vvswa')||''}catch(e){}
+const waUrl=t=>'https://wa.me/'+waNum+(t?'?text='+encodeURIComponent(t):'');
+let waText='',tsId=null,tsLoaded=false;
+const wg=document.createElement('div');wg.className='wgate';wg.innerHTML=`<div class="wgb" role="dialog" aria-modal="true" aria-label="Quick check"><button class="wgx" aria-label="Close">✕</button><div class="stamp">©VVS KID * WHATSAPP</div><h3>Quick check</h3><p class="wgp">Confirm you're human and we'll open WhatsApp. This keeps our number safe from spam bots.</p><div class="wgts" id="wgts"></div><p class="wgerr" id="wgerr"></p><a class="pill wa full wgo" id="wgo" target="_blank" rel="noopener" hidden>${WAICON}<span>Open WhatsApp</span></a></div>`;
+document.body.appendChild(wg);
+const wgClose=()=>{wg.classList.remove('on');document.body.style.overflow='';};
+wg.addEventListener('click',e=>{if(e.target===wg||e.target.closest('.wgx'))wgClose();if(e.target.closest('#wgo'))setTimeout(wgClose,300);});
+async function waVerified(token){const err=document.getElementById('wgerr');err.textContent='';
+  try{const r=await fetch(WA_API+'/wa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({human:token})});const j=await r.json();
+    if(!r.ok||!j.n)throw new Error(j.error||'Something went wrong. Please try again.');
+    waNum=j.n;try{sessionStorage.setItem('vvswa',waNum)}catch(e){}
+    const go=document.getElementById('wgo');go.href=waUrl(waText);go.hidden=false;document.getElementById('wgts').hidden=true;document.querySelector('.wgp').textContent="Thanks. Tap below to open WhatsApp.";
+  }catch(e){err.textContent=e.message;if(window.turnstile&&tsId!==null)turnstile.reset(tsId);}}
+function waGate(t){waText=t;wg.classList.add('on');document.body.style.overflow='hidden';
+  document.getElementById('wgo').hidden=true;document.getElementById('wgts').hidden=false;document.getElementById('wgerr').textContent='';document.querySelector('.wgp').textContent="Confirm you're human and we'll open WhatsApp. This keeps our number safe from spam bots.";
+  const render=()=>{if(tsId!==null){turnstile.reset(tsId);return;}tsId=turnstile.render('#wgts',{sitekey:WA_TS,theme:'dark',callback:waVerified});};
+  if(window.turnstile)render();else if(!tsLoaded){tsLoaded=true;window.wgReady=render;const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=wgReady&render=explicit';s.async=true;document.head.appendChild(s);}}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://wa.me/"]');if(!a||a.id==='wgo')return;
+  e.preventDefault();let t='';try{t=new URL(a.href).searchParams.get('text')||''}catch(x){}
+  if(waNum){window.open(waUrl(t),'_blank','noopener');return;}waGate(t);},true);
 const WAMSG={dropoff:"Hi VVSKID, I'd like to request a personal drop-off.",service:"Hi VVSKID, I'd like to book a polish or service.",general:"Hi VVSKID, I'd like to find out more about your pieces.",custom:"Hi VVSKID, I'd like to talk about a custom piece.",eyewear:"Hi VVSKID, I'd like to create a custom pair of glasses.",visit:"Hi VVSKID, I'd like to book an appointment to visit the shop."};
 const WALAB={dropoff:'Request a drop-off',service:'Book a service',general:'Message us',custom:'Start your custom piece',eyewear:'Create your pair',visit:'Book an appointment'};
 
