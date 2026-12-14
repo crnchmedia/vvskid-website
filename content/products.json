@@ -342,9 +342,11 @@
     "style": "gold",
     "tag": "Solid gold",
     "newin": false,
-    "description": "Rose gold dual time with a chocolate dial and fluted bezel.",
+    "description": "Rolex Skydweller 42mm Chocolate Arabic Dial\nReference : 326935",
     "images": [
-      "img/skydweller-rose.jpg"
+      "img/skydweller-rose.jpg",
+      "img/img-1819-mxnuh1ihb9i.jpg",
+      "img/img-1826-mxnuh1juwhr.jpg"
     ],
     "options": [
       {
@@ -361,7 +363,7 @@
       },
       {
         "label": "Metal",
-        "value": "Rose gold"
+        "value": "18K Rose gold"
       }
     ]
   },
