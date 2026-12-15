@@ -595,7 +595,7 @@
     "category": "chains",
     "tag": "made to order",
     "newin": true,
-    "description": "Heavy diamond set Cuban link with a baguette pendant on a tennis chain. Buy as a set or separately.",
+    "description": "We make all types of custom cubans , any size & length can be made , any type of setting can be done , custom clasps with name tags , numbers , logo and special engravings",
     "images": [
       "img/cuban-pendant-set.jpg",
       "img/cuban-bust.jpg"
@@ -623,16 +623,7 @@
         ]
       }
     ],
-    "specs": [
-      {
-        "label": "s",
-        "value": "Fully set"
-      },
-      {
-        "label": "Pendant",
-        "value": "Baguette and round"
-      }
-    ]
+    "specs": []
   },
   {
     "id": "c2",
