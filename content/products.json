@@ -411,16 +411,14 @@
     "style": "iced",
     "tag": "",
     "newin": true,
-    "description": "Square case with baguette and round stones throughout and a red Roman numeral dial.",
+    "description": "Cartier De Santos \nModel : De Santos \nCase Size : 40mm \nDial : Roman Tropical Orange",
     "images": [
-      "img/square-red.jpg",
-      "img/square-pair.jpg"
+      "img/square-red.jpg"
     ],
     "options": [
       {
         "label": "Size",
         "choices": [
-          "Medium",
           "Large"
         ]
       }
@@ -432,7 +430,11 @@
       },
       {
         "label": "Stones",
-        "value": "Baguette and round"
+        "value": "VVS1 Lab"
+      },
+      {
+        "label": "Setting",
+        "value": "Fancy Cut / Mosaic"
       }
     ]
   },
