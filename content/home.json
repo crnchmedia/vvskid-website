@@ -7,9 +7,6 @@
       "text": "Collect in store, Hatton Garden"
     },
     {
-      "text": "Complimentary shipping"
-    },
-    {
       "text": "Now taking international orders"
     },
     {
@@ -113,33 +110,33 @@
   "reels": [
     {
       "video": "vid/reel-wrist.mp4",
-      "poster": "vid/reel-wrist.jpg",
       "caption": "Fully diamond set Rolex Day-Date 41, Arabic dial",
-      "link": "watches"
+      "link": "watches",
+      "poster": "vid/reel-wrist.jpg"
     },
     {
       "video": "vid/reel-iced-dj.mp4",
-      "poster": "vid/reel-iced-dj.jpg",
       "caption": "Audemars Piguet Royal Oak bust down with double tennis bracelets",
-      "link": "watches"
+      "link": "watches",
+      "poster": "vid/reel-iced-dj.jpg"
     },
     {
       "video": "vid/reel-tennis.mp4",
-      "poster": "vid/reel-tennis.jpg",
       "caption": "Mixed cut tennis chains",
-      "link": "jewellery"
+      "link": "jewellery",
+      "poster": "vid/reel-tennis.jpg"
     },
     {
       "video": "vid/reel-rings.mp4",
-      "poster": "vid/reel-rings.jpg",
       "caption": "Eternity band stack",
-      "link": "rings"
+      "link": "rings",
+      "poster": "vid/reel-rings.jpg"
     },
     {
       "video": "vid/reel-lifestyle.mp4",
-      "poster": "vid/reel-lifestyle.jpg",
       "caption": "Cartier handover",
-      "link": "watches"
+      "link": "watches",
+      "poster": "vid/reel-lifestyle.jpg"
     }
   ]
 }
