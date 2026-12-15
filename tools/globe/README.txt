@@ -1,0 +1,1 @@
+Map globe source. Build: npm i d3-geo topojson-client world-atlas topojson-simplify esbuild; node prep.mjs (writes world.json -> data/world.json); npx esbuild globe.src.js --bundle --minify --format=iife --outfile=../../globe.js
