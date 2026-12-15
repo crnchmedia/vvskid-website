@@ -2,14 +2,14 @@ import {geoOrthographic, geoPath, geoGraticule10, geoDistance} from 'd3-geo';
 import {feature, mesh} from 'topojson-client';
 
 const CITIES = [
-  ['London',51.51,-0.13],['Paris',48.86,2.35],['Amsterdam',52.37,4.9],['New York',40.71,-74.01],['Dubai',25.2,55.27],
+  ['London',51.51,-0.13],['Paris',48.86,2.35],['Amsterdam',52.37,4.9],['Tokyo',35.68,139.69],['Shanghai',31.23,121.47],['Mumbai',19.08,72.88],['New York',40.71,-74.01],['Dubai',25.2,55.27],
   ['Los Angeles',34.05,-118.24],['Miami',25.76,-80.19],['Berlin',52.52,13.4],['Milan',45.46,9.19],['Madrid',40.42,-3.7],
   ['Doha',25.29,51.53],['Warsaw',52.23,21.01],['Rome',41.9,12.5],['Stockholm',59.33,18.07],['Lagos',6.52,3.38],
   ['Cairo',30.04,31.24],['Marrakech',31.63,-7.99],['Riyadh',24.71,46.68],['Johannesburg',-26.2,28.05],['Toronto',43.65,-79.38],
   ['Chicago',41.88,-87.63],['Atlanta',33.75,-84.39],['Las Vegas',36.17,-115.14],['San Francisco',37.77,-122.42],['Cape Town',-33.92,18.42],
-  ['Barcelona',41.39,2.17],['Munich',48.14,11.58],['Zurich',47.38,8.54],['Brussels',50.85,4.35],['Vienna',48.21,16.37],['Prague',50.08,14.44],['Copenhagen',55.68,12.57],['Monaco',43.74,7.42],['Lisbon',38.72,-9.14],['Istanbul',41.01,28.98],['Athens',37.98,23.73],['Abu Dhabi',24.45,54.38],['Kuwait City',29.38,47.99],['Casablanca',33.57,-7.59],['Nairobi',-1.29,36.82],['Accra',5.6,-0.19],['Boston',42.36,-71.06],['Houston',29.76,-95.37],['Hong Kong',22.32,114.17],['Sydney',-33.87,151.21],['Tokyo',35.68,139.69],['Singapore',1.35,103.82],['Shanghai',31.23,121.47],['Seoul',37.57,126.98],['Bangkok',13.76,100.5],['Mumbai',19.08,72.88],['Delhi',28.61,77.21],['Kuala Lumpur',3.14,101.69],['Beijing',39.9,116.4],['Taipei',25.03,121.57],['Manila',14.6,120.98],['Jakarta',-6.21,106.85],['Melbourne',-37.81,144.96],['Auckland',-36.85,174.76],['Mexico City',19.43,-99.13],['São Paulo',-23.55,-46.63],['Rio de Janeiro',-22.91,-43.17],['Buenos Aires',-34.6,-58.38],['Vancouver',49.28,-123.12],['Montreal',45.5,-73.57],['Honolulu',21.31,-157.86],['Osaka',34.69,135.5]
+  ['Barcelona',41.39,2.17],['Munich',48.14,11.58],['Zurich',47.38,8.54],['Brussels',50.85,4.35],['Vienna',48.21,16.37],['Prague',50.08,14.44],['Copenhagen',55.68,12.57],['Monaco',43.74,7.42],['Lisbon',38.72,-9.14],['Istanbul',41.01,28.98],['Athens',37.98,23.73],['Abu Dhabi',24.45,54.38],['Kuwait City',29.38,47.99],['Casablanca',33.57,-7.59],['Nairobi',-1.29,36.82],['Accra',5.6,-0.19],['Boston',42.36,-71.06],['Houston',29.76,-95.37],['Hong Kong',22.32,114.17],['Sydney',-33.87,151.21],['Singapore',1.35,103.82],['Seoul',37.57,126.98],['Bangkok',13.76,100.5],['Delhi',28.61,77.21],['Kuala Lumpur',3.14,101.69],['Beijing',39.9,116.4],['Taipei',25.03,121.57],['Manila',14.6,120.98],['Jakarta',-6.21,106.85],['Melbourne',-37.81,144.96],['Auckland',-36.85,174.76],['Mexico City',19.43,-99.13],['São Paulo',-23.55,-46.63],['Rio de Janeiro',-22.91,-43.17],['Buenos Aires',-34.6,-58.38],['Vancouver',49.28,-123.12],['Montreal',45.5,-73.57],['Honolulu',21.31,-157.86],['Osaka',34.69,135.5],['Chengdu',30.57,104.07],['Guangzhou',23.13,113.26],['Ho Chi Minh City',10.82,106.63],['Bangalore',12.97,77.59],['Bali',-8.65,115.22]
 ];
-const MUST = 3; // London, Paris, Amsterdam always show
+const MUST = 6; // London, Paris, Amsterdam always show
 const VV = new Path2D('M3.55,3.35L86.9,86.7L86.9,3.35M22.95,3.35L74,54.4L74,3.35M106.4,3.35L106.4,86.9L189.95,3.35M119.5,3.35L119.5,54.1L170.25,3.35');
 
 const box = document.querySelector('.wglobe'), cv = document.getElementById('globe');
