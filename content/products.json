@@ -506,15 +506,14 @@
   },
   {
     "id": "w15",
-    "name": "Diamond Set Octagon, Rose Gold Two-Tone",
+    "name": "Audemars Piguet Royal Oak",
     "category": "watches",
     "style": "twotone",
-    "tag": "Two-tone",
+    "tag": "made to order",
     "newin": true,
-    "description": "Rose gold bezel set with large round stones, rose pavé dial and a two-tone diamond set bracelet.",
+    "description": "Audemars Piguet Royal Oak\nModel : 15400SR\nDouble Row Round Cut Bezel  \nRound Cut Bracelet",
     "images": [
-      "img/octagon-rose.jpg",
-      "img/octagon-pair.jpg"
+      "img/octagon-rose.jpg"
     ],
     "options": [
       {
@@ -528,11 +527,11 @@
     "specs": [
       {
         "label": "Metal",
-        "value": "Steel and rose gold"
+        "value": "Steel and 18k rose gold"
       },
       {
         "label": "Bezel",
-        "value": "Large round brilliant"
+        "value": "double Large round brilliant"
       }
     ]
   },
