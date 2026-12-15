@@ -696,73 +696,12 @@
     "specs": []
   },
   {
-    "id": "c4",
-    "name": "Mixed Cut Tennis Chain",
-    "category": "chains",
-    "tag": "",
-    "newin": false,
-    "description": "Round, pear and marquise stones in one line. White gold.",
-    "images": [
-      "img/tennis-white-tray.jpg"
-    ],
-    "options": [
-      {
-        "label": "Length",
-        "choices": [
-          "18\"",
-          "20\"",
-          "22\""
-        ]
-      },
-      {
-        "label": "Metal",
-        "choices": [
-          "White gold",
-          "Rose gold"
-        ]
-      }
-    ],
-    "specs": [
-      {
-        "label": "Stones",
-        "value": "Round, pear, marquise"
-      }
-    ]
-  },
-  {
-    "id": "c5",
-    "name": "Cuban and Tennis Stack",
-    "category": "chains",
-    "tag": "",
-    "newin": false,
-    "description": "A Cuban link layered with tennis chains.",
-    "images": [
-      "img/chain-stack.jpg"
-    ],
-    "options": [
-      {
-        "label": "Length",
-        "choices": [
-          "18\"",
-          "20\"",
-          "22\""
-        ]
-      }
-    ],
-    "specs": [
-      {
-        "label": "Pieces",
-        "value": "3"
-      }
-    ]
-  },
-  {
     "id": "r1",
-    "name": "Eternity Band Stack",
+    "name": "Eternity Band",
     "category": "rings",
     "tag": "New",
     "newin": true,
-    "description": "Large round brilliant eternity bands in white and rose gold. Wear one or stack all three.",
+    "description": "Eternity Band Made In Different Sizes & Gold",
     "images": [
       "img/rings-stack.jpg",
       "img/rings-close.jpg"
@@ -772,17 +711,48 @@
         "label": "Metal",
         "choices": [
           "White gold",
-          "Rose gold"
+          "Rose gold",
+          "Yellow gold"
         ]
       },
       {
         "label": "Size",
         "choices": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
           "N",
+          "O",
           "P",
+          "Q",
           "R",
-          "T",
-          "V"
+          "S",
+          "T"
+        ]
+      },
+      {
+        "label": "Diamond Pointer Size",
+        "choices": [
+          "10p",
+          "20p",
+          "30p",
+          "40p",
+          "50p",
+          "60p",
+          "70p",
+          "80p",
+          "90p",
+          "1ct"
         ]
       }
     ],
@@ -794,6 +764,10 @@
       {
         "label": "Setting",
         "value": "Claw, all the way round"
+      },
+      {
+        "label": "Diamond",
+        "value": "VVS1 Lab"
       }
     ]
   },
