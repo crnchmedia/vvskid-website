@@ -883,6 +883,9 @@ if(HJ){
     hero.insertAdjacentHTML('afterbegin',sl.map((x,i)=>{const im=esc(clean(x.image)),f=Math.max(0,Math.min(100,+x.focus||50));
       return `<div class="slide${i?'':' on'}" data-h="${esc(esc(x.caption||''))}|"><div class="im" style="background-image:url(${im});background-position:center ${f}%"></div>${x.video?`<video class="im vid" src="${esc(clean(x.video))}" poster="${im}" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>`:''}</div>`;}).join(''));
     document.getElementById('hh').innerHTML=`<span class="tt">${esc(sl[0].caption||'')}</span>`;}
+  const rl=(HJ.reels||[]).filter(x=>x&&x.video);
+  if(rl.length)document.querySelector('.rrail').innerHTML=rl.map(x=>{const f=esc(x.link||'watches'),g=['watches','eyewear'].includes(f)?f:'jewellery';
+    return `<a class="reel" href="#${g}" data-f="${f}"><video src="${esc(clean(x.video))}"${x.poster?` poster="${esc(clean(x.poster))}"`:''} muted loop playsinline preload="none"></video><span class="rc"><span class="nm">${esc(x.caption||'')}</span><span class="lab">Shop</span></span></a>`;}).join('');
   const hr=(HJ.hours||[]).filter(x=>x&&x.days&&x.time);
   if(hr.length){document.getElementById('hrs-visit').innerHTML=hr.map(x=>`<li><span>${esc(x.days)}</span><span>${esc(x.time)}</span></li>`).join('');
     document.getElementById('hrs-foot').innerHTML=hr.map(x=>`${esc(x.days)} &nbsp;${esc(x.time)}`).join('<br>');}

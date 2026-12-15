@@ -121,6 +121,13 @@ main{max-width:1200px;margin:0 auto;padding:24px 20px 120px}
 .addrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding:8px 0;font-weight:600}
 .addrow:hover{color:#fff}
 
+/* wrist videos */
+.rl{display:grid;grid-template-columns:150px 1fr;gap:20px;background:var(--p2);border:1px solid var(--ln);border-radius:18px;padding:16px;margin-bottom:14px}
+.rl .rv{position:relative;aspect-ratio:9/16;border-radius:12px;background:#222;overflow:hidden}
+.rl .rv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rl .rv .num{position:absolute;left:8px;top:8px;background:#fff;color:#000;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px}
+.rl select{width:100%}
+@media(max-width:860px){.rl{grid-template-columns:110px 1fr;gap:14px;padding:12px}}
 /* slides */
 .slide{display:grid;grid-template-columns:220px 1fr;gap:20px;background:var(--p2);border:1px solid var(--ln);border-radius:18px;padding:16px;margin-bottom:14px}
 .prev{position:relative;aspect-ratio:4/5;border-radius:12px;background:#222 center/cover;overflow:hidden}
@@ -184,7 +191,7 @@ input[type=range]{padding:0;height:4px;border:0;background:#333;accent-color:#ff
 <section id="app" class="hide">
   <header>
     <img src="../img/vvs-kid-wordmark-white.svg" alt="VVSKID">
-    <nav class="tabs"><button class="tab on" data-tab="products">Products</button><button class="tab" data-tab="home">Homepage</button><button class="tab" data-tab="thumbs">Thumbnails</button><button class="tab" data-tab="info">Shop info</button></nav>
+    <nav class="tabs"><button class="tab on" data-tab="products">Products</button><button class="tab" data-tab="home">Homepage</button><button class="tab" data-tab="reels">Wrist videos</button><button class="tab" data-tab="thumbs">Thumbnails</button><button class="tab" data-tab="info">Shop info</button></nav>
     <div class="sp"></div>
     <span id="status">All changes live</span>
     <span id="pubwrap"><button class="pill w" id="pub" disabled>Publish changes</button></span>
@@ -234,6 +241,15 @@ input[type=range]{padding:0;height:4px;border:0;background:#333;accent-color:#ff
         </div>
       </div>
     </div>
+    <div id="v-reels" class="hide">
+      <div class="ed">
+        <h2 class="lr" style="margin-bottom:22px">On the wrist videos<button class="q" data-q="reels" type="button">?</button></h2><div class="help" data-h="reels"></div>
+        <p class="hint" style="font-size:15px;margin:-12px 0 20px">The short upright videos in the <b style="color:#fff">On the wrist</b> row on the homepage, in this order. Tap <b style="color:#fff">Change video</b> to swap one, or <b style="color:#fff">+ Add video</b> for a new one, then press <b style="color:#fff">Publish changes</b>.</p>
+        <div id="reels"></div>
+        <button class="pill w" id="addreel" style="height:48px;padding:0 26px">+ Add video</button>
+        <p class="hint" style="margin-top:14px">MP4 only, max 10MB each. Best: filmed upright on your phone, about 5MB and under 15 seconds. Up to 12 videos.</p>
+      </div>
+    </div>
     <div id="v-home" class="hide">
       <div class="ed" style="margin-bottom:24px">
         <h2 class="lr" style="margin-bottom:22px">Top banner<button class="q" data-q="banner" type="button">?</button></h2><div class="help" data-h="banner"></div>
@@ -260,7 +276,7 @@ input[type=range]{padding:0;height:4px;border:0;background:#333;accent-color:#ff
   <h3>How your dashboard works</h3>
   <p class="hint" style="font-size:14px">Four steps. You can open this again any time with the <b style="color:#fff">? Help</b> button.</p>
   <ol>
-    <li><span><b>Pick what to change.</b> Use <b>Products</b> for your pieces, <b>Homepage</b> for the big slideshow and the top banner, <b>Thumbnails</b> for the category and Services photos, or <b>Shop info</b> for opening hours, WhatsApp, phone, email and socials.</span></li>
+    <li><span><b>Pick what to change.</b> Use <b>Products</b> for your pieces, <b>Homepage</b> for the big slideshow and the top banner, <b>Wrist videos</b> for the On the wrist videos, <b>Thumbnails</b> for the category and Services photos, or <b>Shop info</b> for opening hours, WhatsApp, phone, email and socials.</span></li>
     <li><span><b>Make your changes.</b> Tap a product to edit it, or <b>+ New</b> to add one. Tap any blue <b style="color:#b9c8ff">?</b> for a quick explanation.</span></li>
     <li><span><b>Press Publish changes.</b> Nothing goes on the website until you do, so you can't break anything by trying things out.</span></li>
     <li><span><b>Check the website.</b> Changes show within a minute or two. Refresh the page if you don't see them yet.</span></li>
@@ -298,6 +314,7 @@ const HELP = {
   hours: 'Shown on the <b>Visit</b> page and in the website footer. Left box is the day or days (e.g. <b>Monday – Friday</b>), right box is the time (e.g. <b>10am – 6pm</b> or <b>By appointment</b>). For a one-off like Christmas, add a line such as <b>24 December</b> / <b>Closed</b>, and remove it afterwards.',
   arrange: '<b>Move up / Move down</b> changes where the piece sits on the website. <b>Duplicate</b> makes a copy so you can add a similar piece quickly. <b>Delete</b> removes it from the website once you publish.',
   banner: 'The short messages that rotate in the thin bar at the very top of the website, e.g. <b>Christmas orders now open</b>. Keep each one short. Use the arrows to change the order.',
+  reels: 'The upright videos in the <b>On the wrist</b> row on the homepage. Each one plays on its own and links to a section of the shop. <b>Caption</b> is the short line shown on the video. <b>Opens</b> is where the shop goes when someone taps it. Use <b>Up</b> and <b>Down</b> to change the order.',
   slides: 'The big photos at the top of the homepage, shown in this order. Each one needs a photo and a short caption. You can also add a video (MP4, max 10MB, ideally about 5MB and under 15 seconds). The photo shows while the video loads.',
   caption: 'The words shown over the photo. Keep it short and plain, e.g. <b>Rose gold Day-Date and custom bracelet</b>.',
   focus: 'On phones the photo gets cropped. Slide left to keep the <b>top</b> of the photo in view, right to keep the <b>bottom</b>. The preview shows what it will look like.',
@@ -397,6 +414,7 @@ document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
   $('#v-products').classList.toggle('hide', t.dataset.tab!=='products');
   $('#v-home').classList.toggle('hide', t.dataset.tab!=='home');
+  $('#v-reels').classList.toggle('hide', t.dataset.tab!=='reels');
   $('#v-thumbs').classList.toggle('hide', t.dataset.tab!=='thumbs');
   $('#v-info').classList.toggle('hide', t.dataset.tab!=='info');
   scrollTo(0,0);
@@ -446,6 +464,56 @@ async function addVideo(){
   pending[path] = {base64: await readB64(f), url: URL.createObjectURL(f)};
   busy(false); return path;
 }
+
+async function makePoster(url,name){
+  // grab a still from the video so something shows before it plays
+  try{
+    const v=document.createElement('video'); v.muted=true; v.playsInline=true; v.preload='auto'; v.src=url;
+    await new Promise((res,rej)=>{ v.onloadeddata=res; v.onerror=rej; setTimeout(rej,8000); });
+    await new Promise(res=>{ v.onseeked=res; v.currentTime=Math.min(0.5,(v.duration||1)/2); setTimeout(res,3000); });
+    const k=Math.min(1,1080/Math.max(v.videoWidth,v.videoHeight)); const c=document.createElement('canvas'); c.width=Math.round(v.videoWidth*k); c.height=Math.round(v.videoHeight*k);
+    c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.82)); if(!blob) return '';
+    const path='vid/'+slugify(name)+'-'+stamp()+'.jpg';
+    pending[path]={base64:await readB64(blob),url:URL.createObjectURL(blob)}; return path;
+  }catch(e){ return ''; }
+}
+async function addReelVideo(){
+  const v=await addVideo(); if(!v) return null;
+  busy(true,'Preparing video'); const poster=await makePoster(pending[v].url,v.split('/').pop()); busy(false);
+  return {video:v,poster};
+}
+const REEL_LINKS={watches:'Watches',jewellery:'Jewellery (all)',chains:'Chains',rings:'Rings',bracelets:'Bracelets',custom:'Custom pieces',eyewear:'Eyewear'};
+function renderReels(){
+  const r=(D.home.reels ||= []);
+  $('#reels').innerHTML = r.length ? r.map((x,i)=>`
+    <div class="rl">
+      <div class="rv"><video src="${esc(src(x.video))}"${x.poster?` poster="${esc(src(x.poster))}"`:''} muted loop playsinline autoplay preload="metadata"></video><span class="num">${i+1}</span></div>
+      <div>
+        <div class="lab" style="margin-bottom:14px">Video ${i+1}</div>
+        <div class="f"><span class="lab">Caption</span><input data-rl="${i}" data-f="caption" value="${esc(x.caption)}" placeholder="e.g. Diamond set Rolex Day-Date 40"></div>
+        <div class="f"><span class="lab">Opens</span><select data-rl="${i}" data-f="link">${Object.entries(REEL_LINKS).map(([k,l])=>`<option value="${k}"${x.link===k?' selected':''}>${l}</option>`).join('')}</select></div>
+        <div class="acts" style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="pill sm" data-ra="vid" data-n="${i}">Change video</button>
+          <button class="pill sm" data-ra="up" data-n="${i}" ${i?'':'disabled'}>↑ Up</button>
+          <button class="pill sm" data-ra="down" data-n="${i}" ${i<r.length-1?'':'disabled'}>↓ Down</button>
+          <button class="pill sm del" data-ra="x" data-n="${i}">Delete</button>
+        </div>
+      </div>
+    </div>`).join('') : '<div class="empty" style="margin-bottom:16px">No videos yet. The homepage shows the original set until you add some.</div>';
+}
+$('#v-reels').addEventListener('input', e => { const t=e.target; if(t.dataset.rl==null) return; D.home.reels[+t.dataset.rl][t.dataset.f]=t.value; mark(); });
+$('#v-reels').addEventListener('change', e => { const t=e.target; if(t.dataset.rl==null) return; D.home.reels[+t.dataset.rl][t.dataset.f]=t.value; mark(); });
+$('#v-reels').addEventListener('click', async e => {
+  const r=(D.home.reels ||= []), mv=(arr,i,j)=>{const [x]=arr.splice(i,1);arr.splice(j,0,x);};
+  if(e.target.closest('#addreel')){ if(r.length>=12) return toast('Up to 12 videos. Delete one first.',true); const nv=await addReelVideo(); if(!nv) return; r.push({...nv,caption:'',link:'watches'}); renderReels(); mark(); const ins=$('#reels').querySelectorAll('[data-f=caption]'); ins[ins.length-1].focus(); return; }
+  const b=e.target.closest('[data-ra]'); if(!b) return; const n=+b.dataset.n, a=b.dataset.ra;
+  if(a==='vid'){ const nv=await addReelVideo(); if(!nv) return; r[n].video=nv.video; if(nv.poster) r[n].poster=nv.poster; else delete r[n].poster; }
+  if(a==='up') mv(r,n,n-1);
+  if(a==='down') mv(r,n,n+1);
+  if(a==='x'){ if(!confirm('Delete this video from the homepage?')) return; r.splice(n,1); }
+  renderReels(); mark();
+});
 
 /* ---------- products ---------- */
 function renderList(){
@@ -559,6 +627,7 @@ function thumbCards(list){
 }
 function renderHome(){
   const h = D.home;
+  renderReels();
   if(!h.hours) h.hours=[];
   if(!h.info) h.info={};
   document.querySelectorAll('#v-info [data-i]').forEach(el=>{ el.value = h.info[el.dataset.i] || ''; });

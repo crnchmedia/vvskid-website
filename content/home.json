@@ -109,5 +109,37 @@
     "snapchat": "vvskidjewellers",
     "tiktok": "vvskidjewellers",
     "x": "vvskidjewellers"
-  }
+  },
+  "reels": [
+    {
+      "video": "vid/reel-wrist.mp4",
+      "poster": "vid/reel-wrist.jpg",
+      "caption": "Fully diamond set Rolex Day-Date 41, Arabic dial",
+      "link": "watches"
+    },
+    {
+      "video": "vid/reel-iced-dj.mp4",
+      "poster": "vid/reel-iced-dj.jpg",
+      "caption": "Audemars Piguet Royal Oak bust down with double tennis bracelets",
+      "link": "watches"
+    },
+    {
+      "video": "vid/reel-tennis.mp4",
+      "poster": "vid/reel-tennis.jpg",
+      "caption": "Mixed cut tennis chains",
+      "link": "jewellery"
+    },
+    {
+      "video": "vid/reel-rings.mp4",
+      "poster": "vid/reel-rings.jpg",
+      "caption": "Eternity band stack",
+      "link": "rings"
+    },
+    {
+      "video": "vid/reel-lifestyle.mp4",
+      "poster": "vid/reel-lifestyle.jpg",
+      "caption": "Cartier handover",
+      "link": "watches"
+    }
+  ]
 }

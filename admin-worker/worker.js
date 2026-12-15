@@ -139,7 +139,19 @@ function cleanHome(h) {
     instagram: handle(i.instagram), snapchat: handle(i.snapchat), tiktok: handle(i.tiktok), x: handle(i.x),
   };
   if (info.whatsapp.replace(/\D/g, '').length < 10) throw new Error('Please enter a full WhatsApp number, e.g. 07392 765858');
-  return { banner, slides, thumbs, hours, info };
+  const REEL_LINKS = ['watches', 'jewellery', 'chains', 'rings', 'bracelets', 'custom', 'eyewear'];
+  const reels = (Array.isArray(h.reels) ? h.reels : [])
+    .map((r) => {
+      const video = mediaPath(r && r.video);
+      if (!video || !video.endsWith('.mp4')) return null;
+      const o = { video, caption: str(r.caption, 120), link: REEL_LINKS.includes(r && r.link) ? r.link : 'watches' };
+      const poster = mediaPath(r.poster);
+      if (poster && !poster.endsWith('.mp4')) o.poster = poster;
+      return o;
+    })
+    .filter(Boolean)
+    .slice(0, 12);
+  return { banner, slides, thumbs, hours, info, reels };
 }
 
 function cleanProducts(list) {
