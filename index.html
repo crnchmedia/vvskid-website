@@ -606,10 +606,13 @@ footer.ft{border-top:1px solid var(--ln);padding:44px 40px 0;max-width:1440px;ma
 .pill.full{white-space:normal;height:auto;min-height:50px;padding:12px 20px;text-align:center;line-height:1.35}
 @media (max-width:900px){.card .cic{font-size:8px;letter-spacing:.14em;gap:5px}.card .cic svg{width:10px;height:10px}.card .ph .tag.po{top:40px}}
 .gempty{display:none;padding:40px 0 10px;font-size:15px;color:var(--st);font-weight:300}
-.wbox{grid-template-columns:1fr!important}.wtx .drop{max-width:520px}.wglobe{position:relative;width:100%;margin:6px 0 0;aspect-ratio:16/8;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
-.wglobe:active{cursor:grabbing}.wglobe canvas{width:100%;height:100%;display:block}
+.wbox{grid-template-columns:1fr!important}.wtx .drop{max-width:520px}.wglobe{position:relative;width:100%;margin:6px 0 0;aspect-ratio:16/8;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.wglobe:active{cursor:grabbing}.wglobe canvas{width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);}
 .ghint{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:9.5px;color:var(--st);letter-spacing:.22em}
 @media (max-width:900px){.wglobe{aspect-ratio:1/1}}
+.gz{position:absolute;right:14px;bottom:14px;z-index:2;display:flex;flex-direction:column;gap:6px}
+.gz button{width:34px;height:34px;border-radius:50%;border:1px solid #2a2a2a;background:#0a0a0a;color:#cfcfcf;font-size:17px;line-height:1;display:grid;place-items:center}
+.gz button:hover{border-color:#fff;color:#fff}
 </style>
 </head>
 <body>
@@ -687,7 +690,7 @@ footer.ft{border-top:1px solid var(--ln);padding:44px 40px 0;max-width:1440px;ma
     </div>
     <div class="wship">Free insured shipping worldwide</div><div class="wcol">Or collect in store, Hatton Garden</div>
   </div>
-  <div class="wglobe"><canvas id="globe" role="img" aria-label="Spinning globe with VVSKID marks on cities around the world, including London, New York, Los Angeles, Dubai, Amsterdam, Berlin, Warsaw and Rome"></canvas></div>
+  <div class="wglobe"><div class="gz"><button type="button" data-z="+" aria-label="Zoom in">+</button><button type="button" data-z="-" aria-label="Zoom out">&minus;</button></div><canvas id="globe" role="img" aria-label="Spinning globe with VVSKID marks on cities around the world, including London, New York, Los Angeles, Dubai, Amsterdam, Berlin, Warsaw and Rome"></canvas></div>
 </div></div></section>
 
 <!-- NEW IN RAIL -->
