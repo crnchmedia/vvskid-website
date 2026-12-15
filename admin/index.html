@@ -299,6 +299,7 @@ const $ = s => document.querySelector(s);
 const HELP = {
   name: 'The name customers see on the card and product page. Keep it clear and factual, e.g. <b>Fully Diamond Set 41, Blue Arabic Dial</b>.',
   category: 'Which section of the website the piece shows up in: Watches, Chains, Rings, Bracelets, Eyewear or Custom.',
+  brand: 'Eyewear only. Decides whether the frames appear under <b>Cartier</b> or <b>Maybach</b> in the Eyewear menu and filters on the website.',
   style: 'Watches only. Decides which filter it appears under on the Watches page: Fully diamond set, Two-tone, Solid gold or Classic.',
   preowned: 'Tick this for second-hand pieces. A white <b>Pre-owned</b> tag shows on the product card and product page, and the watch appears under <b>Pre-owned</b> in the Watches menu. It uses the label box below, so the label changes to Pre-owned.',
   tag: 'A small label on the product card, like <b>New</b>, <b>Signature</b>, <b>Best seller</b> or <b>Sold</b>. Leave it blank for no label.',
@@ -333,6 +334,7 @@ document.addEventListener('click', e => {
 const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const CATS = {watches:'Watches',chains:'Chains',rings:'Rings',bracelets:'Bracelets',eyewear:'Eyewear',custom:'Custom'};
 const STYLES = {iced:'Fully diamond set',twotone:'Two-tone',gold:'Solid gold',classic:'Classic'};
+const BRANDS = {cartier:'Cartier',maybach:'Maybach'};
 const PRE = {watches:'w',chains:'c',rings:'r',bracelets:'b',eyewear:'e',custom:'x'};
 
 let token = localStorage.getItem('vvsadm') || '';
@@ -522,7 +524,7 @@ function renderList(){
   Object.keys(CATS).forEach(cat=>{
     const rows = D.products.map((p,i)=>[p,i]).filter(([p])=>p.category===cat && (!q || (p.name+' '+p.description+' '+p.tag).toLowerCase().includes(q)));
     if(!rows.length) return;
-    html += `<div class="grp lab">${CATS[cat]} · ${rows.length}</div>` + rows.map(([p,i])=>`<button class="it${i===sel?' on':''}" data-i="${i}"><span class="th" style="background-image:url('${esc(src(p.images[0]))}')"></span><span><div class="nm">${esc(p.name||'Untitled product')}</div><div class="ct">${p.newin?'New In · ':''}${(()=>{const k=p.category==='watches'&&p.style?STYLES[p.style]:CATS[p.category];return (p.tag&&p.tag.toLowerCase()!==k.toLowerCase()?esc(p.tag)+' · ':'')+k;})()}</div></span></button>`).join('');
+    html += `<div class="grp lab">${CATS[cat]} · ${rows.length}</div>` + rows.map(([p,i])=>`<button class="it${i===sel?' on':''}" data-i="${i}"><span class="th" style="background-image:url('${esc(src(p.images[0]))}')"></span><span><div class="nm">${esc(p.name||'Untitled product')}</div><div class="ct">${p.newin?'New In · ':''}${(()=>{const k=p.category==='watches'&&p.style?STYLES[p.style]:p.category==='eyewear'&&BRANDS[p.style]?'Eyewear · '+BRANDS[p.style]:CATS[p.category];return (p.tag&&p.tag.toLowerCase()!==k.toLowerCase()?esc(p.tag)+' · ':'')+k;})()}</div></span></button>`).join('');
   });
   $('#plist').innerHTML = html || '<div class="empty">No products found.</div>';
 }
@@ -548,7 +550,7 @@ function renderEd(){
     <div class="f"><span class="lr"><span class="lab">Product name</span>${q('name')}</span>${hb('name')}<input data-k="name" value="${esc(p.name)}" placeholder="e.g. Fully Diamond Set 41, Blue Arabic Dial"></div>
     <div class="row2">
       <div class="f"><span class="lr"><span class="lab">Category</span>${q('category')}</span>${hb('category')}<select data-k="category">${Object.entries(CATS).map(([v,l])=>`<option value="${v}"${p.category===v?' selected':''}>${l}</option>`).join('')}</select></div>
-      ${p.category==='watches'?`<div class="f"><span class="lr"><span class="lab">Watch style</span>${q('style')}</span>${hb('style')}<select data-k="style">${Object.entries(STYLES).map(([v,l])=>`<option value="${v}"${p.style===v?' selected':''}>${l}</option>`).join('')}</select></div>`:'<div></div>'}
+      ${p.category==='watches'?`<div class="f"><span class="lr"><span class="lab">Watch style</span>${q('style')}</span>${hb('style')}<select data-k="style">${Object.entries(STYLES).map(([v,l])=>`<option value="${v}"${p.style===v?' selected':''}>${l}</option>`).join('')}</select></div>`:p.category==='eyewear'?`<div class="f"><span class="lr"><span class="lab">Eyewear brand</span>${q('brand')}</span>${hb('brand')}<select data-k="style">${p.style&&BRANDS[p.style]?'':'<option value="" selected>Choose Cartier or Maybach</option>'}${Object.entries(BRANDS).map(([v,l])=>`<option value="${v}"${p.style===v?' selected':''}>${l}</option>`).join('')}</select></div>`:'<div></div>'}
     </div>
     <div class="f"><span class="lr"><span class="lab">Homepage</span>${q('newin')}</span>${hb('newin')}<label class="tick"><input type="checkbox" data-k="newin" ${p.newin?'checked':''}><span>Show in <b>New In</b> on the homepage</span></label></div>
     <div class="f"><span class="lr"><span class="lab">Pre-owned</span>${q('preowned')}</span>${hb('preowned')}<label class="tick"><input type="checkbox" data-k="preowned" ${/pre[\s-]?owned/i.test(p.tag||'')?'checked':''}><span>Show a <b>Pre-owned</b> tag on this piece</span></label></div>
@@ -586,7 +588,7 @@ $('#ped').addEventListener('input', e => {
   if(t.dataset.k==='newin'){ p.newin=t.checked; renderList(); mark(); return; }
   if(t.dataset.k==='preowned'){ p.tag=t.checked?'Pre-owned':''; renderList(); renderEd(); mark(); return; }
   if(t.dataset.k){ p[t.dataset.k]=t.value;
-    if(t.dataset.k==='category'){ if(t.value==='watches'){p.style=p.style||'iced';} else delete p.style; renderEd(); }
+    if(t.dataset.k==='category'){ if(t.value==='watches'){p.style=STYLES[p.style]?p.style:'iced';} else if(t.value==='eyewear'){p.style=BRANDS[p.style]?p.style:'cartier';} else delete p.style; renderEd(); }
     if(t.dataset.k==='name') $('#ped h2').textContent = t.value || 'New product';
     renderList();
   }

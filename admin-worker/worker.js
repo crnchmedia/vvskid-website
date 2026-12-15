@@ -166,6 +166,7 @@ function cleanProducts(list) {
     o.name = str(p.name, 140);
     o.category = CATS.includes(p.category) ? p.category : 'custom';
     if (o.category === 'watches' && STYLES.includes(p.style)) o.style = p.style;
+    if (o.category === 'eyewear' && ['cartier', 'maybach'].includes(p.style)) o.style = p.style;
     o.tag = str(p.tag, 30);
     o.newin = p.newin === true;
     o.description = str(p.description, 1500);
