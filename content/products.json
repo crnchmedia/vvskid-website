@@ -519,15 +519,14 @@
       {
         "label": "Bezel",
         "choices": [
-          "Large round",
-          "Baguette"
+          "double row"
         ]
       }
     ],
     "specs": [
       {
         "label": "Metal",
-        "value": "Steel and 18k rose gold"
+        "value": "Stainless and 18k rose gold"
       },
       {
         "label": "Bezel",
@@ -540,7 +539,7 @@
     "name": "Diamond Set Octagon, Arabic Dial",
     "category": "watches",
     "style": "iced",
-    "tag": "",
+    "tag": "made to order",
     "newin": false,
     "description": "Fully mosaic set octagon with a pavé dial and black Arabic numerals.",
     "images": [
