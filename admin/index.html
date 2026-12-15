@@ -284,6 +284,7 @@ const HELP = {
   name: 'The name customers see on the card and product page. Keep it clear and factual, e.g. <b>Fully Diamond Set 41, Blue Arabic Dial</b>.',
   category: 'Which section of the website the piece shows up in: Watches, Chains, Rings, Bracelets, Eyewear or Custom.',
   style: 'Watches only. Decides which filter it appears under on the Watches page: Fully diamond set, Two-tone, Solid gold or Classic.',
+  preowned: 'Tick this for second-hand pieces. A white <b>Pre-owned</b> tag shows on the product card and product page, and the watch appears under <b>Pre-owned</b> in the Watches menu. It uses the label box below, so the label changes to Pre-owned.',
   tag: 'A small label on the product card, like <b>New</b>, <b>Signature</b>, <b>Best seller</b> or <b>Sold</b>. Leave it blank for no label.',
   description: 'One or two short sentences about the piece. Straight to the point. Say <b>diamond set</b>, never "iced".',
   photos: 'Up to <b>12 photos</b> per product. Tap <b>Add photos</b> to upload from your phone or computer. The first photo is the main one on the card. Use the arrows to change the order and ✕ to remove one. Big photos are made smaller automatically so the site stays fast.',
@@ -482,7 +483,8 @@ function renderEd(){
       ${p.category==='watches'?`<div class="f"><span class="lr"><span class="lab">Watch style</span>${q('style')}</span>${hb('style')}<select data-k="style">${Object.entries(STYLES).map(([v,l])=>`<option value="${v}"${p.style===v?' selected':''}>${l}</option>`).join('')}</select></div>`:'<div></div>'}
     </div>
     <div class="f"><span class="lr"><span class="lab">Homepage</span>${q('newin')}</span>${hb('newin')}<label class="tick"><input type="checkbox" data-k="newin" ${p.newin?'checked':''}><span>Show in <b>New In</b> on the homepage</span></label></div>
-    <div class="f"><span class="lr"><span class="lab">Label on the card</span>${q('tag')}</span>${hb('tag')}<input data-k="tag" value="${esc(p.tag)}" list="tags" placeholder="Optional, e.g. New"><datalist id="tags"><option>New</option><option>Signature</option><option>Best seller</option><option>Two-tone</option><option>Solid gold</option><option>Custom</option><option>Sold</option></datalist><div class="hint">Leave blank for no label.</div></div>
+    <div class="f"><span class="lr"><span class="lab">Pre-owned</span>${q('preowned')}</span>${hb('preowned')}<label class="tick"><input type="checkbox" data-k="preowned" ${/pre[\s-]?owned/i.test(p.tag||'')?'checked':''}><span>Show a <b>Pre-owned</b> tag on this piece</span></label></div>
+    <div class="f"><span class="lr"><span class="lab">Label on the card</span>${q('tag')}</span>${hb('tag')}<input data-k="tag" value="${esc(p.tag)}" list="tags" placeholder="Optional, e.g. New"><datalist id="tags"><option>Pre-owned</option><option>New</option><option>Signature</option><option>Best seller</option><option>Two-tone</option><option>Solid gold</option><option>Custom</option><option>Sold</option></datalist><div class="hint">Leave blank for no label.</div></div>
     <div class="f"><span class="lr"><span class="lab">Description</span>${q('description')}</span>${hb('description')}<textarea data-k="description" placeholder="One or two short sentences.">${esc(p.description)}</textarea></div>
 
     <div class="sec"><span class="lr"><span class="lab">Photos</span>${q('photos')}</span>${hb('photos')}
@@ -514,6 +516,7 @@ function renderEd(){
 $('#ped').addEventListener('input', e => {
   const p = D.products[sel]; if(!p) return; const t=e.target;
   if(t.dataset.k==='newin'){ p.newin=t.checked; renderList(); mark(); return; }
+  if(t.dataset.k==='preowned'){ p.tag=t.checked?'Pre-owned':''; renderList(); renderEd(); mark(); return; }
   if(t.dataset.k){ p[t.dataset.k]=t.value;
     if(t.dataset.k==='category'){ if(t.value==='watches'){p.style=p.style||'iced';} else delete p.style; renderEd(); }
     if(t.dataset.k==='name') $('#ped h2').textContent = t.value || 'New product';
