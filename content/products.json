@@ -536,12 +536,12 @@
   },
   {
     "id": "w16",
-    "name": "Diamond Set Octagon, Arabic Dial",
+    "name": "Audemars Piguet Royal Oak",
     "category": "watches",
     "style": "iced",
     "tag": "made to order",
     "newin": false,
-    "description": "Fully mosaic set octagon with a pavé dial and black Arabic numerals.",
+    "description": "Audemars Piguet Royal Oak\nDial : Black arabic\nDiamond clarity : VVS1 Lab \nCase Size : 33mm\nWatch Only - No Box Included",
     "images": [
       "img/octagon-arabic.jpg"
     ],
@@ -549,15 +549,14 @@
       {
         "label": "Dial",
         "choices": [
-          "Black Arabic",
-          "Baguette markers"
+          "Black Arabic"
         ]
       }
     ],
     "specs": [
       {
-        "label": "Dial",
-        "value": "Pavé, Arabic numerals"
+        "label": "Diamond Clarity",
+        "value": "VVS1"
       }
     ]
   },
