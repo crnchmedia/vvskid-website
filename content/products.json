@@ -151,8 +151,7 @@
       {
         "label": "Bracelet",
         "choices": [
-          "Oyster",
-          "Jubilee"
+          "Oyster"
         ]
       }
     ],
@@ -562,7 +561,7 @@
   },
   {
     "id": "w17",
-    "name": "Octagon, Sunrise Custom Dial",
+    "name": "Audemars Piguet X Swatch",
     "category": "watches",
     "style": "iced",
     "tag": "Custom dial",
