@@ -591,9 +591,9 @@
   },
   {
     "id": "c1",
-    "name": "Diamond Set Cuban Link and Pendant Set",
+    "name": "Miami Raised Pointer X Pear Bezel Set Diamond Cuban",
     "category": "chains",
-    "tag": "Best seller",
+    "tag": "made to order",
     "newin": true,
     "description": "Heavy diamond set Cuban link with a baguette pendant on a tennis chain. Buy as a set or separately.",
     "images": [
@@ -605,8 +605,12 @@
         "label": "Length",
         "choices": [
           "18\"",
+          "19",
           "20\"",
-          "22\""
+          "21\"22",
+          "23",
+          "24",
+          "25"
         ]
       },
       {
@@ -614,13 +618,14 @@
         "choices": [
           "White gold",
           "Yellow gold",
-          "Rose gold"
+          "Rose gold",
+          "silver925"
         ]
       }
     ],
     "specs": [
       {
-        "label": "Cuban",
+        "label": "s",
         "value": "Fully set"
       },
       {
