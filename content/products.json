@@ -276,7 +276,7 @@
     "style": "twotone",
     "tag": "Sold",
     "newin": false,
-    "description": "Chocolate sunburst dial and Jubilee bracelet with a hand-set diamond bezel.",
+    "description": "Rolex Datejust 41mm \nChocolate Baton Dial\nCustom Diamond Bezel - 1 Row, With Side Set\nVVS1 Lab Diamond 3.2mm - 13 Pointers",
     "images": [
       "img/dj-twotone-choc.jpg",
       "img/img-1121-mxnu920hy27.jpg",
@@ -287,8 +287,7 @@
       {
         "label": "Bezel",
         "choices": [
-          "Diamond",
-          "Fluted"
+          "Diamond"
         ]
       }
     ],
