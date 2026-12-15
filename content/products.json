@@ -561,35 +561,33 @@
   },
   {
     "id": "w17",
-    "name": "Audemars Piguet X Swatch",
-    "category": "watches",
-    "style": "iced",
-    "tag": "Custom dial",
+    "name": "Audemars Piguet X Swatch Iced Out Case",
+    "category": "custom",
+    "tag": "in stock",
     "newin": false,
-    "description": "Diamond set bezel, turquoise dial and yellow accents. A one-off custom colourway.",
+    "description": "Custom swatch case , vvs1 lab diamonds , mosaic set with pear & round diamonds , perfect for bags and accessories , includes box",
     "images": [
       "img/watch-octagon.jpg"
     ],
     "options": [
       {
-        "label": "Dial",
+        "label": "case metal",
         "choices": [
-          "Turquoise",
-          "Black",
-          "Blue"
+          "silver 925",
+          "9k gold",
+          "14k gold",
+          "18k gold"
+        ]
+      },
+      {
+        "label": "diamond",
+        "choices": [
+          "natural",
+          "lab"
         ]
       }
     ],
-    "specs": [
-      {
-        "label": "Bezel",
-        "value": "Diamond set"
-      },
-      {
-        "label": "Dial",
-        "value": "Custom"
-      }
-    ]
+    "specs": []
   },
   {
     "id": "c1",
