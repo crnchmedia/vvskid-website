@@ -371,9 +371,9 @@
     "name": "Rolex Datejust 36mm Blue Diamond Dial",
     "category": "watches",
     "style": "classic",
-    "tag": "",
-    "newin": false,
-    "description": "Blue sunburst dial with diamond markers, fluted bezel and Jubilee bracelet. Ready to wear or ice to order.",
+    "tag": "in stock",
+    "newin": true,
+    "description": "Rolex Datejust 36mm\nDial : Diamond blue dial \nModel : 116234\nPre Owned",
     "images": [
       "img/dj-blue-fluted.jpg"
     ],
@@ -381,8 +381,7 @@
       {
         "label": "Option",
         "choices": [
-          "As shown",
-          "Diamond set to order"
+          "jubilee"
         ]
       }
     ],
