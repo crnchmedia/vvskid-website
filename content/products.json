@@ -266,7 +266,37 @@
   },
   {
     "id": "w6",
-    "name": "Rolex Datejust 41mm Diamond Rhodium Dial",
+    "name": "Rolex Datejust 41mm Diamond  Dial",
+    "category": "watches",
+    "style": "iced",
+    "tag": "In Stock",
+    "newin": true,
+    "description": "Rolex Datejust 41mm \nDial : Dia \nModel : 126300\nRound Cut Pave Set\nDiamond Carat Weight : 26ct Rounds \nDiamond Clarity : VVS1 Lab Diamonds, D/F Colour\nCase & Bracelet All Authentic \nIncludes Box & Papers",
+    "images": [
+      "img/skid-logo-512x512-exact-mxqitgkf56t.jpg"
+    ],
+    "options": [
+      {
+        "label": "Bracelet",
+        "choices": [
+          "oyster"
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "label": "Case",
+        "value": "41mm"
+      },
+      {
+        "label": "Dial",
+        "value": ""
+      }
+    ]
+  },
+  {
+    "id": "w22",
+    "name": "Rolex Datejust 41mm Diamond Rhodium Dial (copy)",
     "category": "watches",
     "style": "iced",
     "tag": "In Stock",
