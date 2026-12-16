@@ -855,11 +855,11 @@
   },
   {
     "id": "b3",
-    "name": "Diamond Set Safety Pin Link Bracelet",
+    "name": "Diamond Paperclip Bracelet",
     "category": "bracelets",
-    "tag": "",
+    "tag": "made to order",
     "newin": false,
-    "description": "Oversized safety pin links, fully set. Shown stacked with a baguette tennis bracelet.",
+    "description": "Diamond paperclip bracelet \nfully diamond set with vvs1 lab diamonds \nperfect diamond bracelet to go with your iced out watch",
     "images": [
       "img/octagon-wrist.jpg"
     ],
@@ -867,9 +867,21 @@
       {
         "label": "Size",
         "choices": [
-          "S",
-          "M",
-          "L"
+          "5\"",
+          "6\"",
+          "7\"",
+          "8\"",
+          "9\""
+        ]
+      },
+      {
+        "label": "Gold",
+        "choices": [
+          "Silver 925",
+          "9K",
+          "14K",
+          "18K",
+          "Platinum"
         ]
       }
     ],
@@ -877,6 +889,10 @@
       {
         "label": "Stones",
         "value": "Round brilliant"
+      },
+      {
+        "label": "Diamond",
+        "value": "VVS1 Lab"
       }
     ]
   },
