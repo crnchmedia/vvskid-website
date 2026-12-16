@@ -20,7 +20,7 @@
     "style": "cartier",
     "tag": "In Stock",
     "newin": true,
-    "description": "Cartier Eyewear\nMaterial : Woods \nColour : Navy Blue",
+    "description": "Cartier Eyewear\nMaterial : Woods \nColour : Navy Blue\nHardware : Silver",
     "images": [
       "img/img-9934-mxnsuto79jn.jpg",
       "img/img-9930-mxnsutpj2hp.jpg",
@@ -917,7 +917,7 @@
     "style": "cartier",
     "tag": "in stock",
     "newin": false,
-    "description": "Cartier Eyewear\nMaterial : Woods \nColour : Red",
+    "description": "Cartier Eyewear\nMaterial : Woods \nColour : Red\nHardware : Gold",
     "images": [
       "img/frames-red.jpg"
     ],
@@ -947,7 +947,7 @@
     "style": "cartier",
     "tag": "in stock",
     "newin": false,
-    "description": "Cartier Eyewear\nMaterial : Woods \nColour : Brown \nHardware : Yellow Gold Plated",
+    "description": "Cartier Eyewear\nMaterial : Woods \nColour : Brown \nHardware : Gold",
     "images": [
       "img/frames-clear.jpg"
     ],
@@ -974,9 +974,10 @@
     "id": "e3",
     "name": "Diamond Set Arm Rimless Frames",
     "category": "eyewear",
+    "style": "cartier",
     "tag": "New",
     "newin": false,
-    "description": "Rimless frames with fully diamond set arms and hinges.",
+    "description": "Cartier Eyewear\nMaterial :\nColour :  \nHardware :",
     "images": [
       "img/frames-iced.jpg"
     ],
