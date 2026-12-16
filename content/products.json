@@ -898,36 +898,31 @@
   },
   {
     "id": "e1",
-    "name": "Diamond Rimless Frames, Wood",
+    "name": "Cartier Woods Red",
     "category": "eyewear",
-    "tag": "",
+    "style": "cartier",
+    "tag": "in stock",
     "newin": false,
-    "description": "Rimless frames with diamond set hardware and wooden arms.",
+    "description": "Cartier Eyewear\nMaterial : Woods \nColour : Red",
     "images": [
-      "img/frames-red.jpg",
-      "img/frames-clear.jpg"
+      "img/frames-red.jpg"
     ],
     "options": [
       {
-        "label": "Arms",
+        "label": "Frame",
         "choices": [
-          "Red wood",
-          "Brown wood",
-          "Blue"
-        ]
-      },
-      {
-        "label": "Metal",
-        "choices": [
-          "Gold",
-          "Silver"
+          "Red wood"
         ]
       }
     ],
     "specs": [
       {
-        "label": "Hardware",
-        "value": "Diamond set"
+        "label": "Frame Hardware",
+        "value": "Silver 925"
+      },
+      {
+        "label": "Diamond",
+        "value": "VVS1 Lab"
       }
     ]
   },
