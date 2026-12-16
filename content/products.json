@@ -1,5 +1,19 @@
 [
   {
+    "id": "w23",
+    "name": "Maybach Sea",
+    "category": "eyewear",
+    "style": "maybach",
+    "tag": "in stock",
+    "newin": true,
+    "description": "Cartier Eyewear\nMaterial : Buffalo Horn \nColour : Exotic Blue\nHardware : Rose",
+    "images": [
+      "img/skid-logo-512x512-exact-mxqiviwcq42.jpg"
+    ],
+    "options": [],
+    "specs": []
+  },
+  {
     "id": "w21",
     "name": "360 Jumbo Diamond Ring",
     "category": "rings",
