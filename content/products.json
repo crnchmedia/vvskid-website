@@ -1,5 +1,19 @@
 [
   {
+    "id": "w19",
+    "name": "Cartier Big Cs",
+    "category": "eyewear",
+    "style": "cartier",
+    "tag": "made to order",
+    "newin": true,
+    "description": "Cartier Eyewear\nMaterial :\nColour :  \nHardware :",
+    "images": [
+      "img/skid-logo-512x512-exact-mxqi7mblswd.jpg"
+    ],
+    "options": [],
+    "specs": []
+  },
+  {
     "id": "w18",
     "name": "Cartier Woods Blue",
     "category": "eyewear",
@@ -964,8 +978,7 @@
     "newin": false,
     "description": "Rimless frames with fully diamond set arms and hinges.",
     "images": [
-      "img/frames-iced.jpg",
-      "img/frames-clear.jpg"
+      "img/frames-iced.jpg"
     ],
     "options": [
       {
