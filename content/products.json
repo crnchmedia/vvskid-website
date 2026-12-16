@@ -819,9 +819,9 @@
     "description": "Pear and marquise links with clover stations.",
     "images": [
       "img/dsc06998-mxqcvat4lzv.jpg",
-      "img/img-0273-mxqcvarwpe8.jpg",
       "img/dsc06986-mxqcvaugji2.jpg",
       "img/dsc06980-3-mxqcvaw1i9u.jpg",
+      "img/img-0273-mxqcvarwpe8.jpg",
       "img/dsc06987-mxqcvay84nx.jpg",
       "img/dsc07077-edit-mxqcvazge86.jpg",
       "img/dsc07045-edit-mxqcvb0sk49.jpg"
@@ -833,7 +833,8 @@
           "5”",
           "6”",
           "7”",
-          "8”"
+          "8”",
+          "9\""
         ]
       },
       {
@@ -848,7 +849,7 @@
     "specs": [
       {
         "label": "Stones",
-        "value": "Pear and marquise"
+        "value": "Pear and oval"
       }
     ]
   },
