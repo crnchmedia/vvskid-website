@@ -1000,14 +1000,13 @@
   },
   {
     "id": "x1",
-    "name": "VVSKID Custom Pendant",
+    "name": "Custom Pendants",
     "category": "custom",
     "tag": "Custom",
     "newin": false,
-    "description": "Your vision, brought to reality. Designed with you and set to order.",
+    "description": "Your vision, brought to reality. Designed with you and set to order",
     "images": [
-      "img/custom-vvs-pendant.jpg",
-      "img/custom-pendant.jpg"
+      "img/custom-vvs-pendant.jpg"
     ],
     "options": [
       {
@@ -1015,15 +1014,25 @@
         "choices": [
           "White gold",
           "Yellow gold",
-          "Rose gold"
+          "Rose gold",
+          "Silver 925",
+          "Platinum"
         ]
       },
       {
-        "label": "Size",
+        "label": "Diamond",
         "choices": [
-          "Small",
-          "Medium",
-          "Large"
+          "Natural",
+          "Lab"
+        ]
+      },
+      {
+        "label": "Setting",
+        "choices": [
+          "pave set",
+          "invisible set",
+          "bezel set",
+          "mosaic set"
         ]
       }
     ],
@@ -1031,10 +1040,6 @@
       {
         "label": "Made",
         "value": "To order"
-      },
-      {
-        "label": "Setting",
-        "value": "Mosaic"
       }
     ]
   }
