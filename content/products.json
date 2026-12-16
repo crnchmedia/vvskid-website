@@ -911,7 +911,7 @@
       {
         "label": "Frame",
         "choices": [
-          "Red wood"
+          "Red Wood"
         ]
       }
     ],
@@ -928,36 +928,31 @@
   },
   {
     "id": "e2",
-    "name": "Diamond Rimless Frames, Clear",
+    "name": "Cartier Woods Brown",
     "category": "eyewear",
-    "tag": "",
+    "style": "cartier",
+    "tag": "in stock",
     "newin": false,
-    "description": "Clear lenses, diamond set hinges and bridge.",
+    "description": "Cartier Eyewear\nMaterial : Woods \nColour : Brown \nHardware : Yellow Gold Plated",
     "images": [
-      "img/frames-clear.jpg",
-      "img/frames-red.jpg"
+      "img/frames-clear.jpg"
     ],
     "options": [
       {
-        "label": "Lens",
+        "label": "Frame",
         "choices": [
-          "Clear",
-          "Grey",
-          "Blue"
-        ]
-      },
-      {
-        "label": "Metal",
-        "choices": [
-          "Gold",
-          "Silver"
+          "Brown Wood"
         ]
       }
     ],
     "specs": [
       {
-        "label": "Hardware",
-        "value": "Diamond set"
+        "label": "Frame Hardware",
+        "value": "Silver 925"
+      },
+      {
+        "label": "Diamond",
+        "value": "VVS1 Lab"
       }
     ]
   },
