@@ -1,5 +1,18 @@
 [
   {
+    "id": "w21",
+    "name": "360 Jumbo Diamond Ring",
+    "category": "rings",
+    "tag": "in stock",
+    "newin": true,
+    "description": "360 Jumbo diamond ring, inside & out all stones \n50 pointer hexagon & round cuts",
+    "images": [
+      "img/skid-logo-512x512-exact-mxqirvs3yf9.jpg"
+    ],
+    "options": [],
+    "specs": []
+  },
+  {
     "id": "w20",
     "name": "9K Rose Gold Infinity Bracelet",
     "category": "bracelets",
