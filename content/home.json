@@ -109,32 +109,32 @@
   },
   "reels": [
     {
-      "video": "vid/reel-wrist.mp4",
-      "caption": "Fully diamond set Rolex Day-Date 41, Arabic dial",
-      "link": "watches",
-      "poster": "vid/reel-wrist.jpg"
-    },
-    {
       "video": "vid/reel-iced-dj.mp4",
-      "caption": "Audemars Piguet Royal Oak bust down with double tennis bracelets",
+      "caption": "Audemars Piguet Royal Oak With Double Tennis Bracelets",
       "link": "watches",
       "poster": "vid/reel-iced-dj.jpg"
     },
     {
+      "video": "vid/reel-wrist.mp4",
+      "caption": "Rolex Datejust 41mm Big Diamond Setting",
+      "link": "watches",
+      "poster": "vid/reel-wrist.jpg"
+    },
+    {
       "video": "vid/reel-tennis.mp4",
-      "caption": "Mixed cut tennis chains",
+      "caption": "Mixed Cut Tennis Chains",
       "link": "jewellery",
       "poster": "vid/reel-tennis.jpg"
     },
     {
       "video": "vid/reel-rings.mp4",
-      "caption": "Eternity band stack",
+      "caption": "All Types Of Diamond Rings",
       "link": "rings",
       "poster": "vid/reel-rings.jpg"
     },
     {
       "video": "vid/reel-lifestyle.mp4",
-      "caption": "Cartier handover",
+      "caption": "Cartier Handover In Amsterdam",
       "link": "watches",
       "poster": "vid/reel-lifestyle.jpg"
     }
