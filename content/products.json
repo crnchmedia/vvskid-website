@@ -1,5 +1,18 @@
 [
   {
+    "id": "w24",
+    "name": "Heart Ring",
+    "category": "rings",
+    "tag": "made to order",
+    "newin": true,
+    "description": "heart broken",
+    "images": [
+      "img/skid-logo-512x512-exact-mxqj64wwk8m.jpg"
+    ],
+    "options": [],
+    "specs": []
+  },
+  {
     "id": "w23",
     "name": "Maybach Sea",
     "category": "eyewear",
