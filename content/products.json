@@ -65,14 +65,19 @@
   },
   {
     "id": "w23",
-    "name": "Maybach Sea",
+    "name": "Maybach Artist 3",
     "category": "eyewear",
     "style": "maybach",
     "tag": "in stock",
     "newin": true,
-    "description": "Cartier Eyewear\nMaterial : Buffalo Horn \nColour : Exotic Blue\nHardware : Rose",
+    "description": "Maybach Eyewear\nMaterial : Buffalo Horn \nColour : Exotic Blue\nHardware : Rose",
     "images": [
-      "img/skid-logo-512x512-exact-mxqiviwcq42.jpg"
+      "img/img-1700-my0lzqmkoz5.jpg",
+      "img/img-1695-my0lzqo8im1.jpg",
+      "img/img-1694-my0lzqphtc1.jpg",
+      "img/img-1699-my0lzqqkm35.jpg",
+      "img/img-1697-my0lzqrsrj3.jpg",
+      "img/img-1702-my0lzqsz5lo.jpg"
     ],
     "options": [],
     "specs": []
