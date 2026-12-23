@@ -1142,14 +1142,21 @@
   },
   {
     "id": "e2",
-    "name": "Cartier Woods Brown",
+    "name": "Cartier Brown Woods",
     "category": "eyewear",
     "style": "cartier",
     "tag": "in stock",
     "newin": false,
-    "description": "Cartier Eyewear\nMaterial : Woods \nColour : Brown \nHardware : Gold",
+    "description": "Cartier Eyewear\nMaterial : Woods \nColour : Brown \nHardware : Silver 925",
     "images": [
-      "img/frames-clear.jpg"
+      "img/img-9283-my0mffxssv7.jpg",
+      "img/img-9284-my0mffz564d.jpg",
+      "img/img-9282-my0mfg0e8kl.jpg",
+      "img/img-9264-my0mfg1nw3n.jpg",
+      "img/img-9260-my0mfg2sp8n.jpg",
+      "img/img-9259-my0mfg445en.jpg",
+      "img/img-9258-my0mfg5fnt8.jpg",
+      "img/img-9263-my0mfg6gwur.jpg"
     ],
     "options": [
       {
