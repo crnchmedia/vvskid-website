@@ -115,6 +115,12 @@
       "poster": "vid/reel-iced-dj.jpg"
     },
     {
+      "video": "vid/reel-lifestyle.mp4",
+      "caption": "Cartier Handover In Amsterdam",
+      "link": "watches",
+      "poster": "vid/reel-lifestyle.jpg"
+    },
+    {
       "video": "vid/reel-wrist.mp4",
       "caption": "Rolex Datejust 41mm Big Diamond Setting",
       "link": "watches",
@@ -131,12 +137,6 @@
       "caption": "All Types Of Diamond Rings",
       "link": "rings",
       "poster": "vid/reel-rings.jpg"
-    },
-    {
-      "video": "vid/reel-lifestyle.mp4",
-      "caption": "Cartier Handover In Amsterdam",
-      "link": "watches",
-      "poster": "vid/reel-lifestyle.jpg"
     }
   ]
 }
