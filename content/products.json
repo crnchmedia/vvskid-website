@@ -1,5 +1,22 @@
 [
   {
+    "id": "w28",
+    "name": "Rolex SkyDweller",
+    "category": "watches",
+    "style": "iced",
+    "tag": "New available",
+    "newin": true,
+    "description": "Skydweller",
+    "images": [
+      "img/img-2903-my0mlzh5laf.jpg",
+      "img/img-2905-my0mlziflrs.jpg",
+      "img/img-2861-my0mlzlju8f.jpg",
+      "img/img-2881-my0mlzmufst.jpg"
+    ],
+    "options": [],
+    "specs": []
+  },
+  {
     "id": "w27",
     "name": "Tennis Chain Round & Pear 40 Pointer",
     "category": "chains",
@@ -1212,51 +1229,6 @@
       {
         "label": "Arms",
         "value": "Diamond set"
-      }
-    ]
-  },
-  {
-    "id": "x1",
-    "name": "Custom Pendants",
-    "category": "custom",
-    "tag": "Custom",
-    "newin": false,
-    "description": "Your vision, brought to reality. Designed with you and set to order",
-    "images": [
-      "img/custom-vvs-pendant.jpg"
-    ],
-    "options": [
-      {
-        "label": "Metal",
-        "choices": [
-          "White gold",
-          "Yellow gold",
-          "Rose gold",
-          "Silver 925",
-          "Platinum"
-        ]
-      },
-      {
-        "label": "Diamond",
-        "choices": [
-          "Natural",
-          "Lab"
-        ]
-      },
-      {
-        "label": "Setting",
-        "choices": [
-          "pave set",
-          "invisible set",
-          "bezel set",
-          "mosaic set"
-        ]
-      }
-    ],
-    "specs": [
-      {
-        "label": "Made",
-        "value": "To order"
       }
     ]
   }
