@@ -1104,14 +1104,22 @@
   },
   {
     "id": "e1",
-    "name": "Cartier Woods Red",
+    "name": "Cartier Red Woods",
     "category": "eyewear",
     "style": "cartier",
     "tag": "in stock",
     "newin": false,
-    "description": "Cartier Eyewear\nMaterial : Woods \nColour : Red\nHardware : Gold",
+    "description": "Cartier Eyewear\nMaterial : Woods \nColour : Red \nHardware : Silver 925",
     "images": [
-      "img/frames-red.jpg"
+      "img/img-9275-my0mbzu9i1y.jpg",
+      "img/img-9274-my0mbzvj98z.jpg",
+      "img/img-9273-my0mbzwtotq.jpg",
+      "img/img-9271-my0mbzxv0i1.jpg",
+      "img/img-9270-my0mbzz4gi5.jpg",
+      "img/img-9267-my0mc00a320.jpg",
+      "img/img-9265-my0mc01cipt.jpg",
+      "img/img-9264-my0mc02g94b.jpg",
+      "img/img-9266-my0mc03jav0.jpg"
     ],
     "options": [
       {
