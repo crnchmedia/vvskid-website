@@ -14,7 +14,21 @@
       "img/img-0943-my0rtchp3m5.jpg",
       "img/img-7598-my0rufpti48.jpg"
     ],
-    "options": [],
+    "options": [
+      {
+        "label": "Options",
+        "choices": [
+          "full deep steam clean",
+          "special soft & hard brush scrub",
+          "hot ultrasonic dip",
+          "watch polish",
+          "rhodium plating",
+          "stone re-fitting",
+          "movement calibre service",
+          "watch parts"
+        ]
+      }
+    ],
     "specs": []
   },
   {
