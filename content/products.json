@@ -47,13 +47,18 @@
   },
   {
     "id": "w24",
-    "name": "Heart Ring",
+    "name": "Broken Heart Diamond Ring",
     "category": "rings",
     "tag": "made to order",
     "newin": true,
-    "description": "heart broken",
+    "description": "Broken Heart Ring \nAny Size Can Be Made",
     "images": [
-      "img/skid-logo-512x512-exact-mxqj64wwk8m.jpg"
+      "img/6ab19c11-44ee-420d-95bd-e52d3a91e0e3-mxzequsdpt2.jpg",
+      "img/img-0402-mxzequqihse.jpg",
+      "img/c6192774-e029-4643-8fd0-52194c161a09-mxzequu45tk.jpg",
+      "img/1d549583-16db-4001-9302-813e771f6c8e-mxzequvp7a7.jpg",
+      "img/09a32fc2-bc91-4e79-a0d2-451e8cee7eae-mxzequx5mf4.jpg",
+      "img/0d0515d5-0013-4240-b58f-ac9a1e65553c-mxzequyldzt.jpg"
     ],
     "options": [],
     "specs": []
