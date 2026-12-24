@@ -302,7 +302,7 @@ const HELP = {
   brand: 'Eyewear only. Decides whether the frames appear under <b>Cartier</b> or <b>Maybach</b> in the Eyewear menu and filters on the website.',
   style: 'Watches only. Decides which filter it appears under on the Watches page: Fully diamond set, Two-tone, Solid gold or Classic.',
   preowned: 'Tick this for second-hand pieces. A white <b>Pre-owned</b> tag shows on the product card and product page, and the watch appears under <b>Pre-owned</b> in the Watches menu. It uses the label box below, so the label changes to Pre-owned.',
-  tag: 'A small label on the product card, like <b>New</b>, <b>Signature</b>, <b>Best seller</b> or <b>Sold</b>. Leave it blank for no label.',
+  tag: 'The label on the product card and product page, for example <b>Ready in 3 weeks</b>, <b>Enquire now</b> or <b>Sold</b>. It replaces <b>In stock</b>. Leave it blank to show <b>In stock</b>.',
   description: 'One or two short sentences about the piece. Straight to the point. Say <b>diamond set</b>, never "iced".',
   photos: 'Up to <b>12 photos</b> per product. Tap <b>Add photos</b> to upload from your phone or computer. The first photo is the main one on the card. Use the arrows to change the order and ✕ to remove one. Big photos are made smaller automatically so the site stays fast.',
   options: 'Choices the customer picks before messaging you on WhatsApp. Left box is the name (e.g. <b>Bracelet</b>), right box is the choices separated by commas (e.g. <b>Oyster, Jubilee</b>). The first choice is picked by default. Leave empty if there are no choices.',
@@ -554,7 +554,7 @@ function renderEd(){
     </div>
     <div class="f"><span class="lr"><span class="lab">Homepage</span>${q('newin')}</span>${hb('newin')}<label class="tick"><input type="checkbox" data-k="newin" ${p.newin?'checked':''}><span>Show in <b>New In</b> on the homepage</span></label></div>
     <div class="f"><span class="lr"><span class="lab">Pre-owned</span>${q('preowned')}</span>${hb('preowned')}<label class="tick"><input type="checkbox" data-k="preowned" ${/pre[\s-]?owned/i.test(p.tag||'')?'checked':''}><span>Show a <b>Pre-owned</b> tag on this piece</span></label></div>
-    <div class="f"><span class="lr"><span class="lab">Label on the card</span>${q('tag')}</span>${hb('tag')}<input data-k="tag" value="${esc(p.tag)}" list="tags" placeholder="Optional, e.g. New"><datalist id="tags"><option>Pre-owned</option><option>New</option><option>Signature</option><option>Best seller</option><option>Two-tone</option><option>Solid gold</option><option>Custom</option><option>Sold</option></datalist><div class="hint">Leave blank for no label.</div></div>
+    <div class="f"><span class="lr"><span class="lab">Label on the card</span>${q('tag')}</span>${hb('tag')}<input data-k="tag" value="${esc(p.tag)}" list="tags" placeholder="Optional, e.g. New"><datalist id="tags"><option>Pre-owned</option><option>New</option><option>Signature</option><option>Best seller</option><option>Two-tone</option><option>Solid gold</option><option>Custom</option><option>Sold</option></datalist><div class="hint">Leave blank to show In stock.</div></div>
     <div class="f"><span class="lr"><span class="lab">Description</span>${q('description')}</span>${hb('description')}<textarea data-k="description" placeholder="One or two short sentences.">${esc(p.description)}</textarea></div>
 
     <div class="sec"><span class="lr"><span class="lab">Photos</span>${q('photos')}</span>${hb('photos')}
