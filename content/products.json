@@ -1,5 +1,24 @@
 [
   {
+    "id": "w39",
+    "name": "360 Pear Cut Ring",
+    "category": "rings",
+    "tag": "In stock",
+    "newin": true,
+    "description": "In",
+    "images": [
+      "img/img-7315-my4nbxw2hqm.jpg",
+      "img/img-7317-my4nbxx7hso.jpg",
+      "img/img-7319-my4nbxzkn5m.jpg",
+      "img/img-7318-my4nbxyffi6.jpg",
+      "img/img-7314-my4nby0opza.jpg",
+      "img/img-7322-my4nby1q9vm.jpg",
+      "img/img-7320-my4nby2uduo.jpg"
+    ],
+    "options": [],
+    "specs": []
+  },
+  {
     "id": "w38",
     "name": "Oyster Perpetual 36mm Stainless Steel / Pink",
     "category": "watches",
