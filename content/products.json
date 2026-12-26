@@ -1,5 +1,29 @@
 [
   {
+    "id": "w40",
+    "name": "Custom Pendant",
+    "category": "custom",
+    "tag": "Made to order",
+    "newin": false,
+    "description": "Custom drop pendants \nAny style and shape can be made",
+    "images": [
+      "img/img-3161-my4t03da9ew.jpg",
+      "img/img-3158-my4t03es0hw.jpg",
+      "img/dsc03873-my4t03gh92d.jpg",
+      "img/dsc03880-my4t03igpdc.jpg",
+      "img/dsc03888-my4t03kksnv.jpg",
+      "img/dsc03889-my4t03mbnyg.jpg",
+      "img/dsc03878-my4t03nqnfm.jpg",
+      "img/dsc03881-my4t03pd1rj.jpg",
+      "img/dsc03886-my4t03rbrtj.jpg",
+      "img/dsc03891-my4t03tgbo3.jpg",
+      "img/dsc03898-my4t03wzrpo.jpg",
+      "img/dsc03895-my4t03uocp1.jpg"
+    ],
+    "options": [],
+    "specs": []
+  },
+  {
     "id": "w39",
     "name": "360 Pear Cut Ring",
     "category": "rings",
