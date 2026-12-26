@@ -17,7 +17,31 @@
       "img/img-3047-my4tiy2gwtj.jpg",
       "img/img-3049-my4tiy3p2ec.jpg"
     ],
-    "options": [],
+    "options": [
+      {
+        "label": "Inch sizes",
+        "choices": [
+          "16”",
+          "17”",
+          "18”",
+          "19”",
+          "20”",
+          "21”",
+          "22”",
+          "23”",
+          "24”",
+          "25”"
+        ]
+      },
+      {
+        "label": "Colour gold",
+        "choices": [
+          "White",
+          "rose",
+          "yellow"
+        ]
+      }
+    ],
     "specs": []
   },
   {
