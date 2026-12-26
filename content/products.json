@@ -1,5 +1,22 @@
 [
   {
+    "id": "w43",
+    "name": "Custom pendant",
+    "category": "custom",
+    "tag": "Made to order",
+    "newin": false,
+    "description": "Custom pendants available \nMake your idea come to life",
+    "images": [
+      "img/img-0818-my4tf3erjba.jpg",
+      "img/img-0819-my4tf3g91uv.jpg",
+      "img/img-0822-my4tf3hq3i1.jpg",
+      "img/img-0821-my4tf3j7i6u.jpg",
+      "img/img-0820-my4tf3kgphh.jpg"
+    ],
+    "options": [],
+    "specs": []
+  },
+  {
     "id": "w42",
     "name": "Audemars Piguet Royal Oak Stainless",
     "category": "watches",
