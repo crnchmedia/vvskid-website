@@ -1,5 +1,21 @@
 [
   {
+    "id": "w50",
+    "name": "Infinity Chain 13mm",
+    "category": "chains",
+    "tag": "Sold",
+    "newin": false,
+    "description": "A",
+    "images": [
+      "img/img-7862-my7o1pewybx.jpg",
+      "img/img-7864-my7o1pgntfa.jpg",
+      "img/img-7870-my7o1pi4jqd.jpg",
+      "img/img-7863-my7o1pjitgl.jpg"
+    ],
+    "options": [],
+    "specs": []
+  },
+  {
     "id": "w49",
     "name": "Cartier Blue  CT0287O 010",
     "category": "eyewear",
@@ -377,8 +393,7 @@
   {
     "id": "w31",
     "name": "Full Watch Restoration",
-    "category": "watches",
-    "style": "iced",
+    "category": "custom",
     "tag": "Pre-owned",
     "newin": true,
     "description": "Full watch restoration available - full deep steam clean , special soft & hard brush scrub, hot ultrasonic dip , watch polish , rhodium plating , stone re-fitting , movement calibre service , watch parts available - watches we do , ROLEX , PATEK , AP , CARTIER , RM",
