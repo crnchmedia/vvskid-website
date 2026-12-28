@@ -1,5 +1,24 @@
 [
   {
+    "id": "w45",
+    "name": "Lady’s Ring",
+    "category": "rings",
+    "tag": "Made to order",
+    "newin": false,
+    "description": "Lady’s ring",
+    "images": [
+      "img/dsc01113-my7h0fc4ah5.jpg",
+      "img/dsc01098-my7h0fdgdgx.jpg",
+      "img/dsc01116-my7h0fewxcq.jpg",
+      "img/dsc01096-my7h0fgg9x3.jpg",
+      "img/dsc01121-my7h0fhsyl9.jpg",
+      "img/dsc01095-my7h0filxgr.jpg",
+      "img/dsc01091-my7h0fkar45.jpg"
+    ],
+    "options": [],
+    "specs": []
+  },
+  {
     "id": "w44",
     "name": "Diamond Infinity Chain 11mm",
     "category": "chains",
