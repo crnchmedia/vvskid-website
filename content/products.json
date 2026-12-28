@@ -1,5 +1,23 @@
 [
   {
+    "id": "w52",
+    "name": "Raised Miami Cuban 24mm",
+    "category": "chains",
+    "tag": "New",
+    "newin": false,
+    "description": "24mm Raised Miami Cuban",
+    "images": [
+      "img/img-5629-my7oo0i3y6o.jpg",
+      "img/img-5633-my7oo0jtus7.jpg",
+      "img/img-5634-my7oo0l8jvu.jpg",
+      "img/img-5632-my7oo0mpket.jpg",
+      "img/img-5636-my7oo0o7m9q.jpg",
+      "img/img-5628-my7oo0pngl1.jpg"
+    ],
+    "options": [],
+    "specs": []
+  },
+  {
     "id": "w51",
     "name": "30 Pointer Eternity Ring",
     "category": "rings",
